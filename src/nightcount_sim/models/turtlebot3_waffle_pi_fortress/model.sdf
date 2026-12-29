@@ -1,4 +1,11 @@
 <?xml version="1.0" ?>
+<!--
+  TurtleBot3 Waffle Pi, ported to Gazebo Fortress.
+  Source: ROBOTIS turtlebot3_simulations, turtlebot3_gazebo 2.3.8, Apache License 2.0 (see LICENSE).
+  Changes: the five Gazebo Classic ROS plugins are replaced by Fortress systems and sensor
+  <topic>/<ignition_frame_id> tags; ros_gz_bridge maps those Gazebo topics to ROS 2.
+  Geometry, inertia and sensor parameters are unchanged.
+-->
 <sdf version="1.5">
   <model name="turtlebot3_waffle_pi">  
   <pose>0.0 0.0 0.0 0.0 0.0 0.0</pose>
@@ -90,12 +97,8 @@
             </z>
           </linear_acceleration>
         </imu>
-        <plugin name="turtlebot3_imu" filename="libgazebo_ros_imu_sensor.so">
-          <ros>
-            <!-- <namespace>/tb3</namespace> -->
-            <remapping>~/out:=imu</remapping>
-          </ros>
-        </plugin>
+        <topic>imu</topic>
+        <ignition_frame_id>imu_link</ignition_frame_id>
       </sensor>
     </link>
 
@@ -137,12 +140,12 @@
         </material>
       </visual>
 
-      <sensor name="hls_lfcd_lds" type="ray">
+      <sensor name="hls_lfcd_lds" type="gpu_lidar">
         <always_on>true</always_on>
         <visualize>true</visualize>
         <pose>-0.064 0 0.121 0 0 0</pose>
         <update_rate>5</update_rate>
-        <ray>
+        <lidar>
           <scan>
             <horizontal>
               <samples>360</samples>
@@ -161,15 +164,9 @@
             <mean>0.0</mean>
             <stddev>0.01</stddev>
           </noise>
-        </ray>
-        <plugin name="turtlebot3_laserscan" filename="libgazebo_ros_ray_sensor.so">
-          <ros>
-            <!-- <namespace>/tb3</namespace> -->
-            <remapping>~/out:=scan</remapping>
-          </ros>
-          <output_type>sensor_msgs/LaserScan</output_type>
-          <frame_name>base_scan</frame_name>
-        </plugin>
+        </lidar>
+        <topic>scan</topic>
+        <ignition_frame_id>base_scan</ignition_frame_id>
       </sensor>
     </link>
 
@@ -406,16 +403,9 @@
             <stddev>0.007</stddev>
           </noise>
         </camera>
-          <plugin name="camera_driver" filename="libgazebo_ros_camera.so">
-            <ros>
-              <!-- <namespace>test_cam</namespace> -->
-              <!-- <remapping>image_raw:=image_demo</remapping> -->
-              <!-- <remapping>camera_info:=camera_info_demo</remapping> -->
-            </ros>
-            <!-- camera_name>omit so it defaults to sensor name</camera_name-->
-            <!-- frame_name>omit so it defaults to link name</frameName-->
-            <!-- <hack_baseline>0.07</hack_baseline> -->
-          </plugin>
+        <topic>camera/image_raw</topic>
+        <!-- ROS convention: camera data is labelled with the optical frame (z forward). -->
+        <ignition_frame_id>camera_rgb_optical_frame</ignition_frame_id>
       </sensor>
     </link>    
 
@@ -489,48 +479,30 @@
       </axis>
     </joint>
 
-    <plugin name="turtlebot3_diff_drive" filename="libgazebo_ros_diff_drive.so">
-
-      <ros>
-        <!-- <namespace>/tb3</namespace> -->
-      </ros>
-
-      <update_rate>30</update_rate>
-
-      <!-- wheels -->
+    <!-- Consumes cmd_vel, publishes odom and the odom -> base_footprint transform.
+         Classic's wheel torque/acceleration limits are not ported: Fortress limits body
+         velocity/acceleration instead (max_linear_* / max_angular_*), set with Nav2 in Phase 1. -->
+    <plugin filename="ignition-gazebo-diff-drive-system"
+            name="ignition::gazebo::systems::DiffDrive">
       <left_joint>wheel_left_joint</left_joint>
       <right_joint>wheel_right_joint</right_joint>
-
-      <!-- kinematics -->
       <wheel_separation>0.287</wheel_separation>
-      <wheel_diameter>0.066</wheel_diameter>
-
-      <!-- limits -->
-      <max_wheel_torque>20</max_wheel_torque>
-      <max_wheel_acceleration>1.0</max_wheel_acceleration>
-
-      <command_topic>cmd_vel</command_topic>
-
-      <!-- output -->
-      <publish_odom>true</publish_odom>
-      <publish_odom_tf>true</publish_odom_tf>
-      <publish_wheel_tf>false</publish_wheel_tf>
-
-      <odometry_topic>odom</odometry_topic>
-      <odometry_frame>odom</odometry_frame>
-      <robot_base_frame>base_footprint</robot_base_frame>
-
+      <wheel_radius>0.033</wheel_radius>
+      <odom_publish_frequency>30</odom_publish_frequency>
+      <topic>cmd_vel</topic>
+      <odom_topic>odom</odom_topic>
+      <tf_topic>tf</tf_topic>
+      <frame_id>odom</frame_id>
+      <child_frame_id>base_footprint</child_frame_id>
     </plugin>
 
-    <plugin name="turtlebot3_joint_state" filename="libgazebo_ros_joint_state_publisher.so">
-      <ros>
-        <!-- <namespace>/tb3</namespace> -->
-        <remapping>~/out:=joint_states</remapping>
-      </ros>
-      <update_rate>30</update_rate>
+    <!-- Fortress has no update_rate here: joint states go out on every physics step. -->
+    <plugin filename="ignition-gazebo-joint-state-publisher-system"
+            name="ignition::gazebo::systems::JointStatePublisher">
+      <topic>joint_states</topic>
       <joint_name>wheel_left_joint</joint_name>
       <joint_name>wheel_right_joint</joint_name>
-    </plugin>    
+    </plugin>
 
   </model>
 </sdf>
