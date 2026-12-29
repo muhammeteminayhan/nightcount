@@ -1,0 +1,36 @@
+# colcon workspace output
+build/
+install/
+log/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# ROS tooling output (view_frames, bags)
+frames_*.gv
+frames_*.pdf
+rosbag2_*/
+*.bag
+*.db3
+*.mcap
+
+# Large media; the README hero GIF in assets/ is tracked on purpose
+*.mp4
+*.mkv
+*.webm
+*.avi
+
+# Maps: keep the example map, ignore generated ones
+maps/*.pgm
+!maps/example_*.pgm
+
+# Editors, OS, local tool settings
+.vscode/
+.idea/
+*.swp
+.DS_Store
+.claude/settings.local.json
+.env
