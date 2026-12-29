@@ -28,6 +28,9 @@ fi
 export ROS_DOMAIN_ID=31          # DDS: nodes only discover peers with the same ID
 export ROS_LOCALHOST_ONLY=1      # DDS traffic stays on the loopback interface
 export IGN_PARTITION=nightcount  # gz-transport (Fortress) has its own discovery
+# Ignore pip --user packages in ~/.local: they can shadow the apt Python packages ROS
+# tools were built against (packaging 26.x there breaks `ros2 doctor`'s PackageCheck).
+export PYTHONNOUSERSITE=1
 
 if [[ $- == *i* ]]; then
   case "${PS1:-}" in
