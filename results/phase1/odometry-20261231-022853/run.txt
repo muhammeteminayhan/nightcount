@@ -1,0 +1,9 @@
+02:28:53 odometry check: commit 15f2622; check_odometry.py git status '??'
+02:28:53 tracked files changed since that commit:  src/nightcount_mission/nightcount_mission/tour.py    |  3 ++-; src/nightcount_nav/config/nav2_params.yaml           |  7 ++++---; .../models/turtlebot3_waffle_pi_fortress/model.sdf   | 20 ++++++++++++++++++++; 3 files changed, 26 insertions(+), 4 deletions(-)
+02:28:53 commands: ros2 launch nightcount_sim sim.launch.py world:=warehouse headless:=true; python3 scripts/check_odometry.py --out /home/eminayhan/nightcount/results/phase1/odometry-20261231-022853/odometry.txt
+02:28:53 start: PL1 75 W, load 0.69 1.18 1.66
+02:30:19 check exit status 0
+02:30:19 end: PL1 14 W, load 2.37 1.61 1.77
+02:30:19 run_group: SIGINT to process group 12954
+02:30:19 run_group: group 12954 stopped, no nightcount Gazebo left
+02:30:45 note: the model.sdf change in this run made both caster spheres frictionless (mu = mu2 = 0). No effect on the odometry error (compare odometry-20261231-022457); reverted after this run.
