@@ -146,6 +146,7 @@ def main(argv=None):
         route = yaml.safe_load(f)
     waypoints = route['waypoints']
 
+    revision = git_revision(root)  # at the start: what the run ran, not what came after
     rclpy.init()
     tour = Tour()
     results, error, start_sim, doing = [], None, None, 'startup'
@@ -166,7 +167,7 @@ def main(argv=None):
         wall_s = time.monotonic() - start_wall
         report = {
             'route': os.path.relpath(os.path.abspath(args.route), root),
-            'git': git_revision(root), 'started': started.isoformat(),
+            'git': revision, 'started': started.isoformat(),
             'finished': datetime.datetime.now().astimezone().isoformat(),
             'completed': error is None, 'error': error,
             'sim_time_s': round(sim_s, 2), 'wall_time_s': round(wall_s, 2),
