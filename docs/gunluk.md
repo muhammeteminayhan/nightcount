@@ -354,3 +354,41 @@ Varsayılanlarla (r = 0.22 m, radius 0.55 m, k = 3.0) 2.5 m'lik bir koridorun or
 
 ### Sırada ne var
 Sahne üreteci ve depo dünyası, ardından slam_toolbox ile harita.
+
+---
+
+## 2026-12-30 — Faz 1, blok 2: Depo dünyası, sürüş limitleri ve ground truth
+
+### Ne yaptım
+**Sahne üreteci.** `nightcount_sim/warehouse.py`, `config/warehouse_layout.yaml`'ı dünya frame'inde dikdörtgenlere çeviriyor; dock (robotun park yeri) orijinde. Aynı dikdörtgenlerden iki çıktı üretiliyor:
+- Gazebo dünyası: `worlds/warehouse.sdf`. 6 raf, her biri 5 bay; dikmeler ve kirişler 197 collision ediyor.
+- Nav2 için layout map: `maps/warehouse_layout_map.pgm`.
+
+Bir test hem geometriyi hem de commit'lenen çıktıların üreteçle aynı olduğunu kontrol ediyor; 21 testin hepsi geçti.
+
+**Robot modeli.** DiffDrive'a hız ve ivme limitleri ekledim. Ayrıca sadece değerlendirmede kullanılacak bir `/ground_truth/odom` topic'i ekledim. Ölçümler:
+
+| Ölçüm | Sonuç | Hedef |
+|---|---|---|
+| Doğrusal hız | 0.260 m/s | 0.26 m/s |
+| Doğrusal ivme | 0.98 m/s² | 1.0 m/s² |
+| Açısal hız | 1.820 rad/s | 1.82 rad/s |
+| Açısal ivme | 6.88 rad/s² | 6.97 rad/s² |
+| Depo dünyasında RTF (30 sn, headless, PL1 140 W) | 0.994, stall yok | ≳ 0.8 |
+| Ground truth, spawn'da | x = −0.6 mm, y ≈ 0 | orijin |
+
+### Neden böyle
+- **Dünya ve harita tek kaynaktan.** Dünyayı ve layout map'i aynı dikdörtgenlerden ürettim, birbirlerinden kopmasınlar diye. Elle yazılmış bir SDF ile elle çizilmiş bir maske, ilk değişiklikte ayrışırdı.
+- **Layout map bir costmap filter değil, static layer.** İlk planım KeepoutFilter'dı; Humble'da bölgeyi şişirmediği için vazgeçtim. Raf maskesini SLAM haritasının üstüne ikinci bir static layer olarak koymak da olmazdı. Humble'da non-rolling bir costmap'teki iki static layer aynı ızgara geometrisini paylaşmak zorunda; SLAM sırasında `/map` sürekli büyüdüğü için master grid her seferinde yeniden boyutlanır ve öbür katmanın verisi silinirdi. Bu yüzden costmap'ler sadece layout map'i kullanıyor, AMCL de sadece SLAM haritasını. Navigasyon bilgisi tesisin raf planından, lokalizasyon bilgisi LiDAR'dan geliyor.
+- **Limitler hem plant'te hem Nav2'de.** Nav2'nin velocity smoother'ı sadece controller'ın komutlarını süzüyor; behavior server'ın spin ve backup komutları doğrudan `/cmd_vel`'e gidiyor. Fiziksel limit plant'te (Gazebo'daki robot modelinde) olmazsa, bu komutlar robotu sonsuz ivmeyle sürer. İvme limitini uydurmadım: Classic modeldeki `max_wheel_acceleration` 1.0 değerinin birimini kaynaktan okudum; tekerlek yüzeyi için m/s².
+- **Ground truth ayrı ve Nav2'den uzak.** `/ground_truth/odom` sadece ölçüm için var. Nav2'ye ya da AMCL'e girerse sistem kendi doğruluğunu ölçemez, kopya çekmiş olur.
+
+### Yeni kavram
+**`cmd_vel` zinciri ve velocity smoother.** Nav2'de controller doğrudan robota konuşmaz. Komut önce `/cmd_vel_nav`'a gider; velocity smoother hız ve ivmeyi sınırlayıp `/cmd_vel`'e yazar, bridge de bunu Gazebo'ya taşır. Bu zincir, launch dosyasındaki *remapping*'lerle kurulur. Node'un kodu `cmd_vel` der, launch onu `cmd_vel_nav`'a bağlar. Zinciri atlayan bir yayıncı (behavior server, teleop) smoother'ı hiç görmez. Bir topic'e kimin yazdığını `ros2 topic info -v /cmd_vel` gösterir.
+
+**Süreç grupları ve öksüz Gazebo.** Duman testinin sonunda `ros2 launch`'a SIGINT gönderdim. Launch sinyali çocuğu `ruby /usr/bin/ign` sürecine iletti, ama asıl sunucu ruby'nin ayrı bir çocuğu ve sinyal ona gitmedi. 5 saniye sonra ruby SIGTERM ile öldü, sunucu öksüz kaldı ve CPU yemeye devam etti. Terminalde Ctrl-C bunu yaşatmaz, çünkü sinyali bütün *process group*'a gönderir. Öksüz bir sunucu aynı `IGN_PARTITION`'da kalırsa, bir sonraki koşuda iki dünya aynı topic'lere yayın yapar. Bu yüzden simülasyonları hep süreç grubuyla durduracağım ve kapanıştan sonra artık süreç kalmadığını kontrol edeceğim.
+
+### Sırada ne var
+- Nav2 parametreleri: Humble tabanı, RPP controller, 2.5 m koridora göre inflation.
+- slam_toolbox ayarları: loop closure penceresini dikme aralığının altına indirmek.
+- Haritalama.
