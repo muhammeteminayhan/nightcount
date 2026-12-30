@@ -9,6 +9,7 @@ is compared with the simulator's ground truth (/ground_truth/odom) at every goal
 per sim second while driving. Ground truth is never fed back into navigation.
 """
 import argparse
+from collections import deque
 import datetime
 import json
 import math
@@ -31,6 +32,15 @@ from nightcount_mission.navigator import Navigator, yaw_of
 from nightcount_mission.outcome import angle_difference, OUTCOMES, REACHED
 
 PL1 = '/sys/class/powercap/intel-rapl-mmio:0/constraint_0_power_limit_uw'
+TRUTH_MATCH_S = 0.05  # largest stamp gap between a belief and the truth it is compared with
+
+
+def nearest_by_stamp(messages, stamp_ns):
+    """Return the message whose header stamp is nearest to stamp_ns, and the gap [s]."""
+    def gap(msg):
+        return abs(Time.from_msg(msg.header.stamp).nanoseconds - stamp_ns)
+    best = min(messages, key=gap)
+    return best, gap(best) * 1e-9
 
 
 def package_power_limit_w():
@@ -46,14 +56,14 @@ class Tour(Node):
     def __init__(self):
         super().__init__('tour', parameter_overrides=[Parameter('use_sim_time', value=True)])
         self.navigator = Navigator(self)
-        self.truth, self.scan = None, None
+        self.truths, self.scan = deque(maxlen=90), None  # 3 s of truth at 30 Hz
         self.create_subscription(Odometry, '/ground_truth/odom', self.on_truth, 10)
         self.create_subscription(LaserScan, '/scan', self.on_scan, qos_profile_sensor_data)
         self.samples = []  # localization error while driving: (position [m], yaw [rad])
         self.create_timer(1.0, self.sample)
 
     def on_truth(self, msg):
-        self.truth = msg
+        self.truths.append(msg)
 
     def on_scan(self, msg):
         self.scan = msg
@@ -66,15 +76,22 @@ class Tour(Node):
         return (sum(lo <= r <= hi for r in self.scan.ranges), len(self.scan.ranges))
 
     def localization_error(self):
-        """Return (truth [x, y, yaw], position error, yaw error) at the last truth stamp."""
-        if self.truth is None:
-            return None
-        stamp = Time.from_msg(self.truth.header.stamp)
+        """
+        Return (truth [x, y, yaw], position error, yaw error) for the newest belief.
+
+        The belief is TF map -> base_footprint at its newest stamp, the truth the
+        /ground_truth/odom message nearest to it. Looking up TF at the truth's stamp instead
+        fails whenever the odometry filter's newest transform is a few ms older.
+        """
         tf = self.navigator.tf
-        if not tf.can_transform('map', 'base_footprint', stamp):
+        if not self.truths or not tf.can_transform('map', 'base_footprint', Time()):
             return None
-        t = tf.lookup_transform('map', 'base_footprint', stamp).transform
-        p = self.truth.pose.pose
+        stamped = tf.lookup_transform('map', 'base_footprint', Time())
+        msg, gap = nearest_by_stamp(self.truths, Time.from_msg(stamped.header.stamp).nanoseconds)
+        if gap > TRUTH_MATCH_S:
+            return None
+        t = stamped.transform
+        p = msg.pose.pose
         truth = [p.position.x, p.position.y, yaw_of(p.orientation)]
         return (truth, math.hypot(t.translation.x - truth[0], t.translation.y - truth[1]),
                 abs(angle_difference(yaw_of(t.rotation), truth[2])))
