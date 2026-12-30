@@ -1,5 +1,7 @@
-"""Start Gazebo Fortress with the TurtleBot3 Waffle Pi port and bridge it to ROS 2.
+"""
+Start Gazebo Fortress with the TurtleBot3 Waffle Pi port and bridge it to ROS 2.
 
+Usage:
     ros2 launch nightcount_sim sim.launch.py                   # with the Gazebo GUI
     ros2 launch nightcount_sim sim.launch.py headless:=true    # server only, offscreen sensors
 """
@@ -19,7 +21,8 @@ def launch_setup(context):
     world = LaunchConfiguration('world').perform(context)
     headless = LaunchConfiguration('headless').perform(context).lower() == 'true'
 
-    world_path = world if os.path.isabs(world) else os.path.join(sim_share, 'worlds', f'{world}.sdf')
+    world_path = (world if os.path.isabs(world)
+                  else os.path.join(sim_share, 'worlds', f'{world}.sdf'))
     gz_args = f'-r -v 2 {world_path}' + (' -s --headless-rendering' if headless else '')
     gazebo = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(os.path.join(
@@ -51,8 +54,9 @@ def launch_setup(context):
 def generate_launch_description():
     tb3_models = os.path.join(get_package_share_directory('turtlebot3_gazebo'), 'models')
     return LaunchDescription([
-        DeclareLaunchArgument('world', default_value='empty',
-                              description='World in nightcount_sim/worlds, or an absolute .sdf path'),
+        DeclareLaunchArgument(
+            'world', default_value='empty',
+            description='World in nightcount_sim/worlds, or an absolute .sdf path'),
         DeclareLaunchArgument('headless', default_value='false',
                               description='Run only the Gazebo server; sensors render offscreen'),
         # The model's meshes are referenced as model://turtlebot3_common/...
