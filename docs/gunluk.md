@@ -309,3 +309,48 @@ yazarken bu hazır profili seçersek kamera kaybı geri gelir.
 ### Sırada ne var
 Faz 1: slam_toolbox ile harita, AMCL ile lokalizasyon, Nav2 ile 10 waypoint'lik tur; senin
 başlatmanla. Güç limiti açık konu 6 olarak açık duruyor.
+
+---
+
+## 2026-12-30 — Faz 1, blok 1: Keşif ve dünya kararı
+
+### Ne yaptım
+Faz 0'dan devreden açık konuları ve kurulu Nav2 1.1.20 / slam_toolbox 2.6.10 paketlerini inceledim. Sistem paketi gerekmiyor. Senin onayınla Faz 1 dünyası belli oldu:
+- **A:** kendi minimal depo dünyamız. Duvarlar ve raf iskeleti var; marker ve palet yok.
+- **Koridor genişliği:** 2.5 m ("narrow aisle", reach truck ölçüsü).
+
+`phase-1-navigation` dalını main'den açtım. Bu blokta kod yazmadım.
+
+Üç bulgu var:
+1. **TB3 parametre dosyası Humble'a uymuyor.** apt'teki `turtlebot3_navigation2/param/waffle_pi.yaml` daha yeni bir Nav2 sürümüne göre yazılmış: `nav2_behaviors::Spin`, `enable_stamped_cmd_vel`, `docking_server`. Temel olarak Humble'ın `nav2_bringup/params/nav2_params.yaml` dosyasını kullanacağım.
+2. **Humble'da hata kodu yok.** `NavigateToPose` sonucu `std_msgs/Empty`; `FollowWaypoints` sadece `missed_waypoints` indekslerini veriyor. "Ulaşılamadı"nın sebebini sarmalayıcı kendisi çıkarmak zorunda.
+3. **Yasak bölgeler şişirilmiyor.** Humble'da costmap filtreleri (KeepoutFilter) inflation'dan sonra uygulanıyor. Kaynak: `nav2_costmap_2d/src/layered_costmap.cpp`, humble dalı.
+
+### Neden böyle
+- **AWS small warehouse değil, kendi dünyamız.** AWS dünyası indirme ve Classic'ten Fortress'e port gerektiriyordu; düzeni sabit olduğu için Faz 2'de çöpe giderdi; ağır mesh'leri de güç limitli laptopta RTF'yi düşürürdü. Kendi dünyamızı bir layout dosyasından üretiyoruz; Faz 2 aynı üreteci ArUco, QR ve paletle genişletecek. Faz 2'nin senaryo üretecini şimdi yazmak ise faz atlamak olurdu.
+- **2.5 m.** Sektörde VNA ~1.6–2.4 m, reach truck ~2.5–3 m, counterbalance ~3.5–3.8 m. 2.5 m'de navigasyon gerçekçi ve ayarlanabilir kalıyor, Faz 3'te etiketler de ~1.25 m uzakta oluyor.
+- **Raf ayak izleri navigasyon için yasak.** LiDAR 12 cm yükseklikte tarıyor; o düzlemde gerçek bir palet rafının sadece dikmeleri görünür, kirişler üstte kalır. Boş bir bay'in altından robot fiziksel olarak geçebilir, planner da rafın içinden kestirme çizer. Haritayı elle boyamıyorum, çünkü AMCL olmayan duvarları arar ve lokalizasyon bozulur. Ayak izleri layout'tan ayrı bir katman olarak gelecek. KeepoutFilter Humble'da şişirilmediği için, bu katmanın inflation'dan önce uygulanacağı bir yol seçeceğim.
+- **Robot dünya orijininde spawn oluyor.** Böylece map frame dünya frame'iyle çakışır. Faz 3 ve Faz 5'teki ground truth karşılaştırması basitleşir, AMCL'in hatası da Gazebo'daki gerçek poza karşı ölçülebilir.
+- **Bir risk (ana oturumun notu).** Dikmeler 2.7 m arayla diziliyor ve birbirinin aynısı. Bu periyodik desen, SLAM'de yanlış bir loop closure'a, AMCL'de bir bay kaymış bir poza yol açabilir. Bunu üç yolla yakalayacağım: AMCL'in gerçek poza karşı hatasını ölçerek, haritayı layout'la üst üste koyarak, ve gerekirse depoya asimetrik özellikler ekleyerek.
+
+### Yeni kavram
+**Costmap ve katmanları.** Nav2 dünyayı 2D bir hücre ızgarası olarak görür. Hücre maliyetleri: 0 serbest, 253 "robotun gövdesi değer", 254 engel, 255 bilinmiyor. Izgara, sırayla yazan katmanlardan (plugin) oluşur:
+- static layer haritayı kopyalar,
+- obstacle layer LiDAR'ın o an gördüğünü işaretler,
+- inflation layer engellerin etrafına maliyet yayar.
+
+İki costmap var. Global costmap map frame'de bütün haritayı kapsar; planner bunu kullanır. Local costmap odom frame'de robotla birlikte kayan küçük bir penceredir; controller bunu kullanır.
+
+**Inflation radius ve cost_scaling_factor.** Humble'daki formül (`inflation_layer.hpp`):
+- robot yarıçapı içinde maliyet 253,
+- oradan `inflation_radius`'a kadar `252·exp(−k·(d − r))` ile azalır,
+- ötesinde sıfırdır.
+
+Varsayılanlarla (r = 0.22 m, radius 0.55 m, k = 3.0) 2.5 m'lik bir koridorun ortasında 1.4 m genişliğinde sıfır maliyetli bir bant kalır. O bantta planner'ın "ortada kal" diye bir tercihi yoktur. Nav2 tuning guide bu yüzden gradyanın koridorun tamamını kaplamasını öneriyor.
+
+**Costmap filter (keepout).** Haritadan ayrı bir maske görüntüsü, yasak bölgeleri costmap'e engel olarak yazar. Humble'da filtreler bütün katmanlardan sonra çalışıyor; inflation bu bölgeleri görmüyor, yani etraflarında gradyan oluşmuyor. Planner robotun merkezini bölgenin tam kenarından geçirebilir, gövde de içeri taşar.
+
+**ROS 2 action.** Uzun süren bir istek için kullanılan bir protokol: bir goal gönderirsin, süre boyunca feedback alırsın, sonunda bir result gelir; istersen yarıda iptal edebilirsin. Nav2'nin `NavigateToPose`'u bir action. Humble'da result boş olduğu için başarısızlığın sebebini sarmalayıcı kendisi çıkarmalı.
+
+### Sırada ne var
+Sahne üreteci ve depo dünyası, ardından slam_toolbox ile harita.
