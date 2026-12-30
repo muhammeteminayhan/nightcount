@@ -114,6 +114,7 @@ wait "$RTF_JOB"; RTF_JOB=""
 log "RTF while driving: $(grep 'window RTF' "$OUT/rtf.txt" || echo 'not measured; see rtf.txt')"
 
 if [ "$MODE" = map ] && [ "$status" = 0 ]; then
+  mkdir -p "$ROOT/maps"  # map_saver does not create it, and fails late, after the whole drive
   if ! ros2 run nav2_map_server map_saver_cli -f "$ROOT/maps/example_warehouse" \
       --ros-args -p save_map_timeout:=10.0 > "$LOGS/map_saver.log" 2>&1; then
     log "map_saver failed; see $LOGS/map_saver.log"; exit 1
