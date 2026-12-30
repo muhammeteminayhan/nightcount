@@ -96,10 +96,19 @@ değil, altyapısı.** Katkı şu iki şeyde:
 
 ### Yığın ömrü — README'ye yazılacak, saklanmayacak
 
-Bu üçlünün tamamı **2027 Mayıs civarında** desteğini yitiriyor:
-Ubuntu 22.04 (Nisan 2027), ROS 2 Humble (31 Mayıs 2027), Gazebo Fortress
-(Mayıs 2027). Proje 6-8 hafta süreceği için **projeyi tehdit etmiyor**, ama
-repoyu 2027 ortasında açan birinin göreceği ilk şey bu.
+Bu üçlünün tamamı **Mayıs 2027'de** desteğini yitiriyor:
+Ubuntu 22.04 (standart güvenlik bakımı Mayıs 2027), ROS 2 Humble (Mayıs 2027),
+Gazebo Fortress (Mayıs 2027). Proje 6-8 hafta süreceği için **projeyi tehdit
+etmiyor**, ama repoyu 2027 ortasında açan birinin göreceği ilk şey bu.
+
+Kaynaklar (29 Aralık 2026'da doğrulandı; README'de bunlara link ver):
+
+| Bileşen | Kaynakta yazan | Kaynak |
+|---|---|---|
+| Ubuntu 22.04 | Standard security maintenance: May 2027 (ESM: May 2032) | https://ubuntu.com/about/release-cycle |
+| ROS 2 Humble | "Humble Hawksbill (May 2022 - May 2027)" | REP 2000: https://github.com/ros-infrastructure/rep/blob/master/rep-2000.rst |
+| Gazebo Fortress | Sep 2021 – May 2027, LTS | https://gazebosim.org/docs/latest/releases/ |
+| Humble + Fortress | "Recommended combination" | https://gazebosim.org/docs/latest/ros_installation/ |
 
 Bu bir zayıflık değil, **belgelenecek bir tasarım kararı.** Humble'ın
 ekosistemi en geniş olan ROS 2 sürümü — en çok driver ve paket ona port
@@ -110,6 +119,19 @@ nedenini bilmeyenden daha çok saygı görür.
 
 Jazzy'ye (Ubuntu 24.04 + Gazebo Harmonic, destek 2029) geçmek istersem
 bu tablodaki üç satırı değiştirip bana söyle; faz planının geri kalanı aynı kalır.
+
+### Ortam izolasyonu
+
+Geliştirme makinesinde başka ROS 2 projeleri ve simülasyonları da çalışıyor.
+nightcount onlardan izole çalışır:
+
+- Her terminal `scripts/shell.sh` ile açılır: temiz bir ortam başlatır ve
+  `scripts/env.sh`'ı yükler. `env.sh` sadece `/opt/ros/humble`'ı ve bu
+  workspace'i source eder; shell'de zaten bir ROS ortamı varsa reddeder.
+- `ROS_DOMAIN_ID=31`, `ROS_LOCALHOST_ONLY=1`, `IGN_PARTITION=nightcount`.
+- Başka bir workspace bu ortamda asla source edilmez.
+- RTF veya zamanlama ölçmeden önce makinede başka bir simülasyonun koşup
+  koşmadığını kontrol et. Koşuyorsa ölçümü ertele ya da sonuca not düş.
 
 ---
 
@@ -184,6 +206,12 @@ scenario.yaml ──> sim world + ground truth DB
    **Başlangıç robotu: TurtleBot3 Waffle Pi** — Humble'da en iyi desteklenen,
    kamera + LiDAR'ı hazır olan model. Hızlı başlamak için bu, sonra gerekirse
    değiştiririz (Faz 3'e bak).
+   **Not (29.12.2026'da doğrulandı):** Humble'daki resmî `turtlebot3_gazebo`
+   paketi Gazebo Classic'e bağlı (`gazebo_ros_pkgs`, `libgazebo_ros_*.so`
+   plugin'leri); Fortress'te olduğu gibi çalışmaz. Waffle Pi modeli
+   `nightcount_sim` içinde Fortress system'leri ve `ros_gz_bridge` ile port
+   edilir. Mesh ve URDF apt'deki `turtlebot3_description` ve
+   `turtlebot3_gazebo` paketlerinden gelir; sensör değerleri Classic modelle aynı.
 
 **Kapı kriteri — 6 kontrol, hepsinin ham çıktısı `docs/00-environment.md`'de:**
 
