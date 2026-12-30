@@ -1,0 +1,276 @@
+# nightcount — öğrenme günlüğü
+
+Her iş bloğundan sonra dört başlık: **Ne yaptım / Neden böyle / Yeni kavram / Sırada ne var.**
+Teknik terimler İngilizce bırakıldı.
+
+---
+
+## 2026-12-29 — Faz 0, blok 1: Ortam keşfi ve yığın doğrulaması
+
+### Ne yaptım
+Makinedeki mevcut kurulumu çıkardım ve CLAUDE.md'deki yığın tablosunu güncel resmî kaynaklarla
+karşılaştırdım: REP 2000, ubuntu.com release cycle, gazebosim.org (releases + ROS installation),
+`ros_gz` humble README, Nav2 dokümanı ve ROBOTIS `turtlebot3_simulations` humble branch'i.
+Humble desktop, Nav2, slam_toolbox, `ros_gz` (Fortress) ve TurtleBot3 paketleri zaten apt ile
+kurulu çıktı (hepsi 24 Kasım 2026 tarihli aynı Humble sync'inden).
+
+Doğrulamanın sonucu:
+
+| İddia | Kaynak | Sonuç |
+|---|---|---|
+| Ubuntu 22.04 desteği Nisan 2027'de bitiyor | ubuntu.com: standard security maintenance **May 2027** | Ay yanlış |
+| Humble EOL 31 Mayıs 2027 | REP 2000: "Humble Hawksbill (May 2022 - May 2027)" | Kaynakta gün yok |
+| Fortress EOL Mayıs 2027 | gazebosim.org releases: Sep 2021 – May 2027, LTS | Doğru |
+| Humble ↔ Fortress eşleşmesi | gazebosim.org: "Recommended combination" | Doğru |
+| TB3 Waffle Pi Fortress'te hazır | `turtlebot3_gazebo` (humble) → `gazebo_ros_pkgs`, yani Gazebo Classic | **Yanlış** |
+
+### Neden böyle
+Kurmadan önce doğruladım, çünkü "kurulu" olmak "bu projeye uygun" olmak demek değil: TurtleBot3
+paketi kurulu ama Gazebo Classic için yazılmış. Bunu paket adı söylemiyor; `model.sdf`'in içinde
+`libgazebo_ros_*.so` plugin'lerini görünce anlaşılıyor. docs.ros.org otomatik okumayı bir bot
+koruması (Anubis) ile engelledi. Korumayı atlatmaya çalışmadım; aynı içeriğin GitHub'daki kaynak
+dosyalarını (REP 2000, `ros2_documentation`) okudum.
+
+### Yeni kavram
+
+**Workspace, underlay, overlay.** ROS 2'de *workspace*, `src/` altında paketleri olan ve
+`colcon build` ile bir `install/` klasörü üreten dizindir. `source /opt/ros/humble/setup.bash`
+sistem kurulumunu ortamına ekler: bu senin *underlay*'in. Kendi workspace'inin
+`install/setup.bash`'ini bunun üstüne source edersen o bir *overlay* olur. Overlay'deki bir paket,
+underlay'deki aynı isimli paketi gölgeler. Source etmek zincirlenir ve geri alınamaz; temizlemek
+için yeni bir shell açman gerekir. Senin `~/.bashrc` her terminalde `tosso` workspace'ini overlay
+olarak yüklüyor. O terminalde nightcount derlenirse, nightcount farkında olmadan tosso'yu görür.
+Yerelde çalışıp CI'da kırılan "gizli bağımlılık" hatalarının klasik kaynağı budur.
+
+**ROS_DOMAIN_ID ve DDS discovery.** ROS 2 node'ları birbirini merkezi bir sunucu olmadan bulur:
+alttaki DDS katmanı ağda multicast discovery mesajları yayınlar. Aynı `ROS_DOMAIN_ID`'ye sahip
+her node, diğerlerinin topic'lerini görür. Domain ID farklı UDP port'larına karşılık geldiği için
+farklı domain'ler birbirini hiç görmez. Şu an makinede başka bir projenin simülasyonu domain 42'de
+koşuyor. Aynı domain'de olsaydık `ros2 topic list` onun `/scan`'ini de gösterir, `view_frames`
+iki robotun TF ağacını birbirine karıştırırdı.
+
+**Gazebo Classic, yeni Gazebo (Fortress) ve bridge.** "Gazebo" adı iki ayrı simülatörü anlatıyor:
+eski *Gazebo Classic* (gazebo11) ve sıfırdan yazılıp önce "Ignition" adıyla çıkan yeni *Gazebo*.
+Fortress, yeni Gazebo'nun Humble ile eşleşen LTS sürümü. Classic'te ROS plugin'leri simülatörün
+içinden doğrudan ROS topic'i yayınlar. Fortress'te sensörler önce Gazebo'nun kendi mesajlaşma
+katmanında (gz-transport) yayın yapar; `ros_gz_bridge` bu mesajları ROS topic'lerine çevirir.
+Bu yüzden Classic bir modeli Fortress'e taşımak, plugin'leri Fortress "system"leriyle değiştirmek
+ve bir bridge konfigürasyonu yazmak demek. gz-transport'un da DDS'ten bağımsız kendi discovery'si
+var; onu `IGN_PARTITION` ile izole ediyoruz. Bu makinede bir tuzak daha var: Fortress'in komut
+satırı aracı `ign`; `/usr/bin/gz` ise Gazebo Classic paketine ait.
+
+### Sırada ne var
+Onay bekleniyor: CLAUDE.md düzeltmeleri, TB3 Waffle Pi'yi Fortress'e port etme kararı ve
+simülasyonun diğer projenin deneyi bittikten sonra çalıştırılması. Ardından repo iskeleti ve
+`colcon build`.
+
+---
+
+## 2026-12-29 — Faz 0, blok 2: CLAUDE.md düzeltmeleri, izolasyon ve repo iskeleti
+
+### Ne yaptım
+Onaylanan üç CLAUDE.md düzeltmesini ayrı bir commit olarak yaptım (orijinal hâli ilk commit'te
+duruyor). `scripts/shell.sh` + `scripts/env.sh` ile izole bir ortam kurdum (`ROS_DOMAIN_ID=31`,
+`ROS_LOCALHOST_ONLY=1`, `IGN_PARTITION=nightcount`). 8 paketi `ros2 pkg create` ile oluşturdum;
+`colcon build` 8/8 paket, 3.8 sn, stderr yok. Şablon testleri: 27 test, 0 hata, 0 başarısız,
+5 atlanan (şablonun kendi atladığı copyright testleri). `rosdep check`: tüm bağımlılıklar kurulu.
+
+### Neden böyle
+- **Kaynak paketleri `ament_cmake`, kod paketleri `ament_python`.** bringup/sim/nav launch, world,
+  model ve config taşıyor; CMake'te bunları kurmak tek satır `install(DIRECTORY ...)`. Algı,
+  görev, mutabakat, rapor ve ölçüm Python kodu olacak; orada `setup.py` entry point'leri doğal
+  yol. Hepsini `ament_python` yapmak da mümkündü ama dizin ağaçlarını `setup.py`'de glob'lamak
+  kırılgan.
+- **`env.sh` uyarmak yerine reddediyor.** Uyarı kolayca görmezden gelinir; reddetmek hatayı ilk
+  anda görünür kılar. `~/.bashrc`'yi düzeltmek de bir seçenekti ama diğer projelerini etkilerdi.
+  İlk test bunu kanıtladı: normal terminalinde `AMENT_PREFIX_PATH` içinde `tosso`'nun
+  `dobby_description` ve `dobby_temel` paketleri var.
+- **Paket başına LICENSE dosyalarını sildim.** Monorepo'da kökteki MIT LICENSE yeterli; her
+  `package.xml` zaten `<license>MIT</license>` diyor.
+- **`colcon build --parallel-workers 2`.** Aynı makinede başka bir oturumun zamanlamaya duyarlı
+  deneyi koşuyor; derlemeyi yavaş ama nazik tuttum.
+
+### Yeni kavram
+
+**ament ve colcon.** *ament* ROS 2'nin build sistemi: bir paketin nasıl derlenip `install/`'a
+nasıl kurulacağını tanımlar (`ament_cmake` CMake tabanlı, `ament_python` setuptools tabanlı).
+*colcon* ise build *aracı*: workspace'teki bütün paketleri bulur, `package.xml`'lerden bağımlılık
+sırasını çıkarır ve her paketi kendi build tipine göre derler. Yani colcon orkestra şefi, ament
+enstrüman. `--symlink-install` dosyaları kopyalamak yerine symlink'ler; Python, launch ve config
+değişikliği yeniden build gerektirmez.
+
+**package.xml ve rosdep.** `package.xml` paketin bağımlılık bildirgesi:
+`buildtool_depend` (build aracı), `exec_depend` (çalışma zamanı), `test_depend` (test). Bunlar
+apt paketi adı değil, ROS anahtarıdır; *rosdep* bu anahtarları işletim sisteminin paket
+adlarına çevirir (`robot_state_publisher` → `ros-humble-robot-state-publisher`). `rosdep check`
+sadece eksikleri raporlar, `rosdep install` kurar (sudo ister). Docker ve CI'da (Faz 6)
+`rosdep install` bu bildirgeler sayesinde çalışacak; bildirmediğin bağımlılık orada kırılır.
+
+### Sırada ne var
+TurtleBot3 Waffle Pi modelini Fortress'e port etmek, bridge ve launch dosyası.
+
+---
+
+## 2026-12-29 — Faz 0, blok 3: Waffle Pi'nin Fortress portu, bridge ve launch
+
+### Ne yaptım
+Classic modeldeki beş `libgazebo_ros_*.so` plugin'ini Fortress karşılıklarıyla değiştirdim:
+- IMU, LiDAR ve kamera için gz-sensors'un `<topic>` ve `<ignition_frame_id>` alanları; LiDAR tipi `ray` yerine `gpu_lidar`.
+- Sürüş için DiffDrive system.
+- Tekerlek açıları için JointStatePublisher system.
+
+Geometri, kütle ve sensör parametrelerine dokunmadım. `config/bridge.yaml` sekiz topic'i
+Gazebo'dan ROS'a, `/cmd_vel`'i ROS'tan Gazebo'ya taşıyor. `launch/sim.launch.py` sırayla
+Gazebo'yu (istenirse headless) açıyor, robotu spawn ediyor, bridge'i ve `robot_state_publisher`'ı
+başlatıyor. İlk uçtan uca çalıştırmada robot spawn oldu, topic'ler aktı, TF ağacı tamdı ve teleop
+robotu sürdü.
+
+### Neden böyle
+- **TurtleBot4 veya Classic yerine port.** Fortress'e yerli bir alternatif vardı:
+  `ros-humble-turtlebot4-simulator`. Ama o başka bir robot (Create 3 tabanı, OAK-D kamera) ve
+  CLAUDE.md'deki TB3 kararından sapardı. Classic'te kalmak da yığını ikiye bölerdi. Port, küçük
+  bir diff'le Classic modelin sensör değerlerini korudu.
+- **`robot_state_publisher` için upstream URDF.** Kendi URDF'imi yazmadım; `turtlebot3_gazebo`'nun
+  URDF'inde link ve joint adları SDF ile birebir aynı. Bunun bedeli: upstream SDF ile URDF
+  arasında ~1 cm'lik bir z farkı var. SDF'te `base_link` model orijininde duruyor, URDF'te 0.010 m
+  yukarıda. Bu ROBOTIS'in kendi tutarsızlığı. Sensör konumlarını etkilediği için Faz 3'teki
+  menzil ölçümünden önce karara bağlayacağız.
+- **Bridge `lazy: false`.** `lazy: true` olsaydı bridge, ROS tarafında abone yokken Gazebo
+  topic'ine de abone olmaz, CPU kazandırırdı. Ama aşağıdaki "yetişme" davranışı yüzünden sonradan
+  gelen ilk abone simülasyonu bir süre yavaşlatırdı. Kamera bu projede zaten hep lazım; sabit bir
+  maliyet, sürprizli bir maliyetten iyidir.
+- **Görüntü `camera_rgb_optical_frame` ile etiketli**, `camera_rgb_frame` ile değil (aşağıda neden).
+- **Classic'teki tekerlek tork ve ivme limitlerini taşımadım.** Fortress DiffDrive'ın
+  parametreleri farklı; hız limitleri Faz 1'de Nav2 tarafında ayarlanacak.
+
+### Yeni kavram
+
+**TF ağacı.** Robotun her parçasının (gövde, tekerlek, lidar, kamera) kendi koordinat sistemi,
+yani *frame*'i var. `tf2` bu frame'leri bir ağaçta tutar; her kenar "bu frame ebeveynine göre
+nerede" sorusunun zamana bağlı cevabıdır. Gövdeye vidalı parçalar `/tf_static`'te bir kez
+yayınlanır; bunu `robot_state_publisher` URDF'ten üretir. Hareketli ilişkiler ise `/tf`'te sürekli
+akar: `odom → base_footprint`'i Gazebo'nun DiffDrive'ı yayınlıyor. Ağaçta tek bir kopukluk, iki
+yakadaki frame'ler arasında dönüşümü imkânsız kılar. O durumda Faz 3'te kamera frame'indeki bir
+ArUco tespitini map frame'ine taşıyamazsın. `map` frame'i henüz yok; Faz 1'de lokalizasyon
+`map → odom` kenarını ekleyecek.
+
+**Optical frame.** REP 103'e göre gövde frame'lerinde x ileri, y sol, z yukarı bakar. Kameranın
+`_optical` frame'inde ise z ileri (bakış yönü), x sağ, y aşağı bakar; bu, görüntü piksellerinin ve
+OpenCV'nin konvansiyonu. OpenCV'nin ArUco poz tahmini sonucunu bu eksenlerde verir. Görüntüyü
+gövde frame'iyle etiketlersen her tespit map'e yanlış eksenlerle, dönük düşer. Hata sessizdir;
+ancak RViz'de ya da ground truth'la ölçünce görünür.
+
+**Sim time.** Gazebo kendi saatini tutar; bridge bu saati `/clock`'a taşır. `use_sim_time: true`
+olan node zamanı duvar saatinden değil bu topic'ten okur. Böylece simülasyon gerçek zamandan yavaş
+koşsa bile (RTF < 1) bütün node'lar aynı saatte kalır. Bir node'un sim time, diğerinin wall time
+kullanması, TF'teki "extrapolation into the future/past" hatalarının en sık sebebidir. Bu yüzden
+`robot_state_publisher`'a `use_sim_time: True` verdim; Faz 1'de Nav2 ve slam_toolbox da aynı
+parametreyi alacak.
+
+**Sensör zamanlaması ve geç gelen abone.** Fortress'te abonesi olmayan sensör iş yapmaz. Sensors
+system abonesiz kamerayı ve lidar'ı render etmez (`HasConnections()`), IMU system de abonesizken
+güncellemeyi atlar. Ama bir sonraki güncelleme zamanı "şimdi + periyot" olarak değil, "önceki
+hedef + periyot" olarak ilerler (gz-sensors `Sensor::Update`: `nextUpdateTime += delta`). Bu
+yüzden uzun süre abonesiz kalan bir sensöre biri abone olunca sensör, kaçırdığı periyotları her
+fizik adımında (1 ms) birer birer yayınlayarak yetişir. Kamera bunu yaparken her adımda bir kare
+render eder ve simülasyon yavaşlar. Port testinde, bridge olmadan geç abone olduğumda IMU ve kamera
+stamp'leri 1 ms arayla geldi. Bizim launch'ta bridge en baştan abone olduğu için bu hiç
+yaşanmıyor. Tekrar üretmek için: `scripts/late_subscriber_check.sh`.
+
+### Sırada ne var
+Diğer oturumun ölçümü bitince altı kapı kontrolünü sessiz makinede yeniden koşmak (headless ve GUI),
+kamera hızının neden düşük göründüğünü ölçmek, `docs/00-environment.md`'yi doldurmak ve Faz 0
+kapısında durmak.
+
+---
+
+## 2026-12-30 — Faz 0, blok 4: Kapı kontrolleri, kamera kaybı ve güç limiti
+
+### Ne yaptım
+Diğer oturumun ölçümleri bitince altı kapı kontrolünü sessiz makinede, headless simülasyonda iki
+kez koştum. İkinci koşuda altısı da geçti:
+- `ros2 doctor` kritik hata vermedi.
+- `/scan` 4.98 Hz.
+- Kamera reliable aboneye 30.12 Hz, eksiksiz geldi.
+- TF ağacı tek parça.
+- Teleop robotu 0.598 m ileri götürüp 85.5° döndürdü.
+- RTF 0.995.
+
+İlk koşuda RTF 0.771 çıkmıştı. Bunu ve iki ölçüm bulgusunu kovaladım:
+1. Best-effort aboneler kamera karelerinin %9.7–25.8'ini kaybediyor. Sebep: Fast DDS'in paylaşımlı
+   bellek segmenti bir kareden küçük.
+2. Laptop'un termal yönetimi sürekli yükte CPU paket güç limitini 10 W'a kadar indiriyor. GUI'de
+   RTF, başlangıçtan 45–75 sn sonra 0.17–0.37'ye düşüyor. Headless'ta 10 dakikalık bir koşunun
+   toplam RTF'si 0.946; limit çöktükten sonra üç kez 10–20 sn boyunca 0.40–0.44'e indi.
+
+Reboot sonrası `colcon build` ve `colcon test`'i yeniden koştum. Launch dosyasında dört lint
+ihlali çıktı (iki uzun satır, iki docstring kuralı); düzelttim. Sonuç: 31 test, 0 başarısız,
+5 atlanan. Tüm ham çıktılar ve ölçüm tabloları `docs/00-environment.md`'de.
+
+### Neden böyle
+- **`ros2 topic hz`'nin söylediğiyle yetinmedim.** 27 Hz hem "kamera yavaş yayınlıyor" hem
+  "kareler yolda kayboluyor" anlamına gelebilirdi. Aynı topic'e önce best-effort, sonra reliable
+  bir abone bağlayıp mesajların header stamp'lerine baktım. Reliable abonede stamp'ler 33 ms arayla
+  eksiksizdi: yayıncı sağlam, kayıp taşımada. Sonra tek bir değişkeni, segment boyutunu, A-B-A
+  düzeninde değiştirdim. Ortadaki B'de kayıp sıfır, iki yanındaki A'larda %10.9–16.8. A-B-A, "o sırada
+  makine daha sakindi" açıklamasını dışarıda bırakıyor.
+- **İlk hipotezim yanlış çıktı; bunu ölçerek gördüm.** RTF düşük çıkınca GPU seçiminden
+  şüphelendim, çünkü Gazebo'nun belleğinde Intel'in `iris` sürücüsü görünüyordu. GPU seçimini
+  değiştiren dört varyantın dördü de aynı 0.995'i verdi. Üstelik `nvidia-smi` tablosunu süzen
+  grep'im hatalıydı; Gazebo aslında NVIDIA'daydı. Varyantları ölçmeden "NVIDIA'ya zorla" deseydim,
+  var olmayan bir problemi "çözmüş" olacaktım.
+- **Ortalama değil, zaman serisi.** `measure_rtf.py`'ye 5 sn'lik dilimler ve ≥ 50 ms süren fizik
+  adımlarını sayan bir mod ekledim. GUI'deki düşüşün "baştan beri yavaş" değil "40–70 sn sonra
+  birden" olduğunu ancak böyle gördüm. Bu da beni ısıya değil güç limitine götürdü, çünkü paket
+  sıcaklığı o anda 53 °C'ydi.
+- **Kamera kararını sana bırakıyorum.** İki yol var: (1) ortama dokunmadan, algı node'u kameraya
+  reliable abone olur; (2) `ROS_LOCALHOST_ONLY=1` yerine segmenti büyüten bir XML profili. İkincisi
+  CLAUDE.md'deki izolasyon sözleşmesini değiştiriyor, o yüzden onayın olmadan yapmadım. Benim
+  önerim (1): ortam aynı kalır, Faz 3'te ölçeceğimiz tespit recall'ı taşıma kaybıyla karışmaz.
+- **Sistem ayarlarına dokunmadım.** Güç limitini thermald mı firmware mı indiriyor, bunu ayırmak
+  root istiyor; karar senin.
+- **Lint hatalarını "zararsız" diye geçmedim.** Davranışı etkilemiyorlardı, ama Faz 6'daki CI
+  bunları kırmızıya çevirirdi. Ayrıca "testler geçiyor" cümlesini ancak gerçekten geçince
+  kurabilirim.
+
+### Yeni kavram
+
+**QoS (Quality of Service).** ROS 2'de her yayıncı ve abone, mesajların nasıl taşınacağına dair
+bir sözleşme beyan eder. En önemli alan *reliability*: `reliable` kaybolan veriyi yeniden ister,
+`best_effort` istemez. *history/depth* kuyruğun kaç mesaj tutacağını belirler. İki taraf ancak
+uyumluysa eşleşir. Reliable yayıncı ile best-effort abone eşleşir ve teslimat best-effort olur.
+Best-effort yayıncı ile reliable abone ise *hiç eşleşmez*: mesaj gelmez, log'da sadece bir
+"incompatible QoS" uyarısı görürsün. Bu, ROS 2'nin en sinsi tuzaklarından biri; iki tarafın
+QoS'unu `ros2 topic info -v` gösterir. Sensör verisinde best effort yaygındır, çünkü geç gelen
+kamera karesi zaten işe yaramaz. Ama kayıp sessizdir: hiçbir yerde hata görmezsin, sadece daha az
+kare gelir.
+
+**Fast DDS paylaşımlı bellek (SHM) taşıması.** Aynı makinedeki iki ROS 2 süreci veriyi ağ
+yığınından geçirmez. Fast DDS `/dev/shm` altında paylaşımlı bellek segmentleri açar; yazan süreç
+veriyi oraya koyar, okuyan oradan alır. Segmentin boyutu katılımcı başına sabittir (burada
+512 KiB). 640×480 RGB bir kare 921.600 bayt, yani segmentin neredeyse iki katı. Fast DDS'in
+dokümanı bunu açıkça yüksek veri kaybı riski olarak işaret ediyor. Reliable abone eksik veriyi
+yeniden ister, best-effort istemez. Faz 3'te QR kodlarını okuyabilmek için kamera çözünürlüğünü
+yükseltirsek kare büyür ve bu sorun da büyür; o kararı verirken bunu hatırla.
+
+**Real-time factor ve güç limiti.** RTF, simülasyon zamanının gerçek zamana oranıdır: 1.0 gerçek
+zamanlı, 0.5 iki kat yavaş. Ortalama RTF kısa duraklamaları gizler; bu yüzden zaman serisine ve en
+uzun fizik adımlarına bakıyoruz. Laptop CPU'larında iki güç limiti var: PL2 kısa patlamalar için
+(burada 168 W), PL1 uzun süreli ortalama için. Bu makinede bir termal kontrolcü, gecikmeyle ısınan
+bir sensöre bakıp PL1'i sürekli yükte 10 W'a kadar indiriyor; CPU o anda 0.7 GHz'e düşüyor. Isıl
+kısma sayaçları sıfır kalıyor, çünkü bu ısıl değil güç kısması. Sim time kullanan bir sistemin
+*doğruluğu* bundan etkilenmez, çünkü her şey simülasyon saatinde akar; sadece *duvar saati* uzar.
+Ama duvar saatine bağlı bir timeout varsa sistem sessizce yanlış sonuç üretir. Bu yüzden Faz 4'teki
+timeout'lar sim time'da olacak.
+
+**Headless rendering (EGL).** Gazebo kamera ve `gpu_lidar` sensörlerini pencere açmadan GPU'da
+render eder. Bunun için bir ekran penceresi yerine EGL ile ekransız bir OpenGL context'i kurar.
+Hangi GPU'nun kullanıldığını doğrulamanın yolu, `nvidia-smi` süreç tablosunda Gazebo'nun PID'ini
+aramaktır. İsimle aramak yanıltır, çünkü tablo süreç adını kısaltır; bunu bizzat yaşadık. GPU'su
+olmayan bir CI makinesinde (Faz 6) render CPU'da yapılmak zorunda kalacak; RTF'yi orada ayrıca
+ölçmemiz gerekecek.
+
+### Sırada ne var
+Faz 0 kapısındayız: kanıtlar, üç öğrenim ve senin onayın. Onaydan sonra Faz 1 (slam_toolbox ile
+harita, AMCL, Nav2). Ondan önce iki karar senin: kamera taşıması (1 mi, 2 mi) ve güç limiti için
+bir şey yapmak isteyip istemediğin.
