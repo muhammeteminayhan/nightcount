@@ -392,3 +392,52 @@ Bir test hem geometriyi hem de commit'lenen çıktıların üreteçle aynı oldu
 - Nav2 parametreleri: Humble tabanı, RPP controller, 2.5 m koridora göre inflation.
 - slam_toolbox ayarları: loop closure penceresini dikme aralığının altına indirmek.
 - Haritalama.
+
+---
+
+## 2026-12-31 — Faz 1, blok 3: Nav2 ayarları, hedef sarmalayıcısı ve makine paylaşımı
+
+### Ne yaptım
+**Nav2 ve slam_toolbox ayarları** (`nightcount_nav`). Tek launch dosyası var: `slam:=true` ile slam_toolbox haritalama yapıyor, aksi halde AMCL kaydedilmiş haritada lokalize ediyor. Costmap'ler layout map'i (`/layout_map`), AMCL SLAM haritasını (`/map`) kullanıyor. Yığını headless olarak ayağa kaldırdım. Bütün lifecycle node'lar `active` oldu ve global costmap'te 2. koridorun kesiti tasarlandığı gibi çıktı: raf yüzlerinde lethal, koridor ortasında en düşük maliyet. Kesitin sayılarını kapı koşusu `results/`'a yazacak.
+
+**Hedef sarmalayıcısı** (`nightcount_mission`). `navigator.py` her hedefi Nav2'ye veriyor ve sonucu şu durumlardan biriyle döndürüyor: `reached`, `unreachable`, `failed`, `stopped_short`, `timeout`, `rejected`, `canceled`. `tour.py` bir rotayı tur tur sürüyor. Her hedef için sim ve wall süresini, PL1'i, AMCL'in ground truth'a göre hatasını ve LiDAR'ın kaç ışınının dönüş aldığını JSON'a yazıyor. Tur yarıda kesilse de JSON yazılıyor; kesilme sebebi ve kesilen hedef `error` alanında duruyor.
+
+**Simülatörsüz test.** Sarmalayıcıyı sahte Nav2 action server'larına karşı test ettim. Yedi senaryo var, her outcome için bir tane, ve 5 tekrarda da kararlı geçti. Kodu bu testler için yeniden okurken üç hata buldum ve düzelttim:
+1. `wait_for_server` node'u spin etmiyor. İlk `/clock` mesajından önce sim time 0 okunuyor ve ilk hedefin süresi simülasyonun bütün geçmişini içeriyordu. Sahte saat bu hatayı yakalamak için 1000 s'den başlıyor.
+2. Son poz, sonuç anından eski bir TF'ten okunabiliyordu. Artık sonucun sim zamanına ait TF bekleniyor.
+3. Cevap vermeyen bir sunucu sarmalayıcıyı sonsuza kadar bekletebiliyordu. Artık wall time sınırı var ve aşılırsa hata fırlatılıyor.
+
+**Kapı koşucusu.** `scripts/phase1_gate.sh` (`map`, `tour`, `blocked` modları) ve `scripts/run_group.sh` (süreç grubuyla başlat/durdur). `scripts/check_map.py` SLAM haritasını layout'la karşılaştırıyor. Bu script'i sentetik haritalarla doğruladım: birebir haritada her dolu hücre bir dikmenin ya da duvarın üstünde. Bir göz (2.7 m) kaydırılmış haritada ise rafların ortası yine örtüşüyor, ama duvarlar ve raf uçları ele veriyor.
+
+**Makine ve kesinti.** 30 Aralık 18:08'de makine GNOME'un kapatma penceresinden kapatıldı. Syslog'da düzenli bir kapanış var, çökme ya da termal kapanma yok. O sırada başlattığım haritalama koşusu yarıda kaldı ve çıktısı kayboldu; elde harita yok. Makine 01:31'de açıldığında PL1 56 W'tı (önceki ölçümlerde 132–140 W). Aynı makinede CAN-in-the-loop oturumu yaklaşık 3,2 saatlik bir zamanlama ölçümü yapıyor. O bitene kadar simülasyon çalıştırmıyorum; testlerimi 0–3 numaralı çekirdeklere sabitledim.
+
+### Neden böyle
+- **RPP, DWB değil.** Regulated Pure Pursuit planlanan yolu, yani koridor orta hattını, yakından ve öngörülebilir şekilde takip ediyor. Yola dönmek için yerinde dönüyor ve hesap olarak ucuz. DWB her döngüde yüzlerce yörünge örnekleyip puanlıyor; güç limitli bir laptopta bu CPU'yu simülasyondan çalar, 2.5 m koridorda da ona gerek yok.
+- **Inflation koridora göre.** `inflation_radius` 1.3 m ve `cost_scaling_factor` 2.5 seçtim. Gradyan raf yüzünden koridor ortasına (1.25 m) kadar uzanıyor. Formüle göre ortadaki maliyet yaklaşık 20/254: geçilebilir, ama her iki yöne sapmak maliyeti artırıyor.
+- **NavFn `tolerance: 0`.** Varsayılan 0.5, engelli bir hedef için 0.5 m içindeki en yakın serbest hücreye plan yapar. Nav2 o noktaya varınca "başarılı" der ve robot hedefte değildir. Bir viewpoint engelliyse bunun sessizce kayması değil, raporlanması gerek. Yine de sarmalayıcı başarıdan sonra son pozu kendisi kontrol ediyor (`stopped_short`).
+- **Sonucu sarmalayıcı sınıflandırıyor.** Humble'da `NavigateToPose` sonucu boş. Abort sonrası robotun son pozundan yeniden plan istiyorum: yol yoksa `unreachable`, varsa `failed`. Bu ayrım Faz 4 için önemli. `unreachable` o gözlerin `not_surveyed` olması demek; `failed` ise tekrar denemeye değer bir navigasyon sorunu.
+- **Depo olgusu ve altyapı hatası ayrı.** Hedef bütçesi sim time'da; güç limiti simülasyonu yavaşlatsa da sonuç değişmiyor. Sunucu yoksa, saat gelmiyorsa ya da TF yoksa sarmalayıcı bir outcome uydurmuyor, hata fırlatıyor. "Bu göze ulaşılamadı" bir depo olgusu; "Nav2 çalışmıyor" değil.
+- **Sahte sunucularla test.** Gerçek yığın dakikalar içinde ayağa kalkıyor ve makine paylaşımlı. Ayrıca `timeout`, `rejected` ve `failed` dalları gerçek bir turda hiç oluşmayabilir. Sahte sunucu her dalı saniyeler içinde ve deterministik olarak sınıyor. Ayrı bir ROS domain'inde (97) koşuyor ki çalışan bir simülasyonun `/clock`'una karışmasın. Gerçek Nav2 ile uçtan uca smoke test Faz 6'nın CI işi.
+- **Her denemenin kendi klasörü var.** Kapı "arka arkaya 3 tur" diyor. Başarısız bir deneme üzerine yazılırsa kanıt kaybolur ve kapı geçmiş gibi görünür. Bu yüzden her koşu `results/phase1/<mod>-<zaman>/` altında kalıyor.
+- **Ölçüm sırasında simülasyon yok.** Diğer oturumun ölçümü SCHED_FIFO ile zamanlama ölçüyor. Gazebo ve Nav2'nin CPU yükü ve bellek trafiği o ölçümü bozar; onların yükü de benim RTF'imi bozar. Beklemek ikisi için de doğru.
+
+### Yeni kavram
+**Lifecycle node.** Nav2'nin sunucuları (planner, controller, bt_navigator, map_server, AMCL) durumu olan node'lar: `unconfigured → inactive → active`. `configure` adımında parametreler okunur ve kaynaklar ayrılır; `activate` ile yayın ve iş başlar. Bir `lifecycle_manager` bu geçişleri sırayla yapar; bir node aktifleşemezse sonrakileri başlatmaz. Bu yüzden "yığın hazır mı?" sorusunun cevabı süreçlerin var olması değil, `ros2 lifecycle get /bt_navigator`'ın `active` demesi; kapı koşucusu bunu bekliyor. Layout map sunucusunun kendi lifecycle manager'ı var, böylece hem SLAM hem AMCL modunda ayağa kalkıyor.
+
+**Behavior tree ve recovery.** `bt_navigator` bir hedefi sabit bir kod yolu yerine XML'de tanımlı bir ağaçla yürütüyor. Humble'ın varsayılan ağacının akışı şöyle:
+- saniyede bir yeniden plan yapar ve yolu takip eder;
+- plan ya da takip başarısız olursa ilgili costmap'i temizleyip bir kez daha dener;
+- yine olmazsa sırayla costmap temizleme, yerinde dönme (spin), bekleme ve geri gitme (backup) dener;
+- bu döngüye 6 kez izin verir, sonra hedefi abort eder.
+
+Engelli waypoint'te göreceğimiz şey bu: Nav2 hemen "olmaz" demiyor, önce recovery'leri deniyor. Sarmalayıcı bu sayıyı feedback'teki `number_of_recoveries` alanından okuyup sonuca yazıyor.
+
+**AMCL.** Adaptive Monte Carlo Localization robotun haritadaki pozunu yüzlerce aday pozla (particle) temsil ediyor. Robot hareket ettikçe particle'lar odometriye göre kaydırılıyor ve gürültü ekleniyor. Her LiDAR taramasında her particle, o pozdan bakılınca taramanın haritaya ne kadar uyduğuna göre ağırlıklandırılıyor ve yeniden örnekleniyor. Çıktı `map → odom` transform'u, yani odometrinin biriken kaymasını düzelten düzeltme. Başlangıç pozunu dock olarak verdim (`set_initial_pose`). Dikmeler 2.7 m'de bir tekrar ettiği için bütün haritaya yayılmış bir başlangıç, bir bay kaymış bir pozda yakınsayabilirdi.
+
+### Sırada ne var
+CAN ölçümü bitince sırayla:
+1. Haritalama koşusu (`map`) ve harita kontrolü: aliasing var mı, açık konu #3 yeterli yapı buluyor mu.
+2. AMCL ile 10 waypoint'lik turun 3 kez arka arkaya koşusu (`tour`).
+3. Engelli waypoint koşusu (`blocked`).
+
+Sonra kapı kanıtı ve senin onayın.
