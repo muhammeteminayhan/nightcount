@@ -1,0 +1,7 @@
+#!/usr/bin/env python3
+"""Entry point: see nightcount_sim/generate.py."""
+import sys
+
+from nightcount_sim.generate import main
+
+sys.exit(main())

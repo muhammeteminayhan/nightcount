@@ -1,0 +1,37 @@
+# Static geometry of the nightcount warehouse. Units: metres.
+#
+# nightcount_sim/warehouse.py turns this file into the Gazebo world (worlds/warehouse.sdf)
+# and the layout map for Nav2 (maps/warehouse_layout.{pgm,yaml}). Phase 1 has walls and
+# rack frames only; Phase 2 adds bay markers, pallets and QR codes on top of this layout.
+#
+# Frames: x runs along the aisles, y across them, from south to north. The robot docks in
+# the west cross-aisle, in line with `dock_aisle`; the generator puts that dock at the world
+# origin, so the robot spawns at (0, 0) facing +x and the SLAM map frame starts on the
+# world frame.
+
+aisle_width: 2.5          # clear width between the fronts of two facing racks
+cross_aisle_width: 3.0    # clear width between the rack ends and the east/west walls
+dock_aisle: 2             # 1-based, counted from the south
+
+wall:
+  thickness: 0.2
+  height: 3.0
+  clearance: 0.2          # gap between a wall and the back of the rack standing against it
+
+rack:
+  bays: 5                 # bays per rack, along x
+  bay_pitch: 2.7          # upright centre to upright centre (beam length for 3 pallets)
+  depth: 1.1              # front face to back face of one rack
+  flue: 0.2               # gap between two racks standing back to back
+  upright_size: 0.1       # square section of an upright
+  height: 3.0
+  beam_heights: [1.2, 2.4]  # top of each beam level; level 1 is the floor
+  beam_section: [0.05, 0.12]  # beam width (y) and height (z)
+
+# Rack rows from south to north. A row of one rack stands against a wall; a row of two
+# racks stands back to back in the middle. An aisle runs between consecutive rows.
+rows:
+  - [A]
+  - [B, C]
+  - [D, E]
+  - [F]
