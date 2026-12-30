@@ -22,7 +22,9 @@ from nav_msgs.msg import Odometry
 import rclpy
 from rclpy.node import Node
 from rclpy.parameter import Parameter
+from rclpy.qos import qos_profile_sensor_data
 from rclpy.time import Time
+from sensor_msgs.msg import LaserScan
 import yaml
 
 from nightcount_mission.navigator import Navigator, yaw_of
@@ -44,13 +46,24 @@ class Tour(Node):
     def __init__(self):
         super().__init__('tour', parameter_overrides=[Parameter('use_sim_time', value=True)])
         self.navigator = Navigator(self)
-        self.truth = None
+        self.truth, self.scan = None, None
         self.create_subscription(Odometry, '/ground_truth/odom', self.on_truth, 10)
+        self.create_subscription(LaserScan, '/scan', self.on_scan, qos_profile_sensor_data)
         self.samples = []  # localization error while driving: (position [m], yaw [rad])
         self.create_timer(1.0, self.sample)
 
     def on_truth(self, msg):
         self.truth = msg
+
+    def on_scan(self, msg):
+        self.scan = msg
+
+    def scan_returns(self):
+        """Return (beams with a return, beams) of the last scan: structure the LiDAR sees."""
+        if self.scan is None:
+            return None
+        lo, hi = self.scan.range_min, self.scan.range_max
+        return (sum(lo <= r <= hi for r in self.scan.ranges), len(self.scan.ranges))
 
     def localization_error(self):
         """Return (truth [x, y, yaw], position error, yaw error) at the last truth stamp."""
@@ -80,6 +93,9 @@ class Tour(Node):
             entry['truth_pose'] = [round(v, 4) for v in error[0]]
             entry['localization_error_m'] = round(error[1], 4)
             entry['localization_yaw_error_rad'] = round(error[2], 4)
+        returns = self.scan_returns()
+        if returns is not None:
+            entry['scan_returns'], entry['scan_beams'] = returns
         print(f"lap {lap} {wp['name']}: {result.outcome:13} {result.reason} "
               f"[{result.sim_time_s:.1f} s sim, {result.wall_time_s:.1f} s wall, "
               f"loc err {entry.get('localization_error_m')} m]", flush=True)
