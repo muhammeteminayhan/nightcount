@@ -26,6 +26,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--duration', type=float, default=30.0, help='window length [s]')
     parser.add_argument('--topic', default='/stats')
+    parser.add_argument('--series', type=float, default=0.0, metavar='SECONDS',
+                        help='also print the RTF per bucket of this many real seconds, '
+                             'and the stalls')
+    parser.add_argument('--stall', type=float, default=0.05, metavar='SECONDS',
+                        help='a physics step taking at least this long counts as a stall')
     args = parser.parse_args()
 
     out = subprocess.run(
@@ -45,6 +50,28 @@ def main():
     print(f'window RTF  : {(sim[-1] - sim[0]) / (real[-1] - real[0]):.3f}')
     print(f'instant RTF : min {min(rtfs):.3f}  median {statistics.median(rtfs):.3f}  '
           f'mean {statistics.fmean(rtfs):.3f}  max {max(rtfs):.3f}')
+    if args.series:
+        print_series(sim, real, args.series, args.stall)
+
+
+def print_series(sim, real, bucket, stall):
+    """Print the RTF per real-time bucket and the stalls between consecutive messages."""
+    t0 = real[0]
+    edges = [i for i in range(1, len(real)) if int((real[i] - t0) / bucket) !=
+             int((real[i - 1] - t0) / bucket)]
+    starts = [0] + edges
+    ends = edges + [len(real) - 1]
+    values = [(sim[e] - sim[s]) / (real[e] - real[s]) for s, e in zip(starts, ends)
+              if real[e] > real[s]]
+    print(f'RTF per {bucket:g} s : ' + ' '.join(f'{v:.2f}' for v in values))
+    # /stats comes once per physics step, so a long real-time gap means a blocked step.
+    gaps = [(real[i] - real[i - 1], real[i - 1] - t0) for i in range(1, len(real))]
+    long_gaps = [g for g in gaps if g[0] >= stall]
+    lost = sum(g[0] for g in long_gaps)
+    print(f'stalls      : {len(long_gaps)} steps took >= {stall * 1000:.0f} ms of real time, '
+          f'{lost:.1f} s in total')
+    worst = sorted(long_gaps, reverse=True)[:8]
+    print('worst       : ' + ', '.join(f'{d * 1000:.0f} ms at +{t:.1f} s' for d, t in worst))
 
 
 if __name__ == '__main__':
