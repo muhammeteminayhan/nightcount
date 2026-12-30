@@ -1,0 +1,10 @@
+map /home/eminayhan/nightcount/maps/example_warehouse.yaml: resolution 0.05 m, origin [-2.5, -8.8, 0]
+occupied cells: 2644
+  within 0.025 m of an upright or wall:  17.85%
+  within 0.050 m of an upright or wall:  27.99%
+  within 0.100 m of an upright or wall:  40.96%
+  within 0.200 m of an upright or wall:  56.69%
+  within 0.500 m of an upright or wall:  78.93%
+  distance to structure: median 0.125 m, p99 1.134 m, max 1.418 m
+  cells more than 0.20 m from any structure: 1145, e.g. (14.23, -8.58), (14.38, -8.58), (14.48, -8.58), (13.98, -8.53), (14.03, -8.53), (14.12, -8.53), (14.18, -8.53), (14.28, -8.53)
+uprights with an occupied cell within 0.10 m: 49 / 72

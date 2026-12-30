@@ -1,0 +1,13 @@
+02:37:48 phase1_gate map: commit 2d42572; route mapping_route.yaml, 1 lap(s); logs /home/eminayhan/nightcount/log/phase1/map-20261231-023748
+02:37:49 start: PL1 51 W, load 0.68 1.24 1.58
+02:38:03 /bt_navigator active
+02:38:04 layout map in the global costmap, check: ok (ends 100, 100; minimum 8)
+02:38:04 tour started
+02:48:32 tour exit status 0
+02:48:32 RTF while driving: window RTF  : 0.654
+02:48:33 map saved: maps/example_warehouse.{pgm,yaml}
+02:48:33 map check:  within 0.100 m of an upright or wall: 40.96%;uprights with an occupied cell within 0.10 m: 49 / 72
+02:48:33 run_group: SIGINT to process group 14871
+02:48:34 run_group: group 14871 stopped, no nightcount Gazebo left
+02:48:34 foreign Gazebo samples during the run: 0
+02:48:34 end: PL1 21 W, load 8.45 7.12 4.47
