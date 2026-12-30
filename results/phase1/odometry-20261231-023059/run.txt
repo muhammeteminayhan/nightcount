@@ -1,0 +1,9 @@
+02:30:59 odometry check: commit 15f2622; check_odometry.py git status '??'
+02:30:59 tracked files changed since that commit:  src/nightcount_mission/nightcount_mission/tour.py             |  3 ++-; src/nightcount_nav/config/nav2_params.yaml                    |  7 ++++---; .../models/turtlebot3_waffle_pi_fortress/model.sdf            | 11 ++++++++++-; 3 files changed, 16 insertions(+), 5 deletions(-)
+02:30:59 commands: ros2 launch nightcount_sim sim.launch.py world:=warehouse headless:=true; python3 scripts/check_odometry.py --out /home/eminayhan/nightcount/results/phase1/odometry-20261231-023059/odometry.txt
+02:30:59 start: PL1 20 W, load 1.71 1.52 1.73
+02:32:51 check exit status 0
+02:32:51 end: PL1 15 W, load 3.39 2.06 1.90
+02:32:51 run_group: SIGINT to process group 13391
+02:32:52 run_group: group 13391 stopped, no nightcount Gazebo left
+02:37:11 note: the model.sdf change in this run gives base_footprint mass 0.001 kg and inertia 1e-6 kg m^2 instead of the SDF default (1 kg, 1 kg m^2) it had without an <inertial>. Wheel-only yaw error after the first half turn: 0.0307 rad, against 0.0349 rad before (odometry-20261231-022457). Kept.

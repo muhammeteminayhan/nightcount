@@ -10,7 +10,16 @@
   <model name="turtlebot3_waffle_pi">  
   <pose>0.0 0.0 0.0 0.0 0.0 0.0</pose>
 
-    <link name="base_footprint"/>
+    <!-- nightcount: base_footprint is a frame, not a body. Without <inertial>, SDF gives a link
+         1 kg and 1 kg m^2 about every axis, many times the rest of the robot's yaw inertia. -->
+    <link name="base_footprint">
+      <inertial>
+        <mass>0.001</mass>
+        <inertia>
+          <ixx>1e-6</ixx><ixy>0</ixy><ixz>0</ixz><iyy>1e-6</iyy><iyz>0</iyz><izz>1e-6</izz>
+        </inertia>
+      </inertial>
+    </link>
 
     <link name="base_link">
 
