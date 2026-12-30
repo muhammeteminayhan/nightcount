@@ -20,12 +20,9 @@
   gz_type_name: ignition.msgs.Odometry
   direction: GZ_TO_ROS
 
-# odom -> base_footprint from the DiffDrive system; robot_state_publisher does the rest.
-- ros_topic_name: /tf
-  gz_topic_name: /tf
-  ros_type_name: tf2_msgs/msg/TFMessage
-  gz_type_name: ignition.msgs.Pose_V
-  direction: GZ_TO_ROS
+# The DiffDrive system's odom -> base_footprint on Gazebo's /tf is not bridged: the EKF in
+# sim.launch.py publishes that transform with the heading from the gyro (see ekf.yaml).
+# robot_state_publisher publishes the rest of the tree.
 
 - ros_topic_name: /joint_states
   gz_topic_name: /joint_states

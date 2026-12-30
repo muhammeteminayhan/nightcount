@@ -1,0 +1,35 @@
+# robot_localization EKF: odom -> base_footprint, with the heading from the gyro.
+#
+# The real TurtleBot3's own odometry takes its heading from the IMU, not the wheels
+# (turtlebot3_bringup/param/waffle_pi.yaml: odometry.use_imu: true). Gazebo's DiffDrive system
+# has no such option. Its wheel-only heading over-reports a left turn in place by about 1 % in
+# this simulation (results/phase1/odometry-*), and in an aisle the LiDAR sees too little to
+# correct that: a 0.035 rad error per half turn puts the robot 0.6 m off after 16.6 m.
+#
+# So this filter fuses
+#   - the wheels' forward and sideways velocity (/odom twist; sideways is 0 for a diff drive),
+#   - the gyro's yaw rate (/imu),
+# and publishes odom -> base_footprint. bridge.yaml does not bridge the DiffDrive's transform.
+ekf_filter_node:
+  ros__parameters:
+    use_sim_time: true
+    frequency: 30.0
+    two_d_mode: true
+    publish_tf: true
+    odom_frame: odom
+    base_link_frame: base_footprint
+    world_frame: odom
+
+    # Order: x y z, roll pitch yaw, vx vy vz, vroll vpitch vyaw, ax ay az.
+    odom0: /odom
+    odom0_config: [false, false, false,
+                   false, false, false,
+                   true,  true,  false,
+                   false, false, false,
+                   false, false, false]
+    imu0: /imu
+    imu0_config: [false, false, false,
+                  false, false, false,
+                  false, false, false,
+                  false, false, true,
+                  false, false, false]
