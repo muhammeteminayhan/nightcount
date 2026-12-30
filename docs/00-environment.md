@@ -553,13 +553,19 @@ a bigger segment. The combination of both was not tested.
 
 </details>
 
-Two ways to handle it in Phase 3, not decided yet:
+Two ways to handle it in Phase 3; option 1 was chosen on 2026-12-30:
 
 1. **Keep the environment; perception subscribes reliable.** No change to the isolation setup.
-   RViz and `ros2 topic hz` keep losing 9.7–25.8 % of the frames.
+   `ros2 topic hz` and other best-effort subscribers keep losing frames (9.7–25.8 % in the
+   windows above); `ros2 topic hz` always subscribes with the best-effort sensor-data profile.
+   RViz2 displays subscribe reliable by default (`rclcpp::QoS(5)` in
+   `rviz_common/ros_topic_display.hpp`); RViz2 itself was not measured.
 2. **Replace `ROS_LOCALHOST_ONLY=1` with the variant B profile.** Every subscriber gets every
    frame. This changes the isolation contract in `CLAUDE.md`. In Docker (Phase 6) `/dev/shm`
    must then be large enough for an 8 MiB segment per participant.
+
+Option 1 keeps the change inside the one node that needs every frame and leaves the isolation
+setup and `CLAUDE.md` as they are.
 
 <details><summary>Raw output of A1, B1 and A2</summary>
 
@@ -1082,8 +1088,11 @@ DiffDrive follows any commanded velocity. Velocity and acceleration limits go in
 controller and velocity smoother in Phase 1.
 
 **5. Best-effort subscribers lose camera frames.** See
-[finding 1](#finding-1-best-effort-subscribers-lose-camera-frames). Decide before Phase 3 whether
-perception subscribes reliable or the environment switches to the variant B profile.
+[finding 1](#finding-1-best-effort-subscribers-lose-camera-frames). Decided on 2026-12-30:
+perception subscribes reliable (option 1), and the environment stays as it is. The ROS 2 preset
+for sensor data, `SensorDataQoS` in rclcpp and `qos_profile_sensor_data` in rclpy, is best
+effort and would bring the loss back. `ros2 topic hz` keeps under-reporting the camera rate;
+measure delivery with `scripts/topic_rate_probe.py --reliability reliable`.
 
 **6. Sustained load lowers the CPU package power limit.** See
 [finding 2](#finding-2-the-laptop-throttles-sustained-load). Experiments run headless, every run

@@ -199,7 +199,7 @@ kez koştum. İkinci koşuda altısı da geçti:
 İlk koşuda RTF 0.771 çıkmıştı. Bunu ve iki ölçüm bulgusunu kovaladım:
 1. Best-effort aboneler kamera karelerinin %9.7–25.8'ini kaybediyor. Sebep: Fast DDS'in paylaşımlı
    bellek segmenti bir kareden küçük.
-2. Laptop'un termal yönetimi sürekli yükte CPU paket güç limitini 10 W'a kadar indiriyor. GUI'de
+2. Laptop sürekli yükte CPU paket güç limitini 10 W'a kadar indiriyor. GUI'de
    RTF, başlangıçtan 45–75 sn sonra 0.17–0.37'ye düşüyor. Headless'ta 10 dakikalık bir koşunun
    toplam RTF'si 0.946; limit çöktükten sonra üç kez 10–20 sn boyunca 0.40–0.44'e indi.
 
@@ -256,12 +256,12 @@ yükseltirsek kare büyür ve bu sorun da büyür; o kararı verirken bunu hatı
 **Real-time factor ve güç limiti.** RTF, simülasyon zamanının gerçek zamana oranıdır: 1.0 gerçek
 zamanlı, 0.5 iki kat yavaş. Ortalama RTF kısa duraklamaları gizler; bu yüzden zaman serisine ve en
 uzun fizik adımlarına bakıyoruz. Laptop CPU'larında iki güç limiti var: PL2 kısa patlamalar için
-(burada 168 W), PL1 uzun süreli ortalama için. Bu makinede bir termal kontrolcü, gecikmeyle ısınan
-bir sensöre bakıp PL1'i sürekli yükte 10 W'a kadar indiriyor; CPU o anda 0.7 GHz'e düşüyor. Isıl
-kısma sayaçları sıfır kalıyor, çünkü bu ısıl değil güç kısması. Sim time kullanan bir sistemin
-*doğruluğu* bundan etkilenmez, çünkü her şey simülasyon saatinde akar; sadece *duvar saati* uzar.
-Ama duvar saatine bağlı bir timeout varsa sistem sessizce yanlış sonuç üretir. Bu yüzden Faz 4'teki
-timeout'lar sim time'da olacak.
+(burada 168 W), PL1 uzun süreli ortalama için. Bu makinede sürekli yükte bir şey PL1'i 10 W'a kadar
+indiriyor ve CPU o anda 0.7–0.8 GHz'e düşüyor. Bunu thermald mı yapıyor firmware mı, root olmadan
+ayıramadık. Isıl kısma sayaçları sıfır kalıyor, çünkü bu ısıl değil güç kısması. Sim time kullanan
+bir sistemin *doğruluğu* bundan etkilenmez, çünkü her şey simülasyon saatinde akar; sadece *duvar
+saati* uzar. Ama duvar saatine bağlı bir timeout varsa sistem sessizce yanlış sonuç üretir. Bu
+yüzden Faz 4'teki timeout'lar sim time'da olacak.
 
 **Headless rendering (EGL).** Gazebo kamera ve `gpu_lidar` sensörlerini pencere açmadan GPU'da
 render eder. Bunun için bir ekran penceresi yerine EGL ile ekransız bir OpenGL context'i kurar.
@@ -274,3 +274,38 @@ olmayan bir CI makinesinde (Faz 6) render CPU'da yapılmak zorunda kalacak; RTF'
 Faz 0 kapısındayız: kanıtlar, üç öğrenim ve senin onayın. Onaydan sonra Faz 1 (slam_toolbox ile
 harita, AMCL, Nav2). Ondan önce iki karar senin: kamera taşıması (1 mi, 2 mi) ve güç limiti için
 bir şey yapmak isteyip istemediğin.
+
+---
+
+## 2026-12-30 — Faz 0, blok 5: Kapı onayı, kamera kararı ve merge
+
+### Ne yaptım
+Faz 0 kapısını onayladın ve kamera taşıması için seçenek 1'i seçtin: algı node'u kameraya
+reliable abone olacak, ortam aynı kalacak. Kararı `docs/00-environment.md`'ye (bulgu 1 ve açık
+konu 5) işledim, sonra `phase-0-environment` dalını `--no-ff` ile main'e merge ettim. Merge'den
+önce kendi yazdığım iki yanlışı düzelttim. Dokümanda RViz2'nin kamera karelerini kaybettiğini
+yazmıştım, oysa varsayılan aboneliği reliable. Günlükte ve iki script'in açıklamasında da güç
+limitini "termal yönetimin" düşürdüğünü yazmıştım; bunu kimin yaptığını ölçmedik.
+
+### Neden böyle
+- **Seçenek 1** değişikliği her kareye ihtiyacı olan tek node'un içinde tutuyor; izolasyon
+  ayarına ve CLAUDE.md'ye dokunmuyor. Bedeli: best-effort abone olan araçlar, örneğin
+  `ros2 topic hz`, kamera hızını düşük göstermeye devam edecek.
+- **`--no-ff` merge.** main'de her faz bir merge commit'i olarak kalıyor;
+  `git log --first-parent main` fazları tek tek gösteriyor. Fast-forward'da faz sınırı
+  history'den kaybolurdu.
+- **RViz iddiasını kaynaktan kontrol ettim.** İlk yazarken doğrulamamıştım. Yanlış kalsaydı, Faz
+  3'te RViz'de kayıpsız görüntüyü görüp kamera kaybının geçtiğini sanabilirdik.
+
+### Yeni kavram
+**Her araç kendi QoS'unu seçer.** Aynı topic'i dinleyen araçlar farklı QoS ile abone olabilir ve
+aynı yayın için farklı sonuç gösterebilir. Humble'da `ros2 topic hz` her zaman best-effort
+sensor-data profiliyle abone olur. `ros2 topic echo`, QoS bayrağı verilmezse yayıncılara bakar:
+hepsi reliable ise reliable, değilse best effort seçer. RViz2 display'leri varsayılan olarak
+`rclcpp::QoS(5)` ile, yani reliable abone olur. ROS 2'nin sensör verisi için hazır profili
+`SensorDataQoS` (rclpy'de `qos_profile_sensor_data`) ise best effort; Faz 3'te algı node'unu
+yazarken bu hazır profili seçersek kamera kaybı geri gelir.
+
+### Sırada ne var
+Faz 1: slam_toolbox ile harita, AMCL ile lokalizasyon, Nav2 ile 10 waypoint'lik tur; senin
+başlatmanla. Güç limiti açık konu 6 olarak açık duruyor.

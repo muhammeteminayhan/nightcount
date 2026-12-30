@@ -12,8 +12,8 @@ cd "$NIGHTCOUNT_ROOT"
 
 section() { printf '\n===== %s =====\n$ %s\n' "$1" "$2"; }
 foreign_gazebo() { ps -eo pid,etime,args | grep '[i]gn gazebo' | grep -v nightcount_sim | cut -c1-120; }
-# Laptop thermal management lowers this limit under sustained load (down to 10 W measured),
-# which throttles the CPU and the simulation with it. Log it next to every RTF number.
+# This laptop lowers the limit under sustained load, down to 10 W measured, which throttles the
+# CPU and the simulation with it. Log it next to every RTF number.
 power_limit() {
   local f=/sys/class/powercap/intel-rapl-mmio:0/constraint_0_power_limit_uw
   if [ -r "$f" ]; then echo "package power limit (intel-rapl-mmio PL1): $(($(cat "$f") / 1000000)) W"

@@ -3,7 +3,7 @@
 
 Runs N busy-loop processes for D seconds and prints, every 3 s, the mean frequency of the
 N fastest cores, the package temperature and the package power limit (PL1) of the
-intel-rapl-mmio interface, which this laptop's thermal management lowers under load:
+intel-rapl-mmio interface, which this laptop lowers under sustained load:
     python3 scripts/power_limit_probe.py 8 90
 
 Uses N cores at 100 % for D seconds: do not run it next to a measurement.
