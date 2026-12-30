@@ -1,0 +1,14 @@
+# Phase 1 gate tour: 10 waypoints through all three aisles and both cross-aisles, ending on
+# the dock so that laps chain. World/map frame (the robot spawns at the origin), metres and
+# radians. Aisle centres: y = -4.9, 0.0, 4.9; cross-aisle centres: x = 0.0 and 16.6.
+waypoints:
+  - {name: wp01_aisle2_mid, x: 8.3, y: 0.0, yaw: 0.0}
+  - {name: wp02_east_aisle2, x: 16.6, y: 0.0, yaw: 1.5708}
+  - {name: wp03_east_aisle3, x: 16.6, y: 4.9, yaw: 3.1416}
+  - {name: wp04_aisle3_mid, x: 8.3, y: 4.9, yaw: 3.1416}
+  - {name: wp05_west_aisle3, x: 0.0, y: 4.9, yaw: -1.5708}
+  - {name: wp06_west_aisle1, x: 0.0, y: -4.9, yaw: 0.0}
+  - {name: wp07_aisle1_mid, x: 8.3, y: -4.9, yaw: 0.0}
+  - {name: wp08_east_aisle1, x: 16.6, y: -4.9, yaw: 1.5708}
+  - {name: wp09_aisle2_east, x: 12.0, y: 0.0, yaw: 3.1416}
+  - {name: wp10_dock, x: 0.0, y: 0.0, yaw: 0.0}
