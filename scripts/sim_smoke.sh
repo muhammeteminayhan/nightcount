@@ -3,12 +3,12 @@
 # robot and the bridge (no GUI, sensors rendered offscreen), and check that every sensor the
 # night depends on publishes and that simulated time advances. Used by CI; runs anywhere.
 #
-#   scripts/shell.sh scripts/sim_smoke.sh [SCENARIO] [WORK_DIR]     # default: s107
+#   scripts/shell.sh scripts/sim_smoke.sh [SCENARIO [WORK_DIR [WAIT_S]]]    # s107, temp, 240
 set -uo pipefail
 ROOT="${NIGHTCOUNT_ROOT:?source scripts/env.sh first, or run through scripts/shell.sh}"
 SCENARIO="${1:-s107}"
 WORK="${2:-$(mktemp -d)}"
-WAIT=${SMOKE_WAIT:-240}   # s to wait for the first message of each topic
+WAIT="${3:-240}"   # s to wait for the first message of each topic
 cd "$ROOT"
 mkdir -p "$WORK"
 [ -f "$WORK/$SCENARIO/world.sdf" ] || ros2 run nightcount_eval generate_scenario \
@@ -24,23 +24,31 @@ stop() {
 }
 trap stop EXIT
 
+# With its type given, `ros2 topic echo` waits for a publisher; without it, it gives up at once
+# if the topic is not yet known. Best effort matches both reliable and best-effort publishers.
 first() {   # first message's field on a topic, or a failure line
-  local topic=$1 field=$2 out
+  local topic=$1 type=$2 field=$3 out
   if out=$(timeout "$WAIT" ros2 topic echo --once --qos-reliability best_effort \
-      --field "$field" "$topic" 2> /dev/null); then
+      --field "$field" "$topic" "$type" 2> "$WORK/echo.err"); then
     echo "ok   $topic (first $field: $(echo "$out" | grep -m1 -o 'sec: [0-9]*'))"
   else
-    echo "FAIL $topic: no message in $WAIT s"; return 1
+    echo "FAIL $topic: no message in $WAIT s ($(tail -1 "$WORK/echo.err"))"; return 1
   fi
 }
 failed=0
-for t in "/clock clock" "/odom header.stamp" "/scan header.stamp" \
-         "/camera/image_raw header.stamp" "/mast_camera_1/image_raw header.stamp" \
-         "/mast_camera_2/image_raw header.stamp" "/mast_camera_3/image_raw header.stamp"; do
+image=sensor_msgs/msg/Image
+for t in "/clock rosgraph_msgs/msg/Clock clock" "/odom nav_msgs/msg/Odometry header.stamp" \
+         "/scan sensor_msgs/msg/LaserScan header.stamp" "/camera/image_raw $image header.stamp" \
+         "/mast_camera_1/image_raw $image header.stamp" \
+         "/mast_camera_2/image_raw $image header.stamp" \
+         "/mast_camera_3/image_raw $image header.stamp"; do
   # shellcheck disable=SC2086
   first $t || failed=1
 done
-clock() { timeout 30 ros2 topic echo --once --field clock.sec /clock 2> /dev/null | head -1; }
+clock() {
+  timeout 30 ros2 topic echo --once --field clock.sec /clock rosgraph_msgs/msg/Clock 2> /dev/null |
+    head -1
+}
 a=$(clock); timeout 20 tail -f /dev/null; b=$(clock)
 if [ -n "$a" ] && [ -n "$b" ] && [ "$b" -gt "$a" ]; then
   echo "ok   simulated time advanced from $a s to $b s over 20 s of wall time"
