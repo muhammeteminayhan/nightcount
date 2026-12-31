@@ -832,3 +832,25 @@ Senaryo üretecine forklift (blocker) desteği ekledim (`47b73c4`). `s001` hâl�
 
 ### Sırada ne var
 Engelli senaryonun smoke testi koşuyor: aisle 2'nin iki koşusu. Ardından aynı commit'te iki kapı koşusu yapılacak, `s001` tam tur ve `s001_blocked`. Sonra `docs/04-mission.md` ve kapı özeti.
+
+## 2026-12-31 — Faz 4, blok 2: Engelli smoke testi ve koşarken değişen script
+
+### Ne yaptım
+`s001_blocked` üzerinde aisle 2'nin iki koşusunu smoke test olarak sürdürdüm. Survey tasarlandığı gibi çalıştı. İki koşu da forkliftin önünde, 4. waypoint'ten önce "blocked" ile durdu: "the planner goes round: 37.7 m for 2.8 m". Recovery ikisini de öbür uçtan sonuna kadar tamamladı. 16 hedefe ulaşıldı (`results/phase4/smoke-s001_blocked-20261231-065541/survey.json`).
+
+Ama bu koşunun kapsama hesabı yok, ve sebebi benim hatam. Survey sürerken kapı script'ini düzenleyip commit'ledim. Survey bitince bash, değişmiş dosyayı eski byte offset'inden okumaya devam etti. Bir yorum satırının ortasına düştü ("moves: command not found") ve survey'i aynı çıktı yollarıyla ikinci kez başlattı. İkinci survey, tarama logunu açarken ilkininkini sildi. Script'i durdurdum; exit trap'i dedektörü ve stack'i temiz kapattı. İlk survey'in kaydını üzerine yazılmadan kurtardım. Sonra kök nedeni kapattım (`383fcac`): kapı script'inin gövdesi artık tek bir `{ ...; exit; }` bloğu.
+
+### Neden böyle
+- **Smoke testi tekrarlamadım.** Bu testin asıl sorusu survey mantığıydı: sapma tespiti ve öbür uçtan tamamlama. Bunun cevabı kurtarılan kayıtta duruyor. Kapsama ise her zaman tarama logundan offline hesaplanıyor. Kapı koşusunda `view.py`'de bir hata çıkarsa sim'i yeniden koşmadan düzeltip yeniden hesaplayabilirim. Bunu da açıkça belgelerim. Tekrar 24 dakikaya mal olurdu.
+- **Neden `{ ...; exit; }`?** Bash bir bileşik komutu çalıştırmadan önce tamamını okumak zorunda. Script'in tamamı tek bloksa çalışan kopya diskteki değişiklikten etkilenmez. Sondaki `exit`, bash'in bloğun ötesini okumasını da engelliyor. Değerlendirdiğim diğer seçenekler:
+  - "Koşarken düzenleme": insan disiplinine dayanıyor, bu gece bir kez tuttu bir kez tutmadı.
+  - Script'i çalıştırmadan önce geçici bir kopyaya almak: her çağırana ek bir adım yüklüyor.
+  
+  Blok, korumayı dosyanın kendisine koyuyor.
+- **Kaybı gizlemedim.** Smoke testin klasörüne neyin kanıtlandığını ve neyin kaybolduğunu yazan bir README koydum. "Kapsama yok" diye açıkça yazıyor.
+
+### Yeni kavram
+**Bash script'leri satır satır okur.** ROS kavramı değil, ama bu gece bir koşuya mal oldu. Bash bir script'i önce derleyip sonra çalıştırmaz. Bir komutu okur, çalıştırır, sonra dosyanın kaldığı yerinden bir sonrakini okur. Uzun bir komut (burada 20 dakikalık survey) çalışırken dosya değişirse, bash sıradaki komutu yeni dosyanın aynı byte konumundan okur. Bu konum artık bir satırın ortası olabilir. Python bunu yapmaz, çünkü modülü çalıştırmadan önce tamamen derler. Uzun süren kapı script'leri için `{ ...; exit; }` bu yüzden ucuz bir sigorta.
+
+### Sırada ne var
+Kapı koşusu 1 (`s001`, tam tur) koşuyor. Ardından kapı koşusu 2 (`s001_blocked`). İkisi aynı kodla (`7bf247d`) koşacak.
