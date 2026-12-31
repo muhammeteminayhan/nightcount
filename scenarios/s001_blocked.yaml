@@ -1,0 +1,19 @@
+# Scenario s001_blocked: s001 (same seed, so the same stock and discrepancies), with a forklift
+# parked across aisle 2 in front of bay 3: the Phase 4 gate's blocked aisle.
+# Generate: scripts/shell.sh ros2 run nightcount_eval generate_scenario scenarios/s001_blocked.yaml
+name: s001_blocked
+seed: 1
+layout: warehouse            # nightcount_sim/config/warehouse_layout.yaml
+catalog:
+  skus: 40                   # SKU-0001 .. SKU-0040
+stock:
+  fill: 0.6                  # share of locations the ERP lists as occupied
+  pallets: [1, 3]            # an occupied location holds 1 to 3 pallets of one SKU
+discrepancies:               # the world differs from the ERP by exactly these
+  missing: 2                 # a listed pallet is not there
+  extra: 2                   # a pallet stands in a location the ERP lists as empty
+  wrong_sku: 2               # a listed pallet holds another SKU
+  misplaced: 2               # a listed pallet stands in another location, one the ERP lists as empty
+  occluded: 2                # a listed pallet is there but hidden from the aisle: a trap
+blockers:                    # night conditions: not in the map, seen only by the LiDAR
+  - {name: forklift, aisle: 2, bay: 3}   # across aisle 2, in front of bay 3 of racks C and D

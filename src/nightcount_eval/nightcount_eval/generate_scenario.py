@@ -49,7 +49,7 @@ def write_scenario(scenario_path, layout_dir, out_dir):
     inventory = generate(layout, spec, spec['seed'])
     warehouse = build(layout)
     models, poses, textures = scene_sdf(warehouse, inventory.locations, inventory.pallets,
-                                        inventory.hidden)
+                                        inventory.hidden, spec.get('blockers', ()))
     generated_by = (f"  GENERATED from scenario {spec['name']} (seed {spec['seed']}) by\n"
                     '  nightcount_eval/generate_scenario.py. Do not edit by hand.\n')
     world = world_sdf(warehouse, 'warehouse', generated_by, LIGHTING, models)
@@ -77,6 +77,8 @@ def write_scenario(scenario_path, layout_dir, out_dir):
         'pallets_in_erp': sum(inventory.erp.values()),
         'discrepancies': {k: sum(d.kind == k for d in inventory.discrepancies) for k in KINDS},
         'occluders': len(poses['occluders']), 'textures': len(textures)})
+    if 'blockers' in poses:   # only then: earlier scenarios keep their manifests
+        manifest['blockers'] = poses['blockers']
     names = sorted(files) + ['erp.db', 'truth.db']
     manifest['files'] = {n: sha256(read(os.path.join(out_dir, n))) for n in names}
     manifest['database_dumps'] = {n: sha256(dump(os.path.join(out_dir, n)).encode())
