@@ -24,6 +24,7 @@ setup(
     },
     entry_points={
         'console_scripts': [
+            'label_detector = nightcount_perception.label_detector:main',
         ],
     },
 )
