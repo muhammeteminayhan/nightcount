@@ -1,0 +1,12 @@
+10:27:33 phase5_night: commit 1d9f9aa; scenario generated/scenarios/s103; logs /home/eminayhan/nightcount/log/phase5/s103-20261231-102733
+10:27:33 scenario world.sdf sha256 88fc428c7fdf392c
+10:27:34 start: PL1 24 W, load 6.91 7.57 7.72
+10:27:46 /bt_navigator active
+10:27:49 /amcl active
+10:27:59 survey started
+10:57:02 survey exit status 0; 8315 sightings; detector: [ros2run]: Process exited with failure 1
+coverage: 84/90 locations surveyed (93.3%), 264/270 slots, from 3291 scans (182 with no LiDAR return on the cameras' side, left unchecked); by rack {'A': '15/15', 'B': '15/15', 'C': '15/15', 'D': '9/15', 'E': '15/15', 'F': '15/15'}; not surveyed: D02-01 {3: 'view blocked'}, D02-02 {3: 'view blocked'}, D02-03 {3: 'view blocked'}, D04-01 {3: 'view blocked'}, D04-02 {3: 'view blocked'}, D04-03 {3: 'view blocked'}
+10:57:03 run_group: SIGINT to process group 140523
+10:57:04 run_group: group 140523 stopped, no nightcount Gazebo left
+10:57:04 foreign Gazebo samples during the run: 0
+10:57:04 end: PL1 23 W, load 5.31 5.40 5.68
