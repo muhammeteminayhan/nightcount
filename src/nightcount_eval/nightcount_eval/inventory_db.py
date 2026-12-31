@@ -38,7 +38,7 @@ CREATE TABLE occluders (occluder_id TEXT PRIMARY KEY, hides_address TEXT NOT NUL
                         hides_slot INTEGER NOT NULL, x REAL, y REAL, z REAL,
                         size_x REAL, size_y REAL, size_z REAL);
 CREATE TABLE discrepancies (id INTEGER PRIMARY KEY, kind TEXT NOT NULL, address TEXT NOT NULL,
-                            sku TEXT NOT NULL, detail TEXT NOT NULL);
+                            sku TEXT NOT NULL, pallet_id TEXT NOT NULL, detail TEXT NOT NULL);
 """
 
 
@@ -83,8 +83,10 @@ def write_truth(path, inventory, meta, poses):
                      *poses['pallets'][p.pallet_id])
                     for p in sorted(inventory.pallets, key=lambda p: p.pallet_id)])
     db.executemany('INSERT INTO occluders VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)', poses['occluders'])
-    db.executemany('INSERT INTO discrepancies (kind, address, sku, detail) VALUES (?, ?, ?, ?)',
-                   [(d.kind, d.address, d.sku, d.detail) for d in inventory.discrepancies])
+    db.executemany('INSERT INTO discrepancies (kind, address, sku, pallet_id, detail) '
+                   'VALUES (?, ?, ?, ?, ?)',
+                   [(d.kind, d.address, d.sku, d.pallet_id, d.detail)
+                    for d in inventory.discrepancies])
     db.commit()
     db.close()
 

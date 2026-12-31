@@ -23,10 +23,9 @@ def expected_deltas(inventory):
     """(address, sku) -> world minus ERP quantity, as the answer key says it should be."""
     deltas = {}
     for d in inventory.discrepancies:
-        pallet_id = d.detail.split()[0]
         if d.kind in ('missing', 'wrong_sku', 'misplaced'):
             deltas[(d.address, d.sku)] = deltas.get((d.address, d.sku), 0) - 1
-        new = next((p for p in inventory.pallets if p.pallet_id == pallet_id), None)
+        new = next((p for p in inventory.pallets if p.pallet_id == d.pallet_id), None)
         if d.kind in ('extra', 'wrong_sku', 'misplaced'):
             deltas[(new.address, new.sku)] = deltas.get((new.address, new.sku), 0) + 1
     return deltas
@@ -72,7 +71,8 @@ def test_occluded_pallets_stand_on_the_floor_and_are_listed(layout, seed):
 def test_each_location_has_at_most_one_discrepancy(layout):
     inventory = generate(layout, SPEC, seed=3)
     touched = [d.address for d in inventory.discrepancies]
-    touched += [d.detail.split()[-2] for d in inventory.discrepancies if d.kind == 'misplaced']
+    stands = {p.pallet_id: p.address for p in inventory.pallets}
+    touched += [stands[d.pallet_id] for d in inventory.discrepancies if d.kind == 'misplaced']
     assert len(touched) == len(set(touched))
 
 
@@ -80,3 +80,16 @@ def test_too_many_discrepancies_are_refused(layout):
     spec = dict(SPEC, discrepancies={'missing': 1000})
     with pytest.raises(ValueError, match='not enough pallets'):
         generate(layout, spec, seed=1)
+
+
+@pytest.mark.parametrize('seed', range(1, 11))
+def test_answer_key_names_the_pallet(layout, seed):
+    inventory = generate(layout, SPEC, seed)
+    world = {p.pallet_id: p for p in inventory.pallets}
+    for d in inventory.discrepancies:
+        assert d.detail.startswith(d.pallet_id)
+        assert (d.pallet_id in world) == (d.kind != 'missing')
+        if d.kind == 'wrong_sku':
+            assert world[d.pallet_id].sku != d.sku and world[d.pallet_id].address == d.address
+        if d.kind == 'misplaced':
+            assert world[d.pallet_id].address != d.address and world[d.pallet_id].sku == d.sku

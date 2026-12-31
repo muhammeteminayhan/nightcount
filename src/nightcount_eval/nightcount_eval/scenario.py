@@ -43,9 +43,10 @@ class Discrepancy:
     """One injected difference between the ERP and the world: an entry of the answer key."""
 
     kind: str
-    address: str
-    sku: str
-    detail: str  # what differs, in words; also says where a misplaced pallet went
+    address: str     # the location the ERP is wrong about (misplaced: where the ERP has it)
+    sku: str         # the SKU the ERP lists there (extra: the SKU that stands there)
+    pallet_id: str   # joins truth.db's pallets: where it stands, what it holds, if it is seen
+    detail: str      # what differs, in words
 
 
 @dataclass
@@ -120,28 +121,30 @@ def generate(layout, spec, seed):
             if kind == 'missing':
                 p = pick_pallet()
                 world.remove(p)
-                found.append(Discrepancy(kind, p.address, p.sku, f'{p.pallet_id} is not there'))
+                found.append(Discrepancy(kind, p.address, p.sku, p.pallet_id,
+                                         f'{p.pallet_id} is not there'))
             elif kind == 'extra':
                 target = pick_empty()
                 p = Pallet(next(ids), target, rng.randint(1, slots), rng.choice(skus))
                 world.append(p)
-                found.append(Discrepancy(kind, target, p.sku, f'{p.pallet_id} is not in the ERP'))
+                found.append(Discrepancy(kind, target, p.sku, p.pallet_id,
+                                         f'{p.pallet_id} is not in the ERP'))
             elif kind == 'wrong_sku':
                 p = pick_pallet()
                 there = {q.sku for q in world if q.address == p.address}
                 other = rng.choice([s for s in skus if s not in there])
                 world[world.index(p)] = Pallet(p.pallet_id, p.address, p.slot, other)
-                found.append(Discrepancy(kind, p.address, p.sku,
+                found.append(Discrepancy(kind, p.address, p.sku, p.pallet_id,
                                          f'{p.pallet_id} holds {other} instead'))
             elif kind == 'misplaced':
                 p = pick_pallet()
                 target = pick_empty()
                 world[world.index(p)] = Pallet(p.pallet_id, target, p.slot, p.sku)
-                found.append(Discrepancy(kind, p.address, p.sku,
+                found.append(Discrepancy(kind, p.address, p.sku, p.pallet_id,
                                          f'{p.pallet_id} stands in {target} instead'))
             elif kind == 'occluded':
                 p = pick_pallet(where=floor)
                 hidden.append((p.address, p.slot))
-                found.append(Discrepancy(kind, p.address, p.sku,
+                found.append(Discrepancy(kind, p.address, p.sku, p.pallet_id,
                                          f'{p.pallet_id} is there but hidden from the aisle'))
     return Inventory(locs, erp, world, found, hidden, skus)
