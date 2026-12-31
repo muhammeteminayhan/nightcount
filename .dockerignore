@@ -1,0 +1,9 @@
+build/
+install/
+log/
+generated/
+out/
+.git/
+.github/
+**/__pycache__/
+*.mp4
