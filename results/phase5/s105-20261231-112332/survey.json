@@ -1,0 +1,1356 @@
+{
+ "git": {
+  "commit": "6e218fdff9a97f17a3cfced6def6472762a27c9d",
+  "tracked_changes": false
+ },
+ "layout": "install/nightcount_sim/share/nightcount_sim/config/warehouse_layout.yaml",
+ "started": "2026-12-31T11:24:04.985940+03:00",
+ "finished": "2026-12-31T11:49:38.113808+03:00",
+ "completed": true,
+ "error": null,
+ "sim_time_s": 658.83,
+ "wall_time_s": 1533.13,
+ "rtf": 0.43,
+ "scan_log": "log/phase5/s105-20261231-112332/scans.jsonl",
+ "scans_logged": 3295,
+ "scans_dropped": 4,
+ "lost_goal_responses": 0,
+ "runs": [
+  {
+   "run": "aisle1_east",
+   "rack": "B",
+   "waypoints": 8,
+   "forward": {
+    "reached": 7,
+    "stopped": null
+   },
+   "recovery": []
+  },
+  {
+   "run": "aisle1_west",
+   "rack": "A",
+   "waypoints": 8,
+   "forward": {
+    "reached": 7,
+    "stopped": null
+   },
+   "recovery": []
+  },
+  {
+   "run": "aisle2_east",
+   "rack": "D",
+   "waypoints": 8,
+   "forward": {
+    "reached": 7,
+    "stopped": null
+   },
+   "recovery": []
+  },
+  {
+   "run": "aisle2_west",
+   "rack": "C",
+   "waypoints": 8,
+   "forward": {
+    "reached": 7,
+    "stopped": null
+   },
+   "recovery": []
+  },
+  {
+   "run": "aisle3_east",
+   "rack": "F",
+   "waypoints": 8,
+   "forward": {
+    "reached": 7,
+    "stopped": null
+   },
+   "recovery": []
+  },
+  {
+   "run": "aisle3_west",
+   "rack": "E",
+   "waypoints": 8,
+   "forward": {
+    "reached": 7,
+    "stopped": null
+   },
+   "recovery": []
+  }
+ ],
+ "goals": [
+  {
+   "run": "aisle1_east",
+   "phase": "forward",
+   "waypoint": 0,
+   "name": "aisle1_east[0]",
+   "outcome": "reached",
+   "reason": "stopped 0.14 m and 0.09 rad from the goal",
+   "goal": [
+    0.0,
+    -4.9,
+    0.0
+   ],
+   "final_pose": [
+    0.0309,
+    -4.7588,
+    -0.0871
+   ],
+   "position_error_m": 0.1446,
+   "yaw_error_rad": 0.0871,
+   "planned_length_m": 4.9,
+   "budget_s": 169.0000012119163,
+   "recoveries": 0,
+   "sim_time_s": 26.166,
+   "wall_time_s": 48.671,
+   "pl1_w": 22.375
+  },
+  {
+   "run": "aisle1_east",
+   "phase": "forward",
+   "waypoint": 1,
+   "name": "aisle1_east[1]",
+   "outcome": "reached",
+   "reason": "stopped 0.15 m and 0.11 rad from the goal",
+   "goal": [
+    1.55,
+    -4.9,
+    0.0
+   ],
+   "final_pose": [
+    1.405,
+    -4.8827,
+    -0.1059
+   ],
+   "position_error_m": 0.146,
+   "yaw_error_rad": 0.1059,
+   "planned_length_m": 1.521,
+   "budget_s": 135.20501448822517,
+   "recoveries": 0,
+   "sim_time_s": 7.767,
+   "wall_time_s": 13.174,
+   "pl1_w": 16.375
+  },
+  {
+   "run": "aisle1_east",
+   "phase": "forward",
+   "waypoint": 2,
+   "name": "aisle1_east[2]",
+   "outcome": "reached",
+   "reason": "stopped 0.15 m and 0.03 rad from the goal",
+   "goal": [
+    4.25,
+    -4.9,
+    0.0
+   ],
+   "final_pose": [
+    4.1035,
+    -4.9086,
+    0.0319
+   ],
+   "position_error_m": 0.1467,
+   "yaw_error_rad": 0.0319,
+   "planned_length_m": 2.851,
+   "budget_s": 148.50678111055973,
+   "recoveries": 0,
+   "sim_time_s": 13.669,
+   "wall_time_s": 53.29,
+   "pl1_w": 22.0
+  },
+  {
+   "run": "aisle1_east",
+   "phase": "forward",
+   "waypoint": 3,
+   "name": "aisle1_east[3]",
+   "outcome": "reached",
+   "reason": "stopped 0.15 m and 0.01 rad from the goal",
+   "goal": [
+    6.95,
+    -4.9,
+    0.0
+   ],
+   "final_pose": [
+    6.8033,
+    -4.9028,
+    0.0102
+   ],
+   "position_error_m": 0.1467,
+   "yaw_error_rad": 0.0102,
+   "planned_length_m": 2.851,
+   "budget_s": 148.50677915610785,
+   "recoveries": 0,
+   "sim_time_s": 13.731,
+   "wall_time_s": 19.856,
+   "pl1_w": 26.125
+  },
+  {
+   "run": "aisle1_east",
+   "phase": "forward",
+   "waypoint": 4,
+   "name": "aisle1_east[4]",
+   "outcome": "reached",
+   "reason": "stopped 0.15 m and 0.01 rad from the goal",
+   "goal": [
+    9.650000000000002,
+    -4.9,
+    0.0
+   ],
+   "final_pose": [
+    9.504,
+    -4.9014,
+    0.0131
+   ],
+   "position_error_m": 0.146,
+   "yaw_error_rad": 0.0131,
+   "planned_length_m": 2.851,
+   "budget_s": 148.50679950108193,
+   "recoveries": 0,
+   "sim_time_s": 13.801,
+   "wall_time_s": 21.621,
+   "pl1_w": 18.125
+  },
+  {
+   "run": "aisle1_east",
+   "phase": "forward",
+   "waypoint": 5,
+   "name": "aisle1_east[5]",
+   "outcome": "reached",
+   "reason": "stopped 0.15 m and 0.03 rad from the goal",
+   "goal": [
+    12.350000000000001,
+    -4.9,
+    0.0
+   ],
+   "final_pose": [
+    12.2031,
+    -4.903,
+    0.0279
+   ],
+   "position_error_m": 0.1469,
+   "yaw_error_rad": 0.0279,
+   "planned_length_m": 2.851,
+   "budget_s": 148.50796709063172,
+   "recoveries": 0,
+   "sim_time_s": 13.732,
+   "wall_time_s": 55.772,
+   "pl1_w": 22.0
+  },
+  {
+   "run": "aisle1_east",
+   "phase": "forward",
+   "waypoint": 6,
+   "name": "aisle1_east[6]",
+   "outcome": "reached",
+   "reason": "stopped 0.15 m and 0.04 rad from the goal",
+   "goal": [
+    15.05,
+    -4.9,
+    0.0
+   ],
+   "final_pose": [
+    14.9033,
+    -4.891,
+    -0.0355
+   ],
+   "position_error_m": 0.147,
+   "yaw_error_rad": 0.0355,
+   "planned_length_m": 2.85,
+   "budget_s": 148.50117336140977,
+   "recoveries": 0,
+   "sim_time_s": 13.73,
+   "wall_time_s": 19.847,
+   "pl1_w": 25.625
+  },
+  {
+   "run": "aisle1_east",
+   "phase": "forward",
+   "waypoint": 7,
+   "name": "aisle1_east[7]",
+   "outcome": "reached",
+   "reason": "stopped 0.15 m and 0.02 rad from the goal",
+   "goal": [
+    16.6,
+    -4.9,
+    0.0
+   ],
+   "final_pose": [
+    16.4509,
+    -4.8953,
+    -0.021
+   ],
+   "position_error_m": 0.1492,
+   "yaw_error_rad": 0.021,
+   "planned_length_m": 1.7,
+   "budget_s": 137.0000044506059,
+   "recoveries": 0,
+   "sim_time_s": 8.633,
+   "wall_time_s": 13.232,
+   "pl1_w": 21.125
+  },
+  {
+   "run": "aisle1_west",
+   "phase": "forward",
+   "waypoint": 0,
+   "name": "aisle1_west[0]",
+   "outcome": "reached",
+   "reason": "stopped 0.15 m and 0.10 rad from the goal",
+   "goal": [
+    16.6,
+    -4.9,
+    3.141592653589793
+   ],
+   "final_pose": [
+    16.4546,
+    -4.9096,
+    -3.0403
+   ],
+   "position_error_m": 0.1457,
+   "yaw_error_rad": 0.1013,
+   "planned_length_m": 0.15,
+   "budget_s": 121.49999729543941,
+   "recoveries": 0,
+   "sim_time_s": 9.167,
+   "wall_time_s": 17.104,
+   "pl1_w": 17.125
+  },
+  {
+   "run": "aisle1_west",
+   "phase": "forward",
+   "waypoint": 1,
+   "name": "aisle1_west[1]",
+   "outcome": "reached",
+   "reason": "stopped 0.15 m and 0.07 rad from the goal",
+   "goal": [
+    15.05,
+    -4.9,
+    3.141592653589793
+   ],
+   "final_pose": [
+    15.196,
+    -4.8908,
+    -3.0735
+   ],
+   "position_error_m": 0.1463,
+   "yaw_error_rad": 0.0681,
+   "planned_length_m": 1.4,
+   "budget_s": 134.0000027379759,
+   "recoveries": 0,
+   "sim_time_s": 7.166,
+   "wall_time_s": 37.853,
+   "pl1_w": 20.0
+  },
+  {
+   "run": "aisle1_west",
+   "phase": "forward",
+   "waypoint": 2,
+   "name": "aisle1_west[2]",
+   "outcome": "reached",
+   "reason": "stopped 0.15 m and 0.03 rad from the goal",
+   "goal": [
+    12.350000000000001,
+    -4.9,
+    3.141592653589793
+   ],
+   "final_pose": [
+    12.4965,
+    -4.8947,
+    -3.1142
+   ],
+   "position_error_m": 0.1466,
+   "yaw_error_rad": 0.0274,
+   "planned_length_m": 2.85,
+   "budget_s": 148.50009004657403,
+   "recoveries": 0,
+   "sim_time_s": 13.834,
+   "wall_time_s": 20.478,
+   "pl1_w": 26.0
+  },
+  {
+   "run": "aisle1_west",
+   "phase": "forward",
+   "waypoint": 3,
+   "name": "aisle1_west[3]",
+   "outcome": "reached",
+   "reason": "stopped 0.15 m and 0.04 rad from the goal",
+   "goal": [
+    9.650000000000002,
+    -4.9,
+    3.141592653589793
+   ],
+   "final_pose": [
+    9.7989,
+    -4.9061,
+    3.1063
+   ],
+   "position_error_m": 0.149,
+   "yaw_error_rad": 0.0353,
+   "planned_length_m": 2.851,
+   "budget_s": 148.50707590354818,
+   "recoveries": 0,
+   "sim_time_s": 13.793,
+   "wall_time_s": 20.757,
+   "pl1_w": 21.75
+  },
+  {
+   "run": "aisle1_west",
+   "phase": "forward",
+   "waypoint": 4,
+   "name": "aisle1_west[4]",
+   "outcome": "reached",
+   "reason": "stopped 0.15 m and 0.03 rad from the goal",
+   "goal": [
+    6.95,
+    -4.9,
+    3.141592653589793
+   ],
+   "final_pose": [
+    7.0955,
+    -4.9071,
+    3.1125
+   ],
+   "position_error_m": 0.1457,
+   "yaw_error_rad": 0.029,
+   "planned_length_m": 2.851,
+   "budget_s": 148.50663338754887,
+   "recoveries": 0,
+   "sim_time_s": 13.859,
+   "wall_time_s": 56.067,
+   "pl1_w": 19.5
+  },
+  {
+   "run": "aisle1_west",
+   "phase": "forward",
+   "waypoint": 5,
+   "name": "aisle1_west[5]",
+   "outcome": "reached",
+   "reason": "stopped 0.15 m and 0.03 rad from the goal",
+   "goal": [
+    4.25,
+    -4.9,
+    3.141592653589793
+   ],
+   "final_pose": [
+    4.3968,
+    -4.9054,
+    3.1094
+   ],
+   "position_error_m": 0.1469,
+   "yaw_error_rad": 0.0322,
+   "planned_length_m": 2.851,
+   "budget_s": 148.50653259623022,
+   "recoveries": 0,
+   "sim_time_s": 13.734,
+   "wall_time_s": 20.457,
+   "pl1_w": 26.625
+  },
+  {
+   "run": "aisle1_west",
+   "phase": "forward",
+   "waypoint": 6,
+   "name": "aisle1_west[6]",
+   "outcome": "reached",
+   "reason": "stopped 0.15 m and 0.03 rad from the goal",
+   "goal": [
+    1.55,
+    -4.9,
+    3.141592653589793
+   ],
+   "final_pose": [
+    1.6973,
+    -4.905,
+    3.1104
+   ],
+   "position_error_m": 0.1474,
+   "yaw_error_rad": 0.0311,
+   "planned_length_m": 2.851,
+   "budget_s": 148.5063623670549,
+   "recoveries": 0,
+   "sim_time_s": 13.8,
+   "wall_time_s": 19.756,
+   "pl1_w": 22.625
+  },
+  {
+   "run": "aisle1_west",
+   "phase": "forward",
+   "waypoint": 7,
+   "name": "aisle1_west[7]",
+   "outcome": "reached",
+   "reason": "stopped 0.15 m and 0.01 rad from the goal",
+   "goal": [
+    0.0,
+    -4.9,
+    3.141592653589793
+   ],
+   "final_pose": [
+    0.1457,
+    -4.8981,
+    3.1362
+   ],
+   "position_error_m": 0.1457,
+   "yaw_error_rad": 0.0053,
+   "planned_length_m": 1.7,
+   "budget_s": 137.00209054223427,
+   "recoveries": 0,
+   "sim_time_s": 8.533,
+   "wall_time_s": 13.855,
+   "pl1_w": 20.625
+  },
+  {
+   "run": "aisle2_east",
+   "phase": "forward",
+   "waypoint": 0,
+   "name": "aisle2_east[0]",
+   "outcome": "reached",
+   "reason": "stopped 0.14 m and 0.08 rad from the goal",
+   "goal": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "final_pose": [
+    -0.003,
+    -0.1435,
+    0.0838
+   ],
+   "position_error_m": 0.1435,
+   "yaw_error_rad": 0.0838,
+   "planned_length_m": 4.923,
+   "budget_s": 169.23262902706105,
+   "recoveries": 0,
+   "sim_time_s": 25.967,
+   "wall_time_s": 73.619,
+   "pl1_w": 26.0
+  },
+  {
+   "run": "aisle2_east",
+   "phase": "forward",
+   "waypoint": 1,
+   "name": "aisle2_east[1]",
+   "outcome": "reached",
+   "reason": "stopped 0.15 m and 0.13 rad from the goal",
+   "goal": [
+    1.55,
+    0.0,
+    0.0
+   ],
+   "final_pose": [
+    1.4056,
+    -0.0164,
+    0.1255
+   ],
+   "position_error_m": 0.1453,
+   "yaw_error_rad": 0.1255,
+   "planned_length_m": 1.573,
+   "budget_s": 135.72664725012228,
+   "recoveries": 0,
+   "sim_time_s": 7.988,
+   "wall_time_s": 11.517,
+   "pl1_w": 23.75
+  },
+  {
+   "run": "aisle2_east",
+   "phase": "forward",
+   "waypoint": 2,
+   "name": "aisle2_east[2]",
+   "outcome": "reached",
+   "reason": "stopped 0.15 m and 0.02 rad from the goal",
+   "goal": [
+    4.25,
+    0.0,
+    0.0
+   ],
+   "final_pose": [
+    4.1029,
+    0.0056,
+    -0.0235
+   ],
+   "position_error_m": 0.1472,
+   "yaw_error_rad": 0.0235,
+   "planned_length_m": 2.851,
+   "budget_s": 148.50507520321167,
+   "recoveries": 0,
+   "sim_time_s": 13.7,
+   "wall_time_s": 23.689,
+   "pl1_w": 10.0
+  },
+  {
+   "run": "aisle2_east",
+   "phase": "forward",
+   "waypoint": 3,
+   "name": "aisle2_east[3]",
+   "outcome": "reached",
+   "reason": "stopped 0.15 m and 0.07 rad from the goal",
+   "goal": [
+    6.95,
+    0.0,
+    0.0
+   ],
+   "final_pose": [
+    6.8501,
+    -0.109,
+    0.0706
+   ],
+   "position_error_m": 0.1479,
+   "yaw_error_rad": 0.0706,
+   "planned_length_m": 3.132,
+   "budget_s": 151.31604707064074,
+   "recoveries": 0,
+   "sim_time_s": 15.533,
+   "wall_time_s": 56.299,
+   "pl1_w": 26.5
+  },
+  {
+   "run": "aisle2_east",
+   "phase": "forward",
+   "waypoint": 4,
+   "name": "aisle2_east[4]",
+   "outcome": "reached",
+   "reason": "stopped 0.14 m and 0.12 rad from the goal",
+   "goal": [
+    9.650000000000002,
+    0.0,
+    0.0
+   ],
+   "final_pose": [
+    9.509,
+    -0.031,
+    0.1228
+   ],
+   "position_error_m": 0.1444,
+   "yaw_error_rad": 0.1228,
+   "planned_length_m": 2.825,
+   "budget_s": 148.25081879183193,
+   "recoveries": 0,
+   "sim_time_s": 13.8,
+   "wall_time_s": 19.277,
+   "pl1_w": 25.125
+  },
+  {
+   "run": "aisle2_east",
+   "phase": "forward",
+   "waypoint": 5,
+   "name": "aisle2_east[5]",
+   "outcome": "reached",
+   "reason": "stopped 0.14 m and 0.09 rad from the goal",
+   "goal": [
+    12.350000000000001,
+    0.0,
+    0.0
+   ],
+   "final_pose": [
+    12.2248,
+    -0.0724,
+    0.0887
+   ],
+   "position_error_m": 0.1447,
+   "yaw_error_rad": 0.0887,
+   "planned_length_m": 2.858,
+   "budget_s": 148.57883686203985,
+   "recoveries": 0,
+   "sim_time_s": 14.567,
+   "wall_time_s": 23.476,
+   "pl1_w": 19.125
+  },
+  {
+   "run": "aisle2_east",
+   "phase": "forward",
+   "waypoint": 6,
+   "name": "aisle2_east[6]",
+   "outcome": "reached",
+   "reason": "stopped 0.14 m and 0.10 rad from the goal",
+   "goal": [
+    15.05,
+    0.0,
+    0.0
+   ],
+   "final_pose": [
+    14.9195,
+    -0.0599,
+    0.102
+   ],
+   "position_error_m": 0.1436,
+   "yaw_error_rad": 0.102,
+   "planned_length_m": 3.052,
+   "budget_s": 150.5215987153248,
+   "recoveries": 0,
+   "sim_time_s": 14.687,
+   "wall_time_s": 58.663,
+   "pl1_w": 25.0
+  },
+  {
+   "run": "aisle2_east",
+   "phase": "forward",
+   "waypoint": 7,
+   "name": "aisle2_east[7]",
+   "outcome": "reached",
+   "reason": "stopped 0.15 m and 0.05 rad from the goal",
+   "goal": [
+    16.6,
+    0.0,
+    0.0
+   ],
+   "final_pose": [
+    16.4547,
+    -0.0042,
+    0.0474
+   ],
+   "position_error_m": 0.1454,
+   "yaw_error_rad": 0.0474,
+   "planned_length_m": 1.71,
+   "budget_s": 137.09633548057366,
+   "recoveries": 0,
+   "sim_time_s": 8.848,
+   "wall_time_s": 11.97,
+   "pl1_w": 27.875
+  },
+  {
+   "run": "aisle2_west",
+   "phase": "forward",
+   "waypoint": 0,
+   "name": "aisle2_west[0]",
+   "outcome": "reached",
+   "reason": "stopped 0.15 m and 0.08 rad from the goal",
+   "goal": [
+    16.6,
+    0.0,
+    3.141592653589793
+   ],
+   "final_pose": [
+    16.4491,
+    0.0014,
+    3.0587
+   ],
+   "position_error_m": 0.1509,
+   "yaw_error_rad": 0.0829,
+   "planned_length_m": 0.15,
+   "budget_s": 121.49999729544055,
+   "recoveries": 0,
+   "sim_time_s": 8.634,
+   "wall_time_s": 12.13,
+   "pl1_w": 25.125
+  },
+  {
+   "run": "aisle2_west",
+   "phase": "forward",
+   "waypoint": 1,
+   "name": "aisle2_west[1]",
+   "outcome": "reached",
+   "reason": "stopped 0.15 m and 0.00 rad from the goal",
+   "goal": [
+    15.05,
+    0.0,
+    3.141592653589793
+   ],
+   "final_pose": [
+    15.1968,
+    -0.0014,
+    -3.14
+   ],
+   "position_error_m": 0.1468,
+   "yaw_error_rad": 0.0015,
+   "planned_length_m": 1.4,
+   "budget_s": 134.00354129019595,
+   "recoveries": 0,
+   "sim_time_s": 7.1,
+   "wall_time_s": 10.592,
+   "pl1_w": 23.125
+  },
+  {
+   "run": "aisle2_west",
+   "phase": "forward",
+   "waypoint": 2,
+   "name": "aisle2_west[2]",
+   "outcome": "reached",
+   "reason": "stopped 0.14 m and 0.08 rad from the goal",
+   "goal": [
+    12.350000000000001,
+    0.0,
+    3.141592653589793
+   ],
+   "final_pose": [
+    12.4358,
+    -0.1162,
+    3.0579
+   ],
+   "position_error_m": 0.1445,
+   "yaw_error_rad": 0.0837,
+   "planned_length_m": 3.087,
+   "budget_s": 150.8727105873838,
+   "recoveries": 0,
+   "sim_time_s": 15.919,
+   "wall_time_s": 65.502,
+   "pl1_w": 20.0
+  },
+  {
+   "run": "aisle2_west",
+   "phase": "forward",
+   "waypoint": 3,
+   "name": "aisle2_west[3]",
+   "outcome": "reached",
+   "reason": "stopped 0.14 m and 0.13 rad from the goal",
+   "goal": [
+    9.650000000000002,
+    0.0,
+    3.141592653589793
+   ],
+   "final_pose": [
+    9.7935,
+    -0.0176,
+    3.0164
+   ],
+   "position_error_m": 0.1446,
+   "yaw_error_rad": 0.1252,
+   "planned_length_m": 2.954,
+   "budget_s": 149.54235844766362,
+   "recoveries": 0,
+   "sim_time_s": 13.651,
+   "wall_time_s": 19.965,
+   "pl1_w": 26.125
+  },
+  {
+   "run": "aisle2_west",
+   "phase": "forward",
+   "waypoint": 4,
+   "name": "aisle2_west[4]",
+   "outcome": "reached",
+   "reason": "stopped 0.15 m and 0.02 rad from the goal",
+   "goal": [
+    6.95,
+    0.0,
+    3.141592653589793
+   ],
+   "final_pose": [
+    7.0963,
+    -0.0038,
+    3.1201
+   ],
+   "position_error_m": 0.1463,
+   "yaw_error_rad": 0.0215,
+   "planned_length_m": 2.873,
+   "budget_s": 148.73238166652925,
+   "recoveries": 0,
+   "sim_time_s": 13.866,
+   "wall_time_s": 20.546,
+   "pl1_w": 22.25
+  },
+  {
+   "run": "aisle2_west",
+   "phase": "forward",
+   "waypoint": 5,
+   "name": "aisle2_west[5]",
+   "outcome": "reached",
+   "reason": "stopped 0.15 m and 0.11 rad from the goal",
+   "goal": [
+    4.25,
+    0.0,
+    3.141592653589793
+   ],
+   "final_pose": [
+    4.3466,
+    -0.1093,
+    3.0313
+   ],
+   "position_error_m": 0.1458,
+   "yaw_error_rad": 0.1103,
+   "planned_length_m": 3.149,
+   "budget_s": 151.4864148419952,
+   "recoveries": 0,
+   "sim_time_s": 15.556,
+   "wall_time_s": 58.788,
+   "pl1_w": 20.0
+  },
+  {
+   "run": "aisle2_west",
+   "phase": "forward",
+   "waypoint": 6,
+   "name": "aisle2_west[6]",
+   "outcome": "reached",
+   "reason": "stopped 0.15 m and 0.10 rad from the goal",
+   "goal": [
+    1.55,
+    0.0,
+    3.141592653589793
+   ],
+   "final_pose": [
+    1.6945,
+    -0.0167,
+    3.0453
+   ],
+   "position_error_m": 0.1455,
+   "yaw_error_rad": 0.0963,
+   "planned_length_m": 2.808,
+   "budget_s": 148.07629960116432,
+   "recoveries": 0,
+   "sim_time_s": 13.662,
+   "wall_time_s": 20.454,
+   "pl1_w": 24.75
+  },
+  {
+   "run": "aisle2_west",
+   "phase": "forward",
+   "waypoint": 7,
+   "name": "aisle2_west[7]",
+   "outcome": "reached",
+   "reason": "stopped 0.15 m and 0.09 rad from the goal",
+   "goal": [
+    0.0,
+    0.0,
+    3.141592653589793
+   ],
+   "final_pose": [
+    0.1449,
+    0.0166,
+    -3.0493
+   ],
+   "position_error_m": 0.1458,
+   "yaw_error_rad": 0.0923,
+   "planned_length_m": 1.7,
+   "budget_s": 137.00210760954687,
+   "recoveries": 0,
+   "sim_time_s": 8.549,
+   "wall_time_s": 13.21,
+   "pl1_w": 21.625
+  },
+  {
+   "run": "aisle3_east",
+   "phase": "forward",
+   "waypoint": 0,
+   "name": "aisle3_east[0]",
+   "outcome": "reached",
+   "reason": "stopped 0.14 m and 0.10 rad from the goal",
+   "goal": [
+    0.0,
+    4.9,
+    0.0
+   ],
+   "final_pose": [
+    0.0005,
+    4.7601,
+    0.1025
+   ],
+   "position_error_m": 0.1399,
+   "yaw_error_rad": 0.1025,
+   "planned_length_m": 4.923,
+   "budget_s": 169.23285222393548,
+   "recoveries": 0,
+   "sim_time_s": 26.4,
+   "wall_time_s": 72.11,
+   "pl1_w": 25.0
+  },
+  {
+   "run": "aisle3_east",
+   "phase": "forward",
+   "waypoint": 1,
+   "name": "aisle3_east[1]",
+   "outcome": "reached",
+   "reason": "stopped 0.15 m and 0.13 rad from the goal",
+   "goal": [
+    1.55,
+    4.9,
+    0.0
+   ],
+   "final_pose": [
+    1.4065,
+    4.876,
+    0.1276
+   ],
+   "position_error_m": 0.1455,
+   "yaw_error_rad": 0.1276,
+   "planned_length_m": 1.571,
+   "budget_s": 135.70707516663617,
+   "recoveries": 0,
+   "sim_time_s": 8.115,
+   "wall_time_s": 11.533,
+   "pl1_w": 23.25
+  },
+  {
+   "run": "aisle3_east",
+   "phase": "forward",
+   "waypoint": 2,
+   "name": "aisle3_east[2]",
+   "outcome": "reached",
+   "reason": "stopped 0.15 m and 0.04 rad from the goal",
+   "goal": [
+    4.25,
+    4.9,
+    0.0
+   ],
+   "final_pose": [
+    4.1047,
+    4.8924,
+    0.0423
+   ],
+   "position_error_m": 0.1455,
+   "yaw_error_rad": 0.0423,
+   "planned_length_m": 2.851,
+   "budget_s": 148.50813865455916,
+   "recoveries": 0,
+   "sim_time_s": 13.733,
+   "wall_time_s": 22.744,
+   "pl1_w": 17.25
+  },
+  {
+   "run": "aisle3_east",
+   "phase": "forward",
+   "waypoint": 3,
+   "name": "aisle3_east[3]",
+   "outcome": "reached",
+   "reason": "stopped 0.15 m and 0.01 rad from the goal",
+   "goal": [
+    6.95,
+    4.9,
+    0.0
+   ],
+   "final_pose": [
+    6.8037,
+    4.897,
+    0.013
+   ],
+   "position_error_m": 0.1464,
+   "yaw_error_rad": 0.013,
+   "planned_length_m": 2.851,
+   "budget_s": 148.5119314491014,
+   "recoveries": 0,
+   "sim_time_s": 13.781,
+   "wall_time_s": 49.677,
+   "pl1_w": 23.5
+  },
+  {
+   "run": "aisle3_east",
+   "phase": "forward",
+   "waypoint": 4,
+   "name": "aisle3_east[4]",
+   "outcome": "reached",
+   "reason": "stopped 0.15 m and 0.02 rad from the goal",
+   "goal": [
+    9.650000000000002,
+    4.9,
+    0.0
+   ],
+   "final_pose": [
+    9.5018,
+    4.8955,
+    0.0178
+   ],
+   "position_error_m": 0.1483,
+   "yaw_error_rad": 0.0178,
+   "planned_length_m": 2.851,
+   "budget_s": 148.50768615801198,
+   "recoveries": 0,
+   "sim_time_s": 13.679,
+   "wall_time_s": 19.342,
+   "pl1_w": 24.5
+  },
+  {
+   "run": "aisle3_east",
+   "phase": "forward",
+   "waypoint": 5,
+   "name": "aisle3_east[5]",
+   "outcome": "reached",
+   "reason": "stopped 0.15 m and 0.02 rad from the goal",
+   "goal": [
+    12.350000000000001,
+    4.9,
+    0.0
+   ],
+   "final_pose": [
+    12.2034,
+    4.8968,
+    0.0188
+   ],
+   "position_error_m": 0.1466,
+   "yaw_error_rad": 0.0188,
+   "planned_length_m": 2.851,
+   "budget_s": 148.50813535053598,
+   "recoveries": 0,
+   "sim_time_s": 13.767,
+   "wall_time_s": 21.433,
+   "pl1_w": 18.5
+  },
+  {
+   "run": "aisle3_east",
+   "phase": "forward",
+   "waypoint": 6,
+   "name": "aisle3_east[6]",
+   "outcome": "reached",
+   "reason": "stopped 0.15 m and 0.01 rad from the goal",
+   "goal": [
+    15.05,
+    4.9,
+    0.0
+   ],
+   "final_pose": [
+    14.9033,
+    4.902,
+    -0.0067
+   ],
+   "position_error_m": 0.1467,
+   "yaw_error_rad": 0.0067,
+   "planned_length_m": 2.851,
+   "budget_s": 148.50858815538245,
+   "recoveries": 0,
+   "sim_time_s": 13.733,
+   "wall_time_s": 55.459,
+   "pl1_w": 22.0
+  },
+  {
+   "run": "aisle3_east",
+   "phase": "forward",
+   "waypoint": 7,
+   "name": "aisle3_east[7]",
+   "outcome": "reached",
+   "reason": "stopped 0.14 m and 0.02 rad from the goal",
+   "goal": [
+    16.6,
+    4.9,
+    0.0
+   ],
+   "final_pose": [
+    16.4575,
+    4.8974,
+    0.0152
+   ],
+   "position_error_m": 0.1425,
+   "yaw_error_rad": 0.0152,
+   "planned_length_m": 1.723,
+   "budget_s": 137.23352799250367,
+   "recoveries": 0,
+   "sim_time_s": 8.767,
+   "wall_time_s": 12.302,
+   "pl1_w": 25.875
+  },
+  {
+   "run": "aisle3_west",
+   "phase": "forward",
+   "waypoint": 0,
+   "name": "aisle3_west[0]",
+   "outcome": "reached",
+   "reason": "stopped 0.15 m and 0.09 rad from the goal",
+   "goal": [
+    16.6,
+    4.9,
+    3.141592653589793
+   ],
+   "final_pose": [
+    16.4548,
+    4.9318,
+    3.0483
+   ],
+   "position_error_m": 0.1487,
+   "yaw_error_rad": 0.0933,
+   "planned_length_m": 0.15,
+   "budget_s": 121.49999729544275,
+   "recoveries": 1,
+   "sim_time_s": 18.5,
+   "wall_time_s": 27.654,
+   "pl1_w": 21.5
+  },
+  {
+   "run": "aisle3_west",
+   "phase": "forward",
+   "waypoint": 1,
+   "name": "aisle3_west[1]",
+   "outcome": "reached",
+   "reason": "stopped 0.15 m and 0.10 rad from the goal",
+   "goal": [
+    15.05,
+    4.9,
+    3.141592653589793
+   ],
+   "final_pose": [
+    15.1992,
+    4.8828,
+    3.0368
+   ],
+   "position_error_m": 0.1502,
+   "yaw_error_rad": 0.1047,
+   "planned_length_m": 1.427,
+   "budget_s": 134.26960522409897,
+   "recoveries": 0,
+   "sim_time_s": 7.263,
+   "wall_time_s": 21.25,
+   "pl1_w": 10.0
+  },
+  {
+   "run": "aisle3_west",
+   "phase": "forward",
+   "waypoint": 2,
+   "name": "aisle3_west[2]",
+   "outcome": "reached",
+   "reason": "stopped 0.15 m and 0.00 rad from the goal",
+   "goal": [
+    12.350000000000001,
+    4.9,
+    3.141592653589793
+   ],
+   "final_pose": [
+    12.496,
+    4.9001,
+    -3.1381
+   ],
+   "position_error_m": 0.146,
+   "yaw_error_rad": 0.0035,
+   "planned_length_m": 2.851,
+   "budget_s": 148.510787599904,
+   "recoveries": 0,
+   "sim_time_s": 13.837,
+   "wall_time_s": 45.885,
+   "pl1_w": 26.0
+  },
+  {
+   "run": "aisle3_west",
+   "phase": "forward",
+   "waypoint": 3,
+   "name": "aisle3_west[3]",
+   "outcome": "reached",
+   "reason": "stopped 0.14 m and 0.01 rad from the goal",
+   "goal": [
+    9.650000000000002,
+    4.9,
+    3.141592653589793
+   ],
+   "final_pose": [
+    9.7942,
+    4.8999,
+    3.1357
+   ],
+   "position_error_m": 0.1442,
+   "yaw_error_rad": 0.0059,
+   "planned_length_m": 2.851,
+   "budget_s": 148.50649866987848,
+   "recoveries": 0,
+   "sim_time_s": 13.839,
+   "wall_time_s": 19.751,
+   "pl1_w": 25.25
+  },
+  {
+   "run": "aisle3_west",
+   "phase": "forward",
+   "waypoint": 4,
+   "name": "aisle3_west[4]",
+   "outcome": "reached",
+   "reason": "stopped 0.15 m and 0.05 rad from the goal",
+   "goal": [
+    6.95,
+    4.9,
+    3.141592653589793
+   ],
+   "final_pose": [
+    7.0964,
+    4.8906,
+    3.0895
+   ],
+   "position_error_m": 0.1467,
+   "yaw_error_rad": 0.0521,
+   "planned_length_m": 2.851,
+   "budget_s": 148.5067127904811,
+   "recoveries": 0,
+   "sim_time_s": 13.771,
+   "wall_time_s": 21.801,
+   "pl1_w": 17.25
+  },
+  {
+   "run": "aisle3_west",
+   "phase": "forward",
+   "waypoint": 5,
+   "name": "aisle3_west[5]",
+   "outcome": "reached",
+   "reason": "stopped 0.15 m and 0.00 rad from the goal",
+   "goal": [
+    4.25,
+    4.9,
+    3.141592653589793
+   ],
+   "final_pose": [
+    4.3956,
+    4.9026,
+    -3.1387
+   ],
+   "position_error_m": 0.1456,
+   "yaw_error_rad": 0.0029,
+   "planned_length_m": 2.851,
+   "budget_s": 148.51055104717514,
+   "recoveries": 0,
+   "sim_time_s": 13.796,
+   "wall_time_s": 54.845,
+   "pl1_w": 22.0
+  },
+  {
+   "run": "aisle3_west",
+   "phase": "forward",
+   "waypoint": 6,
+   "name": "aisle3_west[6]",
+   "outcome": "reached",
+   "reason": "stopped 0.15 m and 0.00 rad from the goal",
+   "goal": [
+    1.55,
+    4.9,
+    3.141592653589793
+   ],
+   "final_pose": [
+    1.6962,
+    4.9013,
+    3.1395
+   ],
+   "position_error_m": 0.1462,
+   "yaw_error_rad": 0.0021,
+   "planned_length_m": 2.873,
+   "budget_s": 148.7306500317403,
+   "recoveries": 0,
+   "sim_time_s": 13.779,
+   "wall_time_s": 20.595,
+   "pl1_w": 23.375
+  },
+  {
+   "run": "aisle3_west",
+   "phase": "forward",
+   "waypoint": 7,
+   "name": "aisle3_west[7]",
+   "outcome": "reached",
+   "reason": "stopped 0.15 m and 0.02 rad from the goal",
+   "goal": [
+    0.0,
+    4.9,
+    3.141592653589793
+   ],
+   "final_pose": [
+    0.1465,
+    4.9038,
+    -3.1246
+   ],
+   "position_error_m": 0.1465,
+   "yaw_error_rad": 0.017,
+   "planned_length_m": 1.7,
+   "budget_s": 137.00402783029432,
+   "recoveries": 0,
+   "sim_time_s": 8.643,
+   "wall_time_s": 13.45,
+   "pl1_w": 21.875
+  },
+  {
+   "run": null,
+   "phase": "dock",
+   "waypoint": null,
+   "name": "dock",
+   "outcome": "reached",
+   "reason": "stopped 0.14 m and 0.11 rad from the goal",
+   "goal": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "final_pose": [
+    -0.002,
+    0.1444,
+    -0.1092
+   ],
+   "position_error_m": 0.1444,
+   "yaw_error_rad": 0.1092,
+   "planned_length_m": 4.923,
+   "budget_s": 169.2336543172046,
+   "recoveries": 0,
+   "sim_time_s": 26.033,
+   "wall_time_s": 75.991,
+   "pl1_w": 26.0
+  }
+ ]
+}
