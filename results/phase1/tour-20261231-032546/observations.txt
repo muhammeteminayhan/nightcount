@@ -1,4 +1,4 @@
-Notes on this run, written after it ended (04:10).
+Notes on this run, written after it ended.
 
 1. The one recovery (lap 1, wp10_dock). Raw launch log, controller_server:
 [controller_server-11] [ERROR] [1798677439.689493754] [controller_server]: Failed to make progress

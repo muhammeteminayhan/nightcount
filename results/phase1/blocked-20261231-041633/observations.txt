@@ -1,4 +1,4 @@
-Notes on this run, written after it ended (04:40).
+Notes on this run, written after it ended.
 
 1. wp07_aisle1_mid, behind the blocker, ended 'unreachable' (tour.json): Nav2 aborted and the
    wrapper's own planner query from where the robot stopped found no path either. Raw launch log:
