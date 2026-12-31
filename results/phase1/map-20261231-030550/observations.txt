@@ -1,0 +1,7 @@
+slam_correction_trace.txt: one line per second of sim time, recorded during this run by a
+read-only observer node (use_sim_time; it subscribes to /ground_truth/odom and reads TF):
+sim time, truth x y yaw, SLAM's map->odom x y yaw.
+
+With scan matching off, map->odom stays the identity for the whole run (largest values in the
+summary line written by the command below), so the map is built from the odometry's poses.
+awk over slam_correction_trace.txt: largest |map->odom| yaw 0.00000 rad, translation 0.0000 m over 413 samples

@@ -48,7 +48,12 @@ def launch_setup(context):
         package='robot_state_publisher', executable='robot_state_publisher', output='screen',
         parameters=[{'robot_description': robot_description, 'use_sim_time': True}])
 
-    return [gazebo, spawn, bridge, robot_state_publisher]
+    # odom -> base_footprint from wheel velocity and gyro yaw rate, as on the real robot.
+    ekf = Node(
+        package='robot_localization', executable='ekf_node', name='ekf_filter_node',
+        output='screen', parameters=[os.path.join(sim_share, 'config', 'ekf.yaml')])
+
+    return [gazebo, spawn, bridge, robot_state_publisher, ekf]
 
 
 def generate_launch_description():

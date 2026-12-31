@@ -1,0 +1,8 @@
+02:24:57 odometry check: commit 15f2622; check_odometry.py git status '??'
+02:24:57 commands: ros2 launch nightcount_sim sim.launch.py world:=warehouse headless:=true; python3 scripts/check_odometry.py --out /home/eminayhan/nightcount/results/phase1/odometry-20261231-022457/odometry.txt
+02:24:57 start: PL1 140 W, load 0.32 1.27 1.79
+02:26:22 check exit status 0
+02:26:22 end: PL1 10 W, load 2.34 1.66 1.88
+02:26:22 run_group: SIGINT to process group 12268
+02:26:22 run_group: group 12268 stopped, no nightcount Gazebo left
+02:37:11 note: tracked changes at the time of this run (not logged by this first version of the runner): tour.py (git revision at the start) and a comment in nav2_params.yaml; neither takes part in this check. The robot model is as in commit 15f2622: the baseline.

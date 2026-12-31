@@ -1,0 +1,13 @@
+03:18:06 phase1_gate tour: commit 15c7fcc; route phase1_tour.yaml, 3 lap(s); logs /home/eminayhan/nightcount/log/phase1/tour-20261231-031806
+03:18:06 start: PL1 39 W, load 2.50 6.09 6.43
+03:18:22 /bt_navigator active
+03:18:23 /amcl active
+03:18:25 layout map in the global costmap, check: ok (ends 100, 100; minimum 8)
+03:18:25 tour started
+03:22:00 tour exit status 254
+03:22:00 RTF while driving: window RTF  : 0.272
+03:22:00 run_group: SIGINT to process group 26949
+03:22:01 run_group: group 26949 stopped, no nightcount Gazebo left
+03:22:01 foreign Gazebo samples during the run: 0
+03:22:01 end: PL1 10 W, load 11.85 8.50 7.24
+03:22:22 note: stopped by hand (SIGINT to the tour) after 3 goals. AMCL's map -> odom swung between -0.889 and +0.328 m in y during the drive (amcl_correction_trace.txt, recorded by a read-only observer: sim time, truth x y yaw, map->odom x y yaw); localization error up to 0.278 m while driving. AMCL is retuned and the gate's tour run restarted from scratch.

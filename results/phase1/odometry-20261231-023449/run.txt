@@ -1,0 +1,9 @@
+02:34:49 odometry check: commit 15f2622; check_odometry.py git status '??'
+02:34:49 tracked files changed since that commit:  src/nightcount_mission/nightcount_mission/tour.py             |  3 ++-; src/nightcount_nav/config/nav2_params.yaml                    |  7 ++++---; src/nightcount_sim/config/bridge.yaml                         |  9 +++------; src/nightcount_sim/launch/sim.launch.py                       |  7 ++++++-; .../models/turtlebot3_waffle_pi_fortress/model.sdf            | 11 ++++++++++-; src/nightcount_sim/package.xml                                |  1 +; 6 files changed, 26 insertions(+), 12 deletions(-)
+02:34:49 commands: ros2 launch nightcount_sim sim.launch.py world:=warehouse headless:=true; python3 scripts/check_odometry.py --out /home/eminayhan/nightcount/results/phase1/odometry-20261231-023449/odometry.txt
+02:34:49 start: PL1 74 W, load 0.59 1.43 1.68
+02:36:15 check exit status 0
+02:36:15 end: PL1 17 W, load 1.21 1.51 1.69
+02:36:15 run_group: SIGINT to process group 14041
+02:36:19 run_group: group 14041 stopped, no nightcount Gazebo left
+02:37:11 note: this run adds the robot_localization EKF (src/nightcount_sim/config/ekf.yaml: wheel velocity + gyro yaw rate) and stops bridging the DiffDrive's odom -> base_footprint; the base_footprint inertia is as in odometry-20261231-023059. The 'tf error' column is the EKF's transform.

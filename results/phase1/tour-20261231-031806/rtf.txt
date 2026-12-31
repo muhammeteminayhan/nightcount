@@ -1,0 +1,8 @@
+messages    : 16320 in a 60 s window
+sim time    : 71.664 -> 87.983 s
+real time   : 77.706 -> 137.703 s
+window RTF  : 0.272
+instant RTF : min 0.096  median 0.184  mean 0.534  max 1.102
+RTF per 5 s : 0.98 0.59 0.17 0.17 0.17 0.17 0.17 0.17 0.17 0.16 0.17 0.17
+stalls      : 0 steps took >= 50 ms of real time, 0.0 s in total
+worst       : 

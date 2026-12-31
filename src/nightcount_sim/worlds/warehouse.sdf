@@ -1,0 +1,671 @@
+<?xml version="1.0"?>
+<!--
+  GENERATED from config/warehouse_layout.yaml by nightcount_sim/generate.py.
+  Do not edit by hand: change the layout and run
+    scripts/shell.sh ros2 run nightcount_sim generate_warehouse
+-->
+<sdf version="1.8">
+  <world name="warehouse">
+    <physics name="1ms" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+
+    <plugin filename="ignition-gazebo-physics-system"
+            name="ignition::gazebo::systems::Physics"/>
+    <plugin filename="ignition-gazebo-user-commands-system"
+            name="ignition::gazebo::systems::UserCommands"/>
+    <plugin filename="ignition-gazebo-scene-broadcaster-system"
+            name="ignition::gazebo::systems::SceneBroadcaster"/>
+    <plugin filename="ignition-gazebo-sensors-system"
+            name="ignition::gazebo::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <plugin filename="ignition-gazebo-imu-system"
+            name="ignition::gazebo::systems::Imu"/>
+
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <direction>-0.5 0.1 -0.9</direction>
+    </light>
+
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry><plane><normal>0 0 1</normal><size>100 100</size></plane></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><plane><normal>0 0 1</normal><size>100 100</size></plane></geometry>
+          <material><ambient>0.6 0.6 0.6 1</ambient><diffuse>0.6 0.6 0.6 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="walls">
+      <static>true</static>
+      <link name="link">
+        <collision name="wall_0_c"><pose>8.3 -7.55 1.5 0 0 0</pose><geometry><box><size>20 0.2 3</size></box></geometry></collision>
+        <visual name="wall_0_v"><pose>8.3 -7.55 1.5 0 0 0</pose><geometry><box><size>20 0.2 3</size></box></geometry>
+          <material><ambient>0.85 0.85 0.8 1</ambient><diffuse>0.85 0.85 0.8 1</diffuse></material></visual>
+        <collision name="wall_1_c"><pose>8.3 7.55 1.5 0 0 0</pose><geometry><box><size>20 0.2 3</size></box></geometry></collision>
+        <visual name="wall_1_v"><pose>8.3 7.55 1.5 0 0 0</pose><geometry><box><size>20 0.2 3</size></box></geometry>
+          <material><ambient>0.85 0.85 0.8 1</ambient><diffuse>0.85 0.85 0.8 1</diffuse></material></visual>
+        <collision name="wall_2_c"><pose>-1.6 0 1.5 0 0 0</pose><geometry><box><size>0.2 14.9 3</size></box></geometry></collision>
+        <visual name="wall_2_v"><pose>-1.6 0 1.5 0 0 0</pose><geometry><box><size>0.2 14.9 3</size></box></geometry>
+          <material><ambient>0.85 0.85 0.8 1</ambient><diffuse>0.85 0.85 0.8 1</diffuse></material></visual>
+        <collision name="wall_3_c"><pose>18.2 0 1.5 0 0 0</pose><geometry><box><size>0.2 14.9 3</size></box></geometry></collision>
+        <visual name="wall_3_v"><pose>18.2 0 1.5 0 0 0</pose><geometry><box><size>0.2 14.9 3</size></box></geometry>
+          <material><ambient>0.85 0.85 0.8 1</ambient><diffuse>0.85 0.85 0.8 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="rack_A">
+      <static>true</static>
+      <link name="link">
+        <collision name="upright_0_0_c"><pose>1.55 -7.2 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry></collision>
+        <visual name="upright_0_0_v"><pose>1.55 -7.2 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry>
+          <material><ambient>0.1 0.25 0.6 1</ambient><diffuse>0.1 0.25 0.6 1</diffuse></material></visual>
+        <collision name="upright_0_1_c"><pose>1.55 -6.2 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry></collision>
+        <visual name="upright_0_1_v"><pose>1.55 -6.2 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry>
+          <material><ambient>0.1 0.25 0.6 1</ambient><diffuse>0.1 0.25 0.6 1</diffuse></material></visual>
+        <collision name="upright_1_0_c"><pose>4.25 -7.2 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry></collision>
+        <visual name="upright_1_0_v"><pose>4.25 -7.2 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry>
+          <material><ambient>0.1 0.25 0.6 1</ambient><diffuse>0.1 0.25 0.6 1</diffuse></material></visual>
+        <collision name="upright_1_1_c"><pose>4.25 -6.2 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry></collision>
+        <visual name="upright_1_1_v"><pose>4.25 -6.2 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry>
+          <material><ambient>0.1 0.25 0.6 1</ambient><diffuse>0.1 0.25 0.6 1</diffuse></material></visual>
+        <collision name="upright_2_0_c"><pose>6.95 -7.2 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry></collision>
+        <visual name="upright_2_0_v"><pose>6.95 -7.2 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry>
+          <material><ambient>0.1 0.25 0.6 1</ambient><diffuse>0.1 0.25 0.6 1</diffuse></material></visual>
+        <collision name="upright_2_1_c"><pose>6.95 -6.2 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry></collision>
+        <visual name="upright_2_1_v"><pose>6.95 -6.2 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry>
+          <material><ambient>0.1 0.25 0.6 1</ambient><diffuse>0.1 0.25 0.6 1</diffuse></material></visual>
+        <collision name="upright_3_0_c"><pose>9.65 -7.2 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry></collision>
+        <visual name="upright_3_0_v"><pose>9.65 -7.2 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry>
+          <material><ambient>0.1 0.25 0.6 1</ambient><diffuse>0.1 0.25 0.6 1</diffuse></material></visual>
+        <collision name="upright_3_1_c"><pose>9.65 -6.2 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry></collision>
+        <visual name="upright_3_1_v"><pose>9.65 -6.2 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry>
+          <material><ambient>0.1 0.25 0.6 1</ambient><diffuse>0.1 0.25 0.6 1</diffuse></material></visual>
+        <collision name="upright_4_0_c"><pose>12.35 -7.2 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry></collision>
+        <visual name="upright_4_0_v"><pose>12.35 -7.2 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry>
+          <material><ambient>0.1 0.25 0.6 1</ambient><diffuse>0.1 0.25 0.6 1</diffuse></material></visual>
+        <collision name="upright_4_1_c"><pose>12.35 -6.2 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry></collision>
+        <visual name="upright_4_1_v"><pose>12.35 -6.2 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry>
+          <material><ambient>0.1 0.25 0.6 1</ambient><diffuse>0.1 0.25 0.6 1</diffuse></material></visual>
+        <collision name="upright_5_0_c"><pose>15.05 -7.2 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry></collision>
+        <visual name="upright_5_0_v"><pose>15.05 -7.2 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry>
+          <material><ambient>0.1 0.25 0.6 1</ambient><diffuse>0.1 0.25 0.6 1</diffuse></material></visual>
+        <collision name="upright_5_1_c"><pose>15.05 -6.2 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry></collision>
+        <visual name="upright_5_1_v"><pose>15.05 -6.2 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry>
+          <material><ambient>0.1 0.25 0.6 1</ambient><diffuse>0.1 0.25 0.6 1</diffuse></material></visual>
+        <collision name="beam_0_2_0_c"><pose>2.9 -7.2 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_0_2_0_v"><pose>2.9 -7.2 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_0_2_1_c"><pose>2.9 -6.2 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_0_2_1_v"><pose>2.9 -6.2 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_0_3_0_c"><pose>2.9 -7.2 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_0_3_0_v"><pose>2.9 -7.2 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_0_3_1_c"><pose>2.9 -6.2 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_0_3_1_v"><pose>2.9 -6.2 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_1_2_0_c"><pose>5.6 -7.2 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_1_2_0_v"><pose>5.6 -7.2 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_1_2_1_c"><pose>5.6 -6.2 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_1_2_1_v"><pose>5.6 -6.2 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_1_3_0_c"><pose>5.6 -7.2 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_1_3_0_v"><pose>5.6 -7.2 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_1_3_1_c"><pose>5.6 -6.2 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_1_3_1_v"><pose>5.6 -6.2 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_2_2_0_c"><pose>8.3 -7.2 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_2_2_0_v"><pose>8.3 -7.2 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_2_2_1_c"><pose>8.3 -6.2 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_2_2_1_v"><pose>8.3 -6.2 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_2_3_0_c"><pose>8.3 -7.2 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_2_3_0_v"><pose>8.3 -7.2 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_2_3_1_c"><pose>8.3 -6.2 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_2_3_1_v"><pose>8.3 -6.2 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_3_2_0_c"><pose>11 -7.2 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_3_2_0_v"><pose>11 -7.2 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_3_2_1_c"><pose>11 -6.2 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_3_2_1_v"><pose>11 -6.2 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_3_3_0_c"><pose>11 -7.2 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_3_3_0_v"><pose>11 -7.2 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_3_3_1_c"><pose>11 -6.2 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_3_3_1_v"><pose>11 -6.2 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_4_2_0_c"><pose>13.7 -7.2 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_4_2_0_v"><pose>13.7 -7.2 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_4_2_1_c"><pose>13.7 -6.2 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_4_2_1_v"><pose>13.7 -6.2 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_4_3_0_c"><pose>13.7 -7.2 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_4_3_0_v"><pose>13.7 -7.2 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_4_3_1_c"><pose>13.7 -6.2 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_4_3_1_v"><pose>13.7 -6.2 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="rack_B">
+      <static>true</static>
+      <link name="link">
+        <collision name="upright_0_0_c"><pose>1.55 -3.6 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry></collision>
+        <visual name="upright_0_0_v"><pose>1.55 -3.6 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry>
+          <material><ambient>0.1 0.25 0.6 1</ambient><diffuse>0.1 0.25 0.6 1</diffuse></material></visual>
+        <collision name="upright_0_1_c"><pose>1.55 -2.6 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry></collision>
+        <visual name="upright_0_1_v"><pose>1.55 -2.6 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry>
+          <material><ambient>0.1 0.25 0.6 1</ambient><diffuse>0.1 0.25 0.6 1</diffuse></material></visual>
+        <collision name="upright_1_0_c"><pose>4.25 -3.6 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry></collision>
+        <visual name="upright_1_0_v"><pose>4.25 -3.6 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry>
+          <material><ambient>0.1 0.25 0.6 1</ambient><diffuse>0.1 0.25 0.6 1</diffuse></material></visual>
+        <collision name="upright_1_1_c"><pose>4.25 -2.6 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry></collision>
+        <visual name="upright_1_1_v"><pose>4.25 -2.6 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry>
+          <material><ambient>0.1 0.25 0.6 1</ambient><diffuse>0.1 0.25 0.6 1</diffuse></material></visual>
+        <collision name="upright_2_0_c"><pose>6.95 -3.6 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry></collision>
+        <visual name="upright_2_0_v"><pose>6.95 -3.6 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry>
+          <material><ambient>0.1 0.25 0.6 1</ambient><diffuse>0.1 0.25 0.6 1</diffuse></material></visual>
+        <collision name="upright_2_1_c"><pose>6.95 -2.6 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry></collision>
+        <visual name="upright_2_1_v"><pose>6.95 -2.6 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry>
+          <material><ambient>0.1 0.25 0.6 1</ambient><diffuse>0.1 0.25 0.6 1</diffuse></material></visual>
+        <collision name="upright_3_0_c"><pose>9.65 -3.6 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry></collision>
+        <visual name="upright_3_0_v"><pose>9.65 -3.6 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry>
+          <material><ambient>0.1 0.25 0.6 1</ambient><diffuse>0.1 0.25 0.6 1</diffuse></material></visual>
+        <collision name="upright_3_1_c"><pose>9.65 -2.6 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry></collision>
+        <visual name="upright_3_1_v"><pose>9.65 -2.6 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry>
+          <material><ambient>0.1 0.25 0.6 1</ambient><diffuse>0.1 0.25 0.6 1</diffuse></material></visual>
+        <collision name="upright_4_0_c"><pose>12.35 -3.6 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry></collision>
+        <visual name="upright_4_0_v"><pose>12.35 -3.6 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry>
+          <material><ambient>0.1 0.25 0.6 1</ambient><diffuse>0.1 0.25 0.6 1</diffuse></material></visual>
+        <collision name="upright_4_1_c"><pose>12.35 -2.6 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry></collision>
+        <visual name="upright_4_1_v"><pose>12.35 -2.6 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry>
+          <material><ambient>0.1 0.25 0.6 1</ambient><diffuse>0.1 0.25 0.6 1</diffuse></material></visual>
+        <collision name="upright_5_0_c"><pose>15.05 -3.6 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry></collision>
+        <visual name="upright_5_0_v"><pose>15.05 -3.6 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry>
+          <material><ambient>0.1 0.25 0.6 1</ambient><diffuse>0.1 0.25 0.6 1</diffuse></material></visual>
+        <collision name="upright_5_1_c"><pose>15.05 -2.6 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry></collision>
+        <visual name="upright_5_1_v"><pose>15.05 -2.6 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry>
+          <material><ambient>0.1 0.25 0.6 1</ambient><diffuse>0.1 0.25 0.6 1</diffuse></material></visual>
+        <collision name="beam_0_2_0_c"><pose>2.9 -3.6 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_0_2_0_v"><pose>2.9 -3.6 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_0_2_1_c"><pose>2.9 -2.6 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_0_2_1_v"><pose>2.9 -2.6 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_0_3_0_c"><pose>2.9 -3.6 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_0_3_0_v"><pose>2.9 -3.6 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_0_3_1_c"><pose>2.9 -2.6 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_0_3_1_v"><pose>2.9 -2.6 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_1_2_0_c"><pose>5.6 -3.6 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_1_2_0_v"><pose>5.6 -3.6 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_1_2_1_c"><pose>5.6 -2.6 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_1_2_1_v"><pose>5.6 -2.6 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_1_3_0_c"><pose>5.6 -3.6 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_1_3_0_v"><pose>5.6 -3.6 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_1_3_1_c"><pose>5.6 -2.6 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_1_3_1_v"><pose>5.6 -2.6 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_2_2_0_c"><pose>8.3 -3.6 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_2_2_0_v"><pose>8.3 -3.6 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_2_2_1_c"><pose>8.3 -2.6 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_2_2_1_v"><pose>8.3 -2.6 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_2_3_0_c"><pose>8.3 -3.6 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_2_3_0_v"><pose>8.3 -3.6 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_2_3_1_c"><pose>8.3 -2.6 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_2_3_1_v"><pose>8.3 -2.6 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_3_2_0_c"><pose>11 -3.6 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_3_2_0_v"><pose>11 -3.6 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_3_2_1_c"><pose>11 -2.6 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_3_2_1_v"><pose>11 -2.6 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_3_3_0_c"><pose>11 -3.6 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_3_3_0_v"><pose>11 -3.6 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_3_3_1_c"><pose>11 -2.6 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_3_3_1_v"><pose>11 -2.6 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_4_2_0_c"><pose>13.7 -3.6 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_4_2_0_v"><pose>13.7 -3.6 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_4_2_1_c"><pose>13.7 -2.6 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_4_2_1_v"><pose>13.7 -2.6 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_4_3_0_c"><pose>13.7 -3.6 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_4_3_0_v"><pose>13.7 -3.6 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_4_3_1_c"><pose>13.7 -2.6 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_4_3_1_v"><pose>13.7 -2.6 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="rack_C">
+      <static>true</static>
+      <link name="link">
+        <collision name="upright_0_0_c"><pose>1.55 -2.3 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry></collision>
+        <visual name="upright_0_0_v"><pose>1.55 -2.3 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry>
+          <material><ambient>0.1 0.25 0.6 1</ambient><diffuse>0.1 0.25 0.6 1</diffuse></material></visual>
+        <collision name="upright_0_1_c"><pose>1.55 -1.3 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry></collision>
+        <visual name="upright_0_1_v"><pose>1.55 -1.3 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry>
+          <material><ambient>0.1 0.25 0.6 1</ambient><diffuse>0.1 0.25 0.6 1</diffuse></material></visual>
+        <collision name="upright_1_0_c"><pose>4.25 -2.3 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry></collision>
+        <visual name="upright_1_0_v"><pose>4.25 -2.3 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry>
+          <material><ambient>0.1 0.25 0.6 1</ambient><diffuse>0.1 0.25 0.6 1</diffuse></material></visual>
+        <collision name="upright_1_1_c"><pose>4.25 -1.3 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry></collision>
+        <visual name="upright_1_1_v"><pose>4.25 -1.3 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry>
+          <material><ambient>0.1 0.25 0.6 1</ambient><diffuse>0.1 0.25 0.6 1</diffuse></material></visual>
+        <collision name="upright_2_0_c"><pose>6.95 -2.3 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry></collision>
+        <visual name="upright_2_0_v"><pose>6.95 -2.3 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry>
+          <material><ambient>0.1 0.25 0.6 1</ambient><diffuse>0.1 0.25 0.6 1</diffuse></material></visual>
+        <collision name="upright_2_1_c"><pose>6.95 -1.3 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry></collision>
+        <visual name="upright_2_1_v"><pose>6.95 -1.3 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry>
+          <material><ambient>0.1 0.25 0.6 1</ambient><diffuse>0.1 0.25 0.6 1</diffuse></material></visual>
+        <collision name="upright_3_0_c"><pose>9.65 -2.3 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry></collision>
+        <visual name="upright_3_0_v"><pose>9.65 -2.3 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry>
+          <material><ambient>0.1 0.25 0.6 1</ambient><diffuse>0.1 0.25 0.6 1</diffuse></material></visual>
+        <collision name="upright_3_1_c"><pose>9.65 -1.3 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry></collision>
+        <visual name="upright_3_1_v"><pose>9.65 -1.3 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry>
+          <material><ambient>0.1 0.25 0.6 1</ambient><diffuse>0.1 0.25 0.6 1</diffuse></material></visual>
+        <collision name="upright_4_0_c"><pose>12.35 -2.3 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry></collision>
+        <visual name="upright_4_0_v"><pose>12.35 -2.3 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry>
+          <material><ambient>0.1 0.25 0.6 1</ambient><diffuse>0.1 0.25 0.6 1</diffuse></material></visual>
+        <collision name="upright_4_1_c"><pose>12.35 -1.3 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry></collision>
+        <visual name="upright_4_1_v"><pose>12.35 -1.3 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry>
+          <material><ambient>0.1 0.25 0.6 1</ambient><diffuse>0.1 0.25 0.6 1</diffuse></material></visual>
+        <collision name="upright_5_0_c"><pose>15.05 -2.3 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry></collision>
+        <visual name="upright_5_0_v"><pose>15.05 -2.3 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry>
+          <material><ambient>0.1 0.25 0.6 1</ambient><diffuse>0.1 0.25 0.6 1</diffuse></material></visual>
+        <collision name="upright_5_1_c"><pose>15.05 -1.3 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry></collision>
+        <visual name="upright_5_1_v"><pose>15.05 -1.3 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry>
+          <material><ambient>0.1 0.25 0.6 1</ambient><diffuse>0.1 0.25 0.6 1</diffuse></material></visual>
+        <collision name="beam_0_2_0_c"><pose>2.9 -2.3 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_0_2_0_v"><pose>2.9 -2.3 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_0_2_1_c"><pose>2.9 -1.3 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_0_2_1_v"><pose>2.9 -1.3 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_0_3_0_c"><pose>2.9 -2.3 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_0_3_0_v"><pose>2.9 -2.3 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_0_3_1_c"><pose>2.9 -1.3 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_0_3_1_v"><pose>2.9 -1.3 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_1_2_0_c"><pose>5.6 -2.3 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_1_2_0_v"><pose>5.6 -2.3 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_1_2_1_c"><pose>5.6 -1.3 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_1_2_1_v"><pose>5.6 -1.3 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_1_3_0_c"><pose>5.6 -2.3 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_1_3_0_v"><pose>5.6 -2.3 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_1_3_1_c"><pose>5.6 -1.3 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_1_3_1_v"><pose>5.6 -1.3 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_2_2_0_c"><pose>8.3 -2.3 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_2_2_0_v"><pose>8.3 -2.3 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_2_2_1_c"><pose>8.3 -1.3 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_2_2_1_v"><pose>8.3 -1.3 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_2_3_0_c"><pose>8.3 -2.3 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_2_3_0_v"><pose>8.3 -2.3 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_2_3_1_c"><pose>8.3 -1.3 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_2_3_1_v"><pose>8.3 -1.3 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_3_2_0_c"><pose>11 -2.3 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_3_2_0_v"><pose>11 -2.3 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_3_2_1_c"><pose>11 -1.3 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_3_2_1_v"><pose>11 -1.3 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_3_3_0_c"><pose>11 -2.3 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_3_3_0_v"><pose>11 -2.3 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_3_3_1_c"><pose>11 -1.3 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_3_3_1_v"><pose>11 -1.3 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_4_2_0_c"><pose>13.7 -2.3 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_4_2_0_v"><pose>13.7 -2.3 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_4_2_1_c"><pose>13.7 -1.3 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_4_2_1_v"><pose>13.7 -1.3 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_4_3_0_c"><pose>13.7 -2.3 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_4_3_0_v"><pose>13.7 -2.3 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_4_3_1_c"><pose>13.7 -1.3 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_4_3_1_v"><pose>13.7 -1.3 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="rack_D">
+      <static>true</static>
+      <link name="link">
+        <collision name="upright_0_0_c"><pose>1.55 1.3 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry></collision>
+        <visual name="upright_0_0_v"><pose>1.55 1.3 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry>
+          <material><ambient>0.1 0.25 0.6 1</ambient><diffuse>0.1 0.25 0.6 1</diffuse></material></visual>
+        <collision name="upright_0_1_c"><pose>1.55 2.3 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry></collision>
+        <visual name="upright_0_1_v"><pose>1.55 2.3 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry>
+          <material><ambient>0.1 0.25 0.6 1</ambient><diffuse>0.1 0.25 0.6 1</diffuse></material></visual>
+        <collision name="upright_1_0_c"><pose>4.25 1.3 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry></collision>
+        <visual name="upright_1_0_v"><pose>4.25 1.3 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry>
+          <material><ambient>0.1 0.25 0.6 1</ambient><diffuse>0.1 0.25 0.6 1</diffuse></material></visual>
+        <collision name="upright_1_1_c"><pose>4.25 2.3 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry></collision>
+        <visual name="upright_1_1_v"><pose>4.25 2.3 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry>
+          <material><ambient>0.1 0.25 0.6 1</ambient><diffuse>0.1 0.25 0.6 1</diffuse></material></visual>
+        <collision name="upright_2_0_c"><pose>6.95 1.3 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry></collision>
+        <visual name="upright_2_0_v"><pose>6.95 1.3 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry>
+          <material><ambient>0.1 0.25 0.6 1</ambient><diffuse>0.1 0.25 0.6 1</diffuse></material></visual>
+        <collision name="upright_2_1_c"><pose>6.95 2.3 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry></collision>
+        <visual name="upright_2_1_v"><pose>6.95 2.3 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry>
+          <material><ambient>0.1 0.25 0.6 1</ambient><diffuse>0.1 0.25 0.6 1</diffuse></material></visual>
+        <collision name="upright_3_0_c"><pose>9.65 1.3 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry></collision>
+        <visual name="upright_3_0_v"><pose>9.65 1.3 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry>
+          <material><ambient>0.1 0.25 0.6 1</ambient><diffuse>0.1 0.25 0.6 1</diffuse></material></visual>
+        <collision name="upright_3_1_c"><pose>9.65 2.3 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry></collision>
+        <visual name="upright_3_1_v"><pose>9.65 2.3 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry>
+          <material><ambient>0.1 0.25 0.6 1</ambient><diffuse>0.1 0.25 0.6 1</diffuse></material></visual>
+        <collision name="upright_4_0_c"><pose>12.35 1.3 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry></collision>
+        <visual name="upright_4_0_v"><pose>12.35 1.3 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry>
+          <material><ambient>0.1 0.25 0.6 1</ambient><diffuse>0.1 0.25 0.6 1</diffuse></material></visual>
+        <collision name="upright_4_1_c"><pose>12.35 2.3 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry></collision>
+        <visual name="upright_4_1_v"><pose>12.35 2.3 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry>
+          <material><ambient>0.1 0.25 0.6 1</ambient><diffuse>0.1 0.25 0.6 1</diffuse></material></visual>
+        <collision name="upright_5_0_c"><pose>15.05 1.3 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry></collision>
+        <visual name="upright_5_0_v"><pose>15.05 1.3 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry>
+          <material><ambient>0.1 0.25 0.6 1</ambient><diffuse>0.1 0.25 0.6 1</diffuse></material></visual>
+        <collision name="upright_5_1_c"><pose>15.05 2.3 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry></collision>
+        <visual name="upright_5_1_v"><pose>15.05 2.3 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry>
+          <material><ambient>0.1 0.25 0.6 1</ambient><diffuse>0.1 0.25 0.6 1</diffuse></material></visual>
+        <collision name="beam_0_2_0_c"><pose>2.9 1.3 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_0_2_0_v"><pose>2.9 1.3 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_0_2_1_c"><pose>2.9 2.3 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_0_2_1_v"><pose>2.9 2.3 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_0_3_0_c"><pose>2.9 1.3 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_0_3_0_v"><pose>2.9 1.3 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_0_3_1_c"><pose>2.9 2.3 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_0_3_1_v"><pose>2.9 2.3 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_1_2_0_c"><pose>5.6 1.3 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_1_2_0_v"><pose>5.6 1.3 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_1_2_1_c"><pose>5.6 2.3 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_1_2_1_v"><pose>5.6 2.3 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_1_3_0_c"><pose>5.6 1.3 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_1_3_0_v"><pose>5.6 1.3 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_1_3_1_c"><pose>5.6 2.3 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_1_3_1_v"><pose>5.6 2.3 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_2_2_0_c"><pose>8.3 1.3 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_2_2_0_v"><pose>8.3 1.3 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_2_2_1_c"><pose>8.3 2.3 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_2_2_1_v"><pose>8.3 2.3 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_2_3_0_c"><pose>8.3 1.3 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_2_3_0_v"><pose>8.3 1.3 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_2_3_1_c"><pose>8.3 2.3 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_2_3_1_v"><pose>8.3 2.3 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_3_2_0_c"><pose>11 1.3 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_3_2_0_v"><pose>11 1.3 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_3_2_1_c"><pose>11 2.3 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_3_2_1_v"><pose>11 2.3 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_3_3_0_c"><pose>11 1.3 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_3_3_0_v"><pose>11 1.3 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_3_3_1_c"><pose>11 2.3 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_3_3_1_v"><pose>11 2.3 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_4_2_0_c"><pose>13.7 1.3 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_4_2_0_v"><pose>13.7 1.3 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_4_2_1_c"><pose>13.7 2.3 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_4_2_1_v"><pose>13.7 2.3 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_4_3_0_c"><pose>13.7 1.3 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_4_3_0_v"><pose>13.7 1.3 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_4_3_1_c"><pose>13.7 2.3 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_4_3_1_v"><pose>13.7 2.3 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="rack_E">
+      <static>true</static>
+      <link name="link">
+        <collision name="upright_0_0_c"><pose>1.55 2.6 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry></collision>
+        <visual name="upright_0_0_v"><pose>1.55 2.6 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry>
+          <material><ambient>0.1 0.25 0.6 1</ambient><diffuse>0.1 0.25 0.6 1</diffuse></material></visual>
+        <collision name="upright_0_1_c"><pose>1.55 3.6 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry></collision>
+        <visual name="upright_0_1_v"><pose>1.55 3.6 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry>
+          <material><ambient>0.1 0.25 0.6 1</ambient><diffuse>0.1 0.25 0.6 1</diffuse></material></visual>
+        <collision name="upright_1_0_c"><pose>4.25 2.6 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry></collision>
+        <visual name="upright_1_0_v"><pose>4.25 2.6 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry>
+          <material><ambient>0.1 0.25 0.6 1</ambient><diffuse>0.1 0.25 0.6 1</diffuse></material></visual>
+        <collision name="upright_1_1_c"><pose>4.25 3.6 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry></collision>
+        <visual name="upright_1_1_v"><pose>4.25 3.6 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry>
+          <material><ambient>0.1 0.25 0.6 1</ambient><diffuse>0.1 0.25 0.6 1</diffuse></material></visual>
+        <collision name="upright_2_0_c"><pose>6.95 2.6 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry></collision>
+        <visual name="upright_2_0_v"><pose>6.95 2.6 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry>
+          <material><ambient>0.1 0.25 0.6 1</ambient><diffuse>0.1 0.25 0.6 1</diffuse></material></visual>
+        <collision name="upright_2_1_c"><pose>6.95 3.6 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry></collision>
+        <visual name="upright_2_1_v"><pose>6.95 3.6 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry>
+          <material><ambient>0.1 0.25 0.6 1</ambient><diffuse>0.1 0.25 0.6 1</diffuse></material></visual>
+        <collision name="upright_3_0_c"><pose>9.65 2.6 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry></collision>
+        <visual name="upright_3_0_v"><pose>9.65 2.6 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry>
+          <material><ambient>0.1 0.25 0.6 1</ambient><diffuse>0.1 0.25 0.6 1</diffuse></material></visual>
+        <collision name="upright_3_1_c"><pose>9.65 3.6 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry></collision>
+        <visual name="upright_3_1_v"><pose>9.65 3.6 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry>
+          <material><ambient>0.1 0.25 0.6 1</ambient><diffuse>0.1 0.25 0.6 1</diffuse></material></visual>
+        <collision name="upright_4_0_c"><pose>12.35 2.6 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry></collision>
+        <visual name="upright_4_0_v"><pose>12.35 2.6 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry>
+          <material><ambient>0.1 0.25 0.6 1</ambient><diffuse>0.1 0.25 0.6 1</diffuse></material></visual>
+        <collision name="upright_4_1_c"><pose>12.35 3.6 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry></collision>
+        <visual name="upright_4_1_v"><pose>12.35 3.6 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry>
+          <material><ambient>0.1 0.25 0.6 1</ambient><diffuse>0.1 0.25 0.6 1</diffuse></material></visual>
+        <collision name="upright_5_0_c"><pose>15.05 2.6 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry></collision>
+        <visual name="upright_5_0_v"><pose>15.05 2.6 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry>
+          <material><ambient>0.1 0.25 0.6 1</ambient><diffuse>0.1 0.25 0.6 1</diffuse></material></visual>
+        <collision name="upright_5_1_c"><pose>15.05 3.6 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry></collision>
+        <visual name="upright_5_1_v"><pose>15.05 3.6 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry>
+          <material><ambient>0.1 0.25 0.6 1</ambient><diffuse>0.1 0.25 0.6 1</diffuse></material></visual>
+        <collision name="beam_0_2_0_c"><pose>2.9 2.6 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_0_2_0_v"><pose>2.9 2.6 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_0_2_1_c"><pose>2.9 3.6 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_0_2_1_v"><pose>2.9 3.6 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_0_3_0_c"><pose>2.9 2.6 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_0_3_0_v"><pose>2.9 2.6 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_0_3_1_c"><pose>2.9 3.6 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_0_3_1_v"><pose>2.9 3.6 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_1_2_0_c"><pose>5.6 2.6 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_1_2_0_v"><pose>5.6 2.6 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_1_2_1_c"><pose>5.6 3.6 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_1_2_1_v"><pose>5.6 3.6 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_1_3_0_c"><pose>5.6 2.6 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_1_3_0_v"><pose>5.6 2.6 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_1_3_1_c"><pose>5.6 3.6 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_1_3_1_v"><pose>5.6 3.6 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_2_2_0_c"><pose>8.3 2.6 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_2_2_0_v"><pose>8.3 2.6 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_2_2_1_c"><pose>8.3 3.6 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_2_2_1_v"><pose>8.3 3.6 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_2_3_0_c"><pose>8.3 2.6 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_2_3_0_v"><pose>8.3 2.6 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_2_3_1_c"><pose>8.3 3.6 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_2_3_1_v"><pose>8.3 3.6 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_3_2_0_c"><pose>11 2.6 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_3_2_0_v"><pose>11 2.6 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_3_2_1_c"><pose>11 3.6 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_3_2_1_v"><pose>11 3.6 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_3_3_0_c"><pose>11 2.6 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_3_3_0_v"><pose>11 2.6 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_3_3_1_c"><pose>11 3.6 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_3_3_1_v"><pose>11 3.6 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_4_2_0_c"><pose>13.7 2.6 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_4_2_0_v"><pose>13.7 2.6 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_4_2_1_c"><pose>13.7 3.6 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_4_2_1_v"><pose>13.7 3.6 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_4_3_0_c"><pose>13.7 2.6 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_4_3_0_v"><pose>13.7 2.6 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_4_3_1_c"><pose>13.7 3.6 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_4_3_1_v"><pose>13.7 3.6 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="rack_F">
+      <static>true</static>
+      <link name="link">
+        <collision name="upright_0_0_c"><pose>1.55 6.2 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry></collision>
+        <visual name="upright_0_0_v"><pose>1.55 6.2 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry>
+          <material><ambient>0.1 0.25 0.6 1</ambient><diffuse>0.1 0.25 0.6 1</diffuse></material></visual>
+        <collision name="upright_0_1_c"><pose>1.55 7.2 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry></collision>
+        <visual name="upright_0_1_v"><pose>1.55 7.2 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry>
+          <material><ambient>0.1 0.25 0.6 1</ambient><diffuse>0.1 0.25 0.6 1</diffuse></material></visual>
+        <collision name="upright_1_0_c"><pose>4.25 6.2 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry></collision>
+        <visual name="upright_1_0_v"><pose>4.25 6.2 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry>
+          <material><ambient>0.1 0.25 0.6 1</ambient><diffuse>0.1 0.25 0.6 1</diffuse></material></visual>
+        <collision name="upright_1_1_c"><pose>4.25 7.2 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry></collision>
+        <visual name="upright_1_1_v"><pose>4.25 7.2 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry>
+          <material><ambient>0.1 0.25 0.6 1</ambient><diffuse>0.1 0.25 0.6 1</diffuse></material></visual>
+        <collision name="upright_2_0_c"><pose>6.95 6.2 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry></collision>
+        <visual name="upright_2_0_v"><pose>6.95 6.2 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry>
+          <material><ambient>0.1 0.25 0.6 1</ambient><diffuse>0.1 0.25 0.6 1</diffuse></material></visual>
+        <collision name="upright_2_1_c"><pose>6.95 7.2 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry></collision>
+        <visual name="upright_2_1_v"><pose>6.95 7.2 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry>
+          <material><ambient>0.1 0.25 0.6 1</ambient><diffuse>0.1 0.25 0.6 1</diffuse></material></visual>
+        <collision name="upright_3_0_c"><pose>9.65 6.2 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry></collision>
+        <visual name="upright_3_0_v"><pose>9.65 6.2 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry>
+          <material><ambient>0.1 0.25 0.6 1</ambient><diffuse>0.1 0.25 0.6 1</diffuse></material></visual>
+        <collision name="upright_3_1_c"><pose>9.65 7.2 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry></collision>
+        <visual name="upright_3_1_v"><pose>9.65 7.2 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry>
+          <material><ambient>0.1 0.25 0.6 1</ambient><diffuse>0.1 0.25 0.6 1</diffuse></material></visual>
+        <collision name="upright_4_0_c"><pose>12.35 6.2 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry></collision>
+        <visual name="upright_4_0_v"><pose>12.35 6.2 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry>
+          <material><ambient>0.1 0.25 0.6 1</ambient><diffuse>0.1 0.25 0.6 1</diffuse></material></visual>
+        <collision name="upright_4_1_c"><pose>12.35 7.2 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry></collision>
+        <visual name="upright_4_1_v"><pose>12.35 7.2 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry>
+          <material><ambient>0.1 0.25 0.6 1</ambient><diffuse>0.1 0.25 0.6 1</diffuse></material></visual>
+        <collision name="upright_5_0_c"><pose>15.05 6.2 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry></collision>
+        <visual name="upright_5_0_v"><pose>15.05 6.2 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry>
+          <material><ambient>0.1 0.25 0.6 1</ambient><diffuse>0.1 0.25 0.6 1</diffuse></material></visual>
+        <collision name="upright_5_1_c"><pose>15.05 7.2 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry></collision>
+        <visual name="upright_5_1_v"><pose>15.05 7.2 1.5 0 0 0</pose><geometry><box><size>0.1 0.1 3</size></box></geometry>
+          <material><ambient>0.1 0.25 0.6 1</ambient><diffuse>0.1 0.25 0.6 1</diffuse></material></visual>
+        <collision name="beam_0_2_0_c"><pose>2.9 6.2 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_0_2_0_v"><pose>2.9 6.2 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_0_2_1_c"><pose>2.9 7.2 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_0_2_1_v"><pose>2.9 7.2 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_0_3_0_c"><pose>2.9 6.2 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_0_3_0_v"><pose>2.9 6.2 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_0_3_1_c"><pose>2.9 7.2 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_0_3_1_v"><pose>2.9 7.2 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_1_2_0_c"><pose>5.6 6.2 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_1_2_0_v"><pose>5.6 6.2 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_1_2_1_c"><pose>5.6 7.2 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_1_2_1_v"><pose>5.6 7.2 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_1_3_0_c"><pose>5.6 6.2 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_1_3_0_v"><pose>5.6 6.2 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_1_3_1_c"><pose>5.6 7.2 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_1_3_1_v"><pose>5.6 7.2 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_2_2_0_c"><pose>8.3 6.2 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_2_2_0_v"><pose>8.3 6.2 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_2_2_1_c"><pose>8.3 7.2 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_2_2_1_v"><pose>8.3 7.2 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_2_3_0_c"><pose>8.3 6.2 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_2_3_0_v"><pose>8.3 6.2 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_2_3_1_c"><pose>8.3 7.2 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_2_3_1_v"><pose>8.3 7.2 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_3_2_0_c"><pose>11 6.2 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_3_2_0_v"><pose>11 6.2 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_3_2_1_c"><pose>11 7.2 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_3_2_1_v"><pose>11 7.2 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_3_3_0_c"><pose>11 6.2 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_3_3_0_v"><pose>11 6.2 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_3_3_1_c"><pose>11 7.2 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_3_3_1_v"><pose>11 7.2 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_4_2_0_c"><pose>13.7 6.2 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_4_2_0_v"><pose>13.7 6.2 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_4_2_1_c"><pose>13.7 7.2 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_4_2_1_v"><pose>13.7 7.2 1.14 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_4_3_0_c"><pose>13.7 6.2 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_4_3_0_v"><pose>13.7 6.2 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+        <collision name="beam_4_3_1_c"><pose>13.7 7.2 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry></collision>
+        <visual name="beam_4_3_1_v"><pose>13.7 7.2 2.34 0 0 0</pose><geometry><box><size>2.6 0.05 0.12</size></box></geometry>
+          <material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse></material></visual>
+      </link>
+    </model>
+  </world>
+</sdf>

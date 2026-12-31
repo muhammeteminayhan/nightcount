@@ -1098,3 +1098,21 @@ measure delivery with `scripts/topic_rate_probe.py --reliability reliable`.
 [finding 2](#finding-2-the-laptop-throttles-sustained-load). Experiments run headless, every run
 logs its RTF and the power limit, and every timeout counts sim time. Whether `thermald` or the
 firmware lowers the limit is still open; finding out needs root.
+
+**7. OpenCV cannot decode QR codes on this machine; pyzbar can.** Ubuntu 22.04's
+`python3-opencv` (4.5.4+dfsg-9ubuntu4) is built without the QUIRC library: `cv2.QRCodeDetector`
+finds where a QR code is, but returns an empty string and prints a warning. QR decoding
+therefore uses pyzbar (`python3-pyzbar` 0.1.8 with `libzbar0` 0.23.92), and test codes are made
+with `python3-qrcode` 7.3.1; the user installed these three on 2026-12-31 for Phases 2 and 3.
+ArUco (`cv2.aruco`) is in the same OpenCV build. The perception package and the Docker image
+(Phase 6) must declare pyzbar and zbar as dependencies.
+
+```text
+$ scripts/shell.sh python3 -   # encode SKU-TEST-0001 with qrcode, decode with pyzbar and cv2
+Library QUIRC is not linked. No decoding is performed. Take it to the OpenCV repository.
+cv2 4.5.4
+QUIRC in build info: no line mentions QUIRC
+pyzbar decode: [('QRCODE', 'SKU-TEST-0001')]
+cv2 detectAndDecode: data='', located=True
+cv2.aruco available: True
+```

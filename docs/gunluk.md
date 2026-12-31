@@ -309,3 +309,254 @@ yazarken bu hazır profili seçersek kamera kaybı geri gelir.
 ### Sırada ne var
 Faz 1: slam_toolbox ile harita, AMCL ile lokalizasyon, Nav2 ile 10 waypoint'lik tur; senin
 başlatmanla. Güç limiti açık konu 6 olarak açık duruyor.
+
+---
+
+## 2026-12-30 — Faz 1, blok 1: Keşif ve dünya kararı
+
+### Ne yaptım
+Faz 0'dan devreden açık konuları ve kurulu Nav2 1.1.20 / slam_toolbox 2.6.10 paketlerini inceledim. Sistem paketi gerekmiyor. Senin onayınla Faz 1 dünyası belli oldu:
+- **A:** kendi minimal depo dünyamız. Duvarlar ve raf iskeleti var; marker ve palet yok.
+- **Koridor genişliği:** 2.5 m ("narrow aisle", reach truck ölçüsü).
+
+`phase-1-navigation` dalını main'den açtım. Bu blokta kod yazmadım.
+
+Üç bulgu var:
+1. **TB3 parametre dosyası Humble'a uymuyor.** apt'teki `turtlebot3_navigation2/param/waffle_pi.yaml` daha yeni bir Nav2 sürümüne göre yazılmış: `nav2_behaviors::Spin`, `enable_stamped_cmd_vel`, `docking_server`. Temel olarak Humble'ın `nav2_bringup/params/nav2_params.yaml` dosyasını kullanacağım.
+2. **Humble'da hata kodu yok.** `NavigateToPose` sonucu `std_msgs/Empty`; `FollowWaypoints` sadece `missed_waypoints` indekslerini veriyor. "Ulaşılamadı"nın sebebini sarmalayıcı kendisi çıkarmak zorunda.
+3. **Yasak bölgeler şişirilmiyor.** Humble'da costmap filtreleri (KeepoutFilter) inflation'dan sonra uygulanıyor. Kaynak: `nav2_costmap_2d/src/layered_costmap.cpp`, humble dalı.
+
+### Neden böyle
+- **AWS small warehouse değil, kendi dünyamız.** AWS dünyası indirme ve Classic'ten Fortress'e port gerektiriyordu; düzeni sabit olduğu için Faz 2'de çöpe giderdi; ağır mesh'leri de güç limitli laptopta RTF'yi düşürürdü. Kendi dünyamızı bir layout dosyasından üretiyoruz; Faz 2 aynı üreteci ArUco, QR ve paletle genişletecek. Faz 2'nin senaryo üretecini şimdi yazmak ise faz atlamak olurdu.
+- **2.5 m.** Sektörde VNA ~1.6–2.4 m, reach truck ~2.5–3 m, counterbalance ~3.5–3.8 m. 2.5 m'de navigasyon gerçekçi ve ayarlanabilir kalıyor, Faz 3'te etiketler de ~1.25 m uzakta oluyor.
+- **Raf ayak izleri navigasyon için yasak.** LiDAR 12 cm yükseklikte tarıyor; o düzlemde gerçek bir palet rafının sadece dikmeleri görünür, kirişler üstte kalır. Boş bir bay'in altından robot fiziksel olarak geçebilir, planner da rafın içinden kestirme çizer. Haritayı elle boyamıyorum, çünkü AMCL olmayan duvarları arar ve lokalizasyon bozulur. Ayak izleri layout'tan ayrı bir katman olarak gelecek. KeepoutFilter Humble'da şişirilmediği için, bu katmanın inflation'dan önce uygulanacağı bir yol seçeceğim.
+- **Robot dünya orijininde spawn oluyor.** Böylece map frame dünya frame'iyle çakışır. Faz 3 ve Faz 5'teki ground truth karşılaştırması basitleşir, AMCL'in hatası da Gazebo'daki gerçek poza karşı ölçülebilir.
+- **Bir risk (ana oturumun notu).** Dikmeler 2.7 m arayla diziliyor ve birbirinin aynısı. Bu periyodik desen, SLAM'de yanlış bir loop closure'a, AMCL'de bir bay kaymış bir poza yol açabilir. Bunu üç yolla yakalayacağım: AMCL'in gerçek poza karşı hatasını ölçerek, haritayı layout'la üst üste koyarak, ve gerekirse depoya asimetrik özellikler ekleyerek.
+
+### Yeni kavram
+**Costmap ve katmanları.** Nav2 dünyayı 2D bir hücre ızgarası olarak görür. Hücre maliyetleri: 0 serbest, 253 "robotun gövdesi değer", 254 engel, 255 bilinmiyor. Izgara, sırayla yazan katmanlardan (plugin) oluşur:
+- static layer haritayı kopyalar,
+- obstacle layer LiDAR'ın o an gördüğünü işaretler,
+- inflation layer engellerin etrafına maliyet yayar.
+
+İki costmap var. Global costmap map frame'de bütün haritayı kapsar; planner bunu kullanır. Local costmap odom frame'de robotla birlikte kayan küçük bir penceredir; controller bunu kullanır.
+
+**Inflation radius ve cost_scaling_factor.** Humble'daki formül (`inflation_layer.hpp`):
+- robot yarıçapı içinde maliyet 253,
+- oradan `inflation_radius`'a kadar `252·exp(−k·(d − r))` ile azalır,
+- ötesinde sıfırdır.
+
+Varsayılanlarla (r = 0.22 m, radius 0.55 m, k = 3.0) 2.5 m'lik bir koridorun ortasında 1.4 m genişliğinde sıfır maliyetli bir bant kalır. O bantta planner'ın "ortada kal" diye bir tercihi yoktur. Nav2 tuning guide bu yüzden gradyanın koridorun tamamını kaplamasını öneriyor.
+
+**Costmap filter (keepout).** Haritadan ayrı bir maske görüntüsü, yasak bölgeleri costmap'e engel olarak yazar. Humble'da filtreler bütün katmanlardan sonra çalışıyor; inflation bu bölgeleri görmüyor, yani etraflarında gradyan oluşmuyor. Planner robotun merkezini bölgenin tam kenarından geçirebilir, gövde de içeri taşar.
+
+**ROS 2 action.** Uzun süren bir istek için kullanılan bir protokol: bir goal gönderirsin, süre boyunca feedback alırsın, sonunda bir result gelir; istersen yarıda iptal edebilirsin. Nav2'nin `NavigateToPose`'u bir action. Humble'da result boş olduğu için başarısızlığın sebebini sarmalayıcı kendisi çıkarmalı.
+
+### Sırada ne var
+Sahne üreteci ve depo dünyası, ardından slam_toolbox ile harita.
+
+---
+
+## 2026-12-30 — Faz 1, blok 2: Depo dünyası, sürüş limitleri ve ground truth
+
+### Ne yaptım
+**Sahne üreteci.** `nightcount_sim/warehouse.py`, `config/warehouse_layout.yaml`'ı dünya frame'inde dikdörtgenlere çeviriyor; dock (robotun park yeri) orijinde. Aynı dikdörtgenlerden iki çıktı üretiliyor:
+- Gazebo dünyası: `worlds/warehouse.sdf`. 6 raf, her biri 5 bay; dikmeler ve kirişler 197 collision ediyor.
+- Nav2 için layout map: `maps/warehouse_layout_map.pgm`.
+
+Bir test hem geometriyi hem de commit'lenen çıktıların üreteçle aynı olduğunu kontrol ediyor; 21 testin hepsi geçti.
+
+**Robot modeli.** DiffDrive'a hız ve ivme limitleri ekledim. Ayrıca sadece değerlendirmede kullanılacak bir `/ground_truth/odom` topic'i ekledim. Ölçümler:
+
+| Ölçüm | Sonuç | Hedef |
+|---|---|---|
+| Doğrusal hız | 0.260 m/s | 0.26 m/s |
+| Doğrusal ivme | 0.98 m/s² | 1.0 m/s² |
+| Açısal hız | 1.820 rad/s | 1.82 rad/s |
+| Açısal ivme | 6.88 rad/s² | 6.97 rad/s² |
+| Depo dünyasında RTF (30 sn, headless, PL1 140 W) | 0.994, stall yok | ≳ 0.8 |
+| Ground truth, spawn'da | x = −0.6 mm, y ≈ 0 | orijin |
+
+### Neden böyle
+- **Dünya ve harita tek kaynaktan.** Dünyayı ve layout map'i aynı dikdörtgenlerden ürettim, birbirlerinden kopmasınlar diye. Elle yazılmış bir SDF ile elle çizilmiş bir maske, ilk değişiklikte ayrışırdı.
+- **Layout map bir costmap filter değil, static layer.** İlk planım KeepoutFilter'dı; Humble'da bölgeyi şişirmediği için vazgeçtim. Raf maskesini SLAM haritasının üstüne ikinci bir static layer olarak koymak da olmazdı. Humble'da non-rolling bir costmap'teki iki static layer aynı ızgara geometrisini paylaşmak zorunda; SLAM sırasında `/map` sürekli büyüdüğü için master grid her seferinde yeniden boyutlanır ve öbür katmanın verisi silinirdi. Bu yüzden costmap'ler sadece layout map'i kullanıyor, AMCL de sadece SLAM haritasını. Navigasyon bilgisi tesisin raf planından, lokalizasyon bilgisi LiDAR'dan geliyor.
+- **Limitler hem plant'te hem Nav2'de.** Nav2'nin velocity smoother'ı sadece controller'ın komutlarını süzüyor; behavior server'ın spin ve backup komutları doğrudan `/cmd_vel`'e gidiyor. Fiziksel limit plant'te (Gazebo'daki robot modelinde) olmazsa, bu komutlar robotu sonsuz ivmeyle sürer. İvme limitini uydurmadım: Classic modeldeki `max_wheel_acceleration` 1.0 değerinin birimini kaynaktan okudum; tekerlek yüzeyi için m/s².
+- **Ground truth ayrı ve Nav2'den uzak.** `/ground_truth/odom` sadece ölçüm için var. Nav2'ye ya da AMCL'e girerse sistem kendi doğruluğunu ölçemez, kopya çekmiş olur.
+
+### Yeni kavram
+**`cmd_vel` zinciri ve velocity smoother.** Nav2'de controller doğrudan robota konuşmaz. Komut önce `/cmd_vel_nav`'a gider; velocity smoother hız ve ivmeyi sınırlayıp `/cmd_vel`'e yazar, bridge de bunu Gazebo'ya taşır. Bu zincir, launch dosyasındaki *remapping*'lerle kurulur. Node'un kodu `cmd_vel` der, launch onu `cmd_vel_nav`'a bağlar. Zinciri atlayan bir yayıncı (behavior server, teleop) smoother'ı hiç görmez. Bir topic'e kimin yazdığını `ros2 topic info -v /cmd_vel` gösterir.
+
+**Süreç grupları ve öksüz Gazebo.** Duman testinin sonunda `ros2 launch`'a SIGINT gönderdim. Launch sinyali çocuğu `ruby /usr/bin/ign` sürecine iletti, ama asıl sunucu ruby'nin ayrı bir çocuğu ve sinyal ona gitmedi. 5 saniye sonra ruby SIGTERM ile öldü, sunucu öksüz kaldı ve CPU yemeye devam etti. Terminalde Ctrl-C bunu yaşatmaz, çünkü sinyali bütün *process group*'a gönderir. Öksüz bir sunucu aynı `IGN_PARTITION`'da kalırsa, bir sonraki koşuda iki dünya aynı topic'lere yayın yapar. Bu yüzden simülasyonları hep süreç grubuyla durduracağım ve kapanıştan sonra artık süreç kalmadığını kontrol edeceğim.
+
+### Sırada ne var
+- Nav2 parametreleri: Humble tabanı, RPP controller, 2.5 m koridora göre inflation.
+- slam_toolbox ayarları: loop closure penceresini dikme aralığının altına indirmek.
+- Haritalama.
+
+---
+
+## 2026-12-31 — Faz 1, blok 3: Nav2 ayarları, hedef sarmalayıcısı ve makine paylaşımı
+
+### Ne yaptım
+**Nav2 ve slam_toolbox ayarları** (`nightcount_nav`). Tek launch dosyası var: `slam:=true` ile slam_toolbox haritalama yapıyor, aksi halde AMCL kaydedilmiş haritada lokalize ediyor. Costmap'ler layout map'i (`/layout_map`), AMCL SLAM haritasını (`/map`) kullanıyor. Yığını headless olarak ayağa kaldırdım. Bütün lifecycle node'lar `active` oldu ve global costmap'te 2. koridorun kesiti tasarlandığı gibi çıktı: raf yüzlerinde lethal, koridor ortasında en düşük maliyet. Kesitin sayılarını kapı koşusu `results/`'a yazacak.
+
+**Hedef sarmalayıcısı** (`nightcount_mission`). `navigator.py` her hedefi Nav2'ye veriyor ve sonucu şu durumlardan biriyle döndürüyor: `reached`, `unreachable`, `failed`, `stopped_short`, `timeout`, `rejected`, `canceled`. `tour.py` bir rotayı tur tur sürüyor. Her hedef için sim ve wall süresini, PL1'i, AMCL'in ground truth'a göre hatasını ve LiDAR'ın kaç ışınının dönüş aldığını JSON'a yazıyor. Tur yarıda kesilse de JSON yazılıyor; kesilme sebebi ve kesilen hedef `error` alanında duruyor.
+
+**Simülatörsüz test.** Sarmalayıcıyı sahte Nav2 action server'larına karşı test ettim. Yedi senaryo var, her outcome için bir tane, ve 5 tekrarda da kararlı geçti. Kodu bu testler için yeniden okurken üç hata buldum ve düzelttim:
+1. `wait_for_server` node'u spin etmiyor. İlk `/clock` mesajından önce sim time 0 okunuyor ve ilk hedefin süresi simülasyonun bütün geçmişini içeriyordu. Sahte saat bu hatayı yakalamak için 1000 s'den başlıyor.
+2. Son poz, sonuç anından eski bir TF'ten okunabiliyordu. Artık sonucun sim zamanına ait TF bekleniyor.
+3. Cevap vermeyen bir sunucu sarmalayıcıyı sonsuza kadar bekletebiliyordu. Artık wall time sınırı var ve aşılırsa hata fırlatılıyor.
+
+**Kapı koşucusu.** `scripts/phase1_gate.sh` (`map`, `tour`, `blocked` modları) ve `scripts/run_group.sh` (süreç grubuyla başlat/durdur). `scripts/check_map.py` SLAM haritasını layout'la karşılaştırıyor. Bu script'i sentetik haritalarla doğruladım: birebir haritada her dolu hücre bir dikmenin ya da duvarın üstünde. Bir göz (2.7 m) kaydırılmış haritada ise rafların ortası yine örtüşüyor, ama duvarlar ve raf uçları ele veriyor.
+
+**Makine ve kesinti.** 30 Aralık 18:08'de makine GNOME'un kapatma penceresinden kapatıldı. Syslog'da düzenli bir kapanış var, çökme ya da termal kapanma yok. O sırada başlattığım haritalama koşusu yarıda kaldı ve çıktısı kayboldu; elde harita yok. Makine 01:31'de açıldığında PL1 56 W'tı (önceki ölçümlerde 132–140 W). Aynı makinede CAN-in-the-loop oturumu yaklaşık 3,2 saatlik bir zamanlama ölçümü yapıyor. O bitene kadar simülasyon çalıştırmıyorum; testlerimi 0–3 numaralı çekirdeklere sabitledim.
+
+### Neden böyle
+- **RPP, DWB değil.** Regulated Pure Pursuit planlanan yolu, yani koridor orta hattını, yakından ve öngörülebilir şekilde takip ediyor. Yola dönmek için yerinde dönüyor ve hesap olarak ucuz. DWB her döngüde yüzlerce yörünge örnekleyip puanlıyor; güç limitli bir laptopta bu CPU'yu simülasyondan çalar, 2.5 m koridorda da ona gerek yok.
+- **Inflation koridora göre.** `inflation_radius` 1.3 m ve `cost_scaling_factor` 2.5 seçtim. Gradyan raf yüzünden koridor ortasına (1.25 m) kadar uzanıyor. Formüle göre ortadaki maliyet yaklaşık 20/254: geçilebilir, ama her iki yöne sapmak maliyeti artırıyor.
+- **NavFn `tolerance: 0`.** Varsayılan 0.5, engelli bir hedef için 0.5 m içindeki en yakın serbest hücreye plan yapar. Nav2 o noktaya varınca "başarılı" der ve robot hedefte değildir. Bir viewpoint engelliyse bunun sessizce kayması değil, raporlanması gerek. Yine de sarmalayıcı başarıdan sonra son pozu kendisi kontrol ediyor (`stopped_short`).
+- **Sonucu sarmalayıcı sınıflandırıyor.** Humble'da `NavigateToPose` sonucu boş. Abort sonrası robotun son pozundan yeniden plan istiyorum: yol yoksa `unreachable`, varsa `failed`. Bu ayrım Faz 4 için önemli. `unreachable` o gözlerin `not_surveyed` olması demek; `failed` ise tekrar denemeye değer bir navigasyon sorunu.
+- **Depo olgusu ve altyapı hatası ayrı.** Hedef bütçesi sim time'da; güç limiti simülasyonu yavaşlatsa da sonuç değişmiyor. Sunucu yoksa, saat gelmiyorsa ya da TF yoksa sarmalayıcı bir outcome uydurmuyor, hata fırlatıyor. "Bu göze ulaşılamadı" bir depo olgusu; "Nav2 çalışmıyor" değil.
+- **Sahte sunucularla test.** Gerçek yığın dakikalar içinde ayağa kalkıyor ve makine paylaşımlı. Ayrıca `timeout`, `rejected` ve `failed` dalları gerçek bir turda hiç oluşmayabilir. Sahte sunucu her dalı saniyeler içinde ve deterministik olarak sınıyor. Ayrı bir ROS domain'inde (97) koşuyor ki çalışan bir simülasyonun `/clock`'una karışmasın. Gerçek Nav2 ile uçtan uca smoke test Faz 6'nın CI işi.
+- **Her denemenin kendi klasörü var.** Kapı "arka arkaya 3 tur" diyor. Başarısız bir deneme üzerine yazılırsa kanıt kaybolur ve kapı geçmiş gibi görünür. Bu yüzden her koşu `results/phase1/<mod>-<zaman>/` altında kalıyor.
+- **Ölçüm sırasında simülasyon yok.** Diğer oturumun ölçümü SCHED_FIFO ile zamanlama ölçüyor. Gazebo ve Nav2'nin CPU yükü ve bellek trafiği o ölçümü bozar; onların yükü de benim RTF'imi bozar. Beklemek ikisi için de doğru.
+
+### Yeni kavram
+**Lifecycle node.** Nav2'nin sunucuları (planner, controller, bt_navigator, map_server, AMCL) durumu olan node'lar: `unconfigured → inactive → active`. `configure` adımında parametreler okunur ve kaynaklar ayrılır; `activate` ile yayın ve iş başlar. Bir `lifecycle_manager` bu geçişleri sırayla yapar; bir node aktifleşemezse sonrakileri başlatmaz. Bu yüzden "yığın hazır mı?" sorusunun cevabı süreçlerin var olması değil, `ros2 lifecycle get /bt_navigator`'ın `active` demesi; kapı koşucusu bunu bekliyor. Layout map sunucusunun kendi lifecycle manager'ı var, böylece hem SLAM hem AMCL modunda ayağa kalkıyor.
+
+**Behavior tree ve recovery.** `bt_navigator` bir hedefi sabit bir kod yolu yerine XML'de tanımlı bir ağaçla yürütüyor. Humble'ın varsayılan ağacının akışı şöyle:
+- saniyede bir yeniden plan yapar ve yolu takip eder;
+- plan ya da takip başarısız olursa ilgili costmap'i temizleyip bir kez daha dener;
+- yine olmazsa sırayla costmap temizleme, yerinde dönme (spin), bekleme ve geri gitme (backup) dener;
+- bu döngüye 6 kez izin verir, sonra hedefi abort eder.
+
+Engelli waypoint'te göreceğimiz şey bu: Nav2 hemen "olmaz" demiyor, önce recovery'leri deniyor. Sarmalayıcı bu sayıyı feedback'teki `number_of_recoveries` alanından okuyup sonuca yazıyor.
+
+**AMCL.** Adaptive Monte Carlo Localization robotun haritadaki pozunu yüzlerce aday pozla (particle) temsil ediyor. Robot hareket ettikçe particle'lar odometriye göre kaydırılıyor ve gürültü ekleniyor. Her LiDAR taramasında her particle, o pozdan bakılınca taramanın haritaya ne kadar uyduğuna göre ağırlıklandırılıyor ve yeniden örnekleniyor. Çıktı `map → odom` transform'u, yani odometrinin biriken kaymasını düzelten düzeltme. Başlangıç pozunu dock olarak verdim (`set_initial_pose`). Dikmeler 2.7 m'de bir tekrar ettiği için bütün haritaya yayılmış bir başlangıç, bir bay kaymış bir pozda yakınsayabilirdi.
+
+### Sırada ne var
+CAN ölçümü bitince sırayla:
+1. Haritalama koşusu (`map`) ve harita kontrolü: aliasing var mı, açık konu #3 yeterli yapı buluyor mu.
+2. AMCL ile 10 waypoint'lik turun 3 kez arka arkaya koşusu (`tour`).
+3. Engelli waypoint koşusu (`blocked`).
+
+Sonra kapı kanıtı ve senin onayın.
+
+## 2026-12-31 — Faz 1, blok 4: Kayan harita, IMU'lu odometri ve bilinen pozlarla haritalama
+
+### Ne yaptım
+**İlk haritalama koşusu.** Robot 7 hedefin 7'sine kendi gözünde ulaştı, ama iki sorun çıktı (`results/phase1/map-20261231-020617`):
+- Harita kaydedilemedi, çünkü `maps/` klasörü yoktu. Kapı script'i artık klasörü kendisi açıyor.
+- slam_toolbox'ın pozu tur sonunda ground truth'tan 1.81 m uzaktaydı; robot gerçekte bazı hedeflerden 1.92 m uzakta durmuştu. Raflar zeminden 1.08 m'ye kadar açık, yani robot yanlış bir pozla bir rafın altından geçebiliyor ve Nav2 bunu fark etmiyor.
+
+**Hatayı katmanlara ayırma.** `scripts/check_odometry.py` robotu açık çevrimde sabit bir desenle sürüyor. Her parçadan sonra odometriyi ve LiDAR'ı ground truth'la karşılaştırıyor:
+- **LiDAR ve dünya doğru.** Noktalar gerçek pozla yerleştirilince layout'a medyan birkaç mm mesafede.
+- **Düz gidişte odometri doğru.** 4.4 m'de 2 mm hata.
+- **Dönüşte yanlış.** Yerinde sola 180° dönüşü 0.035 rad fazla sayıyor; sağa dönüşte hata çok daha küçük.
+
+**Modeldeki iki şüpheli.**
+- Sürtünmesiz arka bilyeler: etkisi yok, geri aldım.
+- `base_footprint`'in SDF varsayılanıyla aldığı 1 kg ve 1 kg m² eylemsizlik: hatayı biraz azalttı. Fiziksel olarak doğru olduğu için tuttum.
+
+**IMU'lu odometri.** Gerçek TurtleBot3'ün sürücüsü yönü IMU'dan alıyor (`turtlebot3_bringup/param/waffle_pi.yaml`: `use_imu: true`). Aynısını robot_localization'ın EKF'siyle yaptım: tekerlek hızı + jiroskopun dönüş hızı → `odom → base_footprint`. Aynı desende yön hatası 0.083 rad'dan 0.0001 rad'a, konum hatası 0.134 m'den 8.5 mm'ye indi (`results/phase1/odometry-*`).
+
+**SLAM'in kendisi.** EKF'li ikinci haritalama da 1.80 m saptı. Koşu sırasında salt okuyan bir gözlemci node'la baktım: 45 m sonra odometri 1.8 cm doğruydu, ama slam'in `map → odom` düzeltmesi 0.10 rad'dı. Yani slam iyi bir odometriyi "düzeltirken" bozuyordu.
+- Üçüncü koşuda eşleştiricinin penceresini daralttım ve odometriden sapmayı cezalandırdım. Sonuç yine 1.90 m.
+- Dördüncü koşuda scan matching'i kapattım: harita odometrinin pozlarından çıkıyor. Dolu hücrelerin %99.1'i bir dikmenin ya da duvarın 0.1 m yakınında, 72 dikmenin 72'si görünüyor. Konum hatası en fazla 0.043 m (`results/phase1/map-20261231-030550`).
+
+**Ölçüm araçları.**
+- Tur kaydı commit'i artık koşunun başında alıyor.
+- `scripts/summarize_tour.py` her hedefte robotun gerçekte hedeften ne kadar uzak durduğunu veriyor.
+- EKF'nin zaman damgası yüzünden atlanan doğruluk örnekleri düzeldi: 421 sim saniyesinde 48 örnek yerine saniyede bir.
+
+### Neden böyle
+- **Ground truth'la katman katman.** "Konum hatası 1.8 m" tek başına sebebi söylemiyor: sensör mü, dünya mı, odometri mi, SLAM mi? Simülasyonun gerçek bir depoya üstünlüğü her katmanı gerçeğe karşı ayrı ölçebilmek. Sırasıyla ölçtüm: önce sensör ve dünya, sonra odometri, en son SLAM. Her adım bir şüpheliyi eledi. Modelde iki tahmin yanlış çıktı; ölçmeseydim ikisini de "düzeltme" diye bırakacaktım.
+- **IMU, kalibrasyon değil.** Tekerlek açıklığını kalibre etmek tek bir oranı düzeltir. Buradaki hata asimetrik: sola dönüşte %1.1, sağa dönüşte %0.2. Asıl gerekçe ise şu: gerçek robot da yönü IMU'dan alıyor. Simülasyon gerçek robotun mimarisini taklit etmeli; fizik motorunun temas detayını kovalamamalı.
+- **Scan matching neden kapalı.** Üç seçeneği ölçtüm:
+  - varsayılan slam: 1.81 m ve 1.80 m;
+  - odometriye göre daraltılmış ve cezalandırılmış eşleştirici: 1.90 m;
+  - kapalı: 0.043 m.
+
+  Karto'da ardışık eşleştirmenin arama merkezi bir önceki *düzeltilmiş* poz artı odometri farkı. Ceza her adımı frenliyor ama adımların toplamını değil. Koridorda 27 noktalık bir tarama, 0.1–0.5°'lik dönüşleri skorun ~%1'i içinde ayırt edemiyor. Bedeli şu: bu artık SLAM değil, bilinen pozlarla haritalama, ve README'de böyle yazılacak. Gerçek bir robotun odometrisi daha çok kayar; orada bu ortam ya daha fazla yapı (zemin seviyesinde paletler, reflektörler) ya da daha uzun menzilli bir LiDAR ister.
+- **Gerçek mesafe kriteri.** İlk koşu kendi gözünde 7/7 başarılıydı, gerçekte hedeflerden 1.92 m uzaktaydı. CLAUDE.md'deki "kapsama boşluğu sessizce gizlenmez" ilkesinin navigasyondaki karşılığı bu. Bir tur ancak robot gerçekte her hedefin 0.3 m yakınında durduysa sayılıyor: sarmalayıcının kendi pozu için 0.2 m toleransı, artı o pozun hatası için 0.1 m. Kriteri tur koşularından önce sabitleyip commit'ledim (`51c6012`) ki sonuca göre esnetilmesin.
+- **Başarısız denemeler de commit'te.** Her deneme `results/phase1/` altında kendi klasöründe ve notuyla duruyor. Kararlar o dosyalardaki sayılara dayanıyor; silersem kararların kanıtı da gider. Başlangıçta takılan bir koşu da var (`map-20261231-025058`). Yığın açılırken aynı makinede `colcon test` çalıştırdım ve lifecycle manager bir servis cevabını kaçırdı. Sebep bendim; notu öyle yazdım.
+
+### Yeni kavram
+**Sensor fusion ve EKF.** Extended Kalman Filter robotun durumunu (konum, yön, hızlar) bir tahmin ve o tahminin belirsizliği (kovaryans) olarak taşır. Her ölçüm geldiğinde tahmin, iki belirsizliğin oranına göre ölçüme doğru çekilir. robot_localization'da hangi sensörün hangi durum değişkenini beslediğini `*_config` dizisi seçiyor. Burada tekerlekler yalnızca ileri ve yana hızı, jiroskop yalnızca dönüş hızını veriyor. Böylece tekerlek kaymasından gelen yön hatası filtreye hiç girmiyor.
+
+**Odometri hatası mesafeyle büyür.** Diferansiyel sürüşte yön, iki tekerleğin aldığı yol farkının tekerlekler arası mesafeye bölümü. Yerinde dönüşte tekerlekler zemine yanal sürtünür, temas noktası tekerlek genişliği içinde kayar ve etkin açıklık değişir. Yöndeki küçük bir hata ise mesafeyle çarpılır: 0.035 rad, 16.6 m'lik bir koridorda 0.6 m yanal kayma demek.
+
+**Scan matching ve aliasing.** SLAM yeni taramayı önceki taramalara en iyi oturduğu poza kaydırır. Ortam tekrar eden yapılardan oluşuyorsa (her 2.7 m'de bir dikme), birden fazla poz neredeyse aynı skoru alır; buna aliasing deniyor. Az nokta ve düzenli bir ızgara düz bir skor yüzeyi demek. O zaman eşleştiricinin seçimi gürültüye dönüşüyor ve küçük hatalar birikiyor.
+
+### Sırada ne var
+AMCL ile 10 waypoint'lik turun 3 kez arka arkaya koşusu (`tour`). İlk denemeyi 3 hedeften sonra durdurdum: AMCL'in düzeltmesi koridorda 0.9 m'ye kadar salınıyordu. Hareket gürültüsünü odometriye göre ayarlayıp baştan koşuyorum (gerekçe bir sonraki blokta). Ardından engelli waypoint koşusu (`blocked`), sonra kapı kanıtı.
+
+## 2026-12-31 — Faz 1, blok 5: AMCL'in hareket gürültüsü ve kapı koşuları
+
+### Ne yaptım
+- **İlk tur denemesi** (`results/phase1/tour-20261231-031806`), AMCL varsayılanlarıyla. Robot 3 hedefe ulaştı ve gerçekte her birinin en fazla 0.134 m yakınında durdu. Ama koşu boyunca çalışan salt-okur izleyici başka bir şey gösterdi: AMCL'in `map → odom` düzeltmesinin y'si −0.89 m ile +0.33 m arasında salınıyordu, sürüş sırasında konum hatası 0.278 m'ye çıktı. Denemeyi 3 hedeften sonra durdurdum; klasörü notuyla commit'te.
+- **AMCL'in hareket gürültüsünü odometriye göre ayarladım** (`a911018`):
+  - alpha1–4 = 0.001, 0.0004, 0.0004, 0.0025 (varsayılan hepsi 0.2);
+  - `max_beams` = 360, yani dönüşü olan her ışın kullanılıyor.
+- **Tur kapısı** (`tour-20261231-032546`): 3 tur × 10 hedef, 30/30 `reached`.
+  - Ground truth'a göre robot hiçbir hedeften 0.184 m'den uzakta durmadı.
+  - Konum hatası hedeflerde en fazla 0.060 m, sürüşte en fazla 0.085 m.
+  - 1 recovery oldu (1. tur, dock).
+- **Engelli waypoint** (`blocked-20261231-041633`): wp07 `unreachable` olarak raporlandı, sebebi "Nav2 aborted and the planner finds no path". Nav2 44.8 sim saniyesi uğraştı, sonra vazgeçti. Tur devam etti; wp08'e aisle 2 üzerinden 30 m'lik bir dolambaçla ulaşıldı.
+- **Kapı script'inde iki düzeltme:**
+  - "Yabancı Gazebo" kontrolü kendi bekleme komutumu yakalamıştı; o komutun satırında "ign gazebo" metni geçiyordu. Artık süreçler metne göre değil, çalıştırılabilir dosyalarına göre tanınıyor.
+  - Engelli koşunun ilk denemesinde (`blocked-20261231-040709`) Nav2'nin lifecycle manager'ı açılışı iptal etti ve script 7 dakika boşuna bekledi. Artık iptali görünce hemen duruyor ve ham satırları `run.txt`'ye kopyalıyor.
+
+### Neden böyle
+- **Kriter tutarken neden durdurdum.** İlk denemede robot hedeflere 0.134 m yakındı, yani 0.3 m'lik kriter tutuyordu. Ama sürüşteki 0.278 m'lik hata rastgele bir yürüyüşün o anki değeriydi. Kaç turda bir 0.3 m'yi aşacağı şansa kalmıştı. Sebep de ölçülmüştü: varsayılan gürültü, odometrinin ölçülen hatasının yüzlerce katı. Şansla geçen bir kapı kanıt sayılmaz. Kriteri değiştirmedim; 0.3 m, koşulardan önce `51c6012`'de sabitlenmişti. Sistemi düzeltip baştan koştum. Durdurulan deneme de commit'te; seçip gizlemiyorum.
+- **Alternatifler.**
+  - (a) Varsayılanla devam: kapının geçip geçmemesi şansa kalırdı.
+  - (b) AMCL'i kapatıp yalnız odometriyle sürmek: bu simülasyonda çalışırdı ama lokalizasyonu hiç test etmeyen bir kapı olurdu.
+  - (c) alpha'ları ölçülen odometri hatasından türetmek: seçtiğim yol.
+
+  Gürültü hâlâ odometrinin hatasından büyük; parçacıkların gerçeği kapsaması için öyle olmalı. Ama 27 noktalık bir taramanın bir arada tutabileceği kadar küçük.
+- **Dock'taki recovery'yi neden düzeltmedim.** Sebebini buldum ve kaynakla doğruladım (navigation2 humble, `regulated_pure_pursuit_controller.cpp`). RPP, hedefin yönüne dönme kararını carrot'un 0.15 m'den yakın olup olmamasına göre veriyor. Bu kararı her kontrol döngüsünde yeniden veriyor, hiçbir yere kilitlemiyor. Robot da her hedefte tam bu sınırda, 0.14–0.15 m'de duruyor. Dock'ta yarım tur dönerken tahmin sınırın iki yanına geçip geldi ve kontrolcü iki yön arasında gidip geldi.
+
+  Düzeltmenin iki yolu var: Humble'daki `PoseProgressChecker` ya da RPP ayarı. İkisi de config'i değiştirir ve kapının baştan koşulmasını gerektirir. Hedef yine `reached` oldu. Bu Faz 4'ün işi: viewpoint'ler, recovery ve timeout mantığı orada tasarlanacak. Dokümanın Limitations bölümüne yazdım.
+- **Açılış hatasında neden otomatik tekrar yok.** Açılış iptal olursa script duruyor ve deneme kendi klasöründe kalıyor; tekrar elle yapılıyor. Otomatik tekrar, kaç açılışın düştüğünü gizlerdi. 9 kapı koşusundan 2'sinde açılış düştü, bu sayının görünür kalması gerekiyor.
+- **Kayıt kararları** (onay beklemeden önerilen seçeneği uyguladığım kararlar; gece kuralı):
+  - AMCL ayarı ve ilk denemenin durdurulması;
+  - recovery'nin Faz 4'e bırakılması;
+  - kapı script'indeki iki düzeltme.
+
+### Yeni kavram
+**Particle filter (AMCL).** AMCL robotun pozunu tek bir tahminle değil, binlerce parçacıkla taşır; her parçacık bir poz hipotezi. Her filtre adımında iki iş var:
+1. **Motion update:** her parçacık odometrinin söylediği kadar hareket ettirilir ve üstüne alpha'larla ölçeklenen rastgele gürültü eklenir.
+2. **Sensor update:** her parçacık, LiDAR taraması o pozdan bakıldığında haritaya ne kadar iyi oturuyorsa o kadar ağırlık alır. Sonra parçacıklar ağırlıklarına göre yeniden örneklenir (resampling).
+
+Gürültü, odometrinin gerçek hatasını kapsayacak kadar büyük olmalı. Ama sensörün getirdiği bilgiden büyükse bulut her adımda dağılır ve az noktalı bir tarama onu geri toplayamaz. O zaman tahmin rastgele yürür; ilk denemede görülen tam buydu.
+
+**Lifecycle bringup ve kaybolan servis cevabı.** Nav2'nin node'ları lifecycle node'dur. Lifecycle manager onları sırayla configure ve activate eder; her adımda `get_state`/`change_state` servisleriyle konuşur. Humble'ın DDS katmanı, açılışta servis sunucusu istemcinin cevap kanalını henüz keşfetmemişse (discovery) cevabı gönderemeyip atabiliyor: log'daki "failed to send response ... (timeout)" satırı bu. İstemci 2 saniye bekleyip vazgeçiyor, manager da bütün açılışı iptal ediyor ("Aborting bringup"). Hata node'un kendisinde değil, keşif zamanlamasında.
+
+### Sırada ne var
+Faz 1 kapı özeti, hemen aşağıda. Ardından Faz 2: senaryo üreteci, ArUco ve QR etiketleri, ground truth ve mock ERP DB.
+
+## 2026-12-31 — Faz 1 kapı özeti
+
+**Kapı kriterleri ve kanıtları** (ayrıntı ve bütün denemeler: `docs/01-navigation.md`):
+
+| Kriter | Koşu, `results/phase1/` | Sonuç |
+|---|---|---|
+| 10 waypoint'lik tur, arka arkaya 3 kez hatasız | `tour-20261231-032546` (commit `a911018`) | 30/30 `reached`; hatasız turlar: 1, 2, 3 |
+| Ek kriter: robot gerçekte her hedefin 0.3 m yakınında | aynı | en fazla 0.184 m; turlar 1, 2, 3 |
+| Engelli waypoint "ulaşılamadı" olarak raporlanıyor | `blocked-20261231-041633` (commit `d32c515`) | wp07: `unreachable`, "Nav2 aborted and the planner finds no path"; diğer 9 hedef `reached` |
+| Harita, Nav2 parametreleri ve kapı çıktıları belgelenmiş | `docs/01-navigation.md`, `maps/example_warehouse.*` | var |
+
+`python3 scripts/summarize_tour.py results/phase1/tour-20261231-032546/tour.json` çıktısından:
+```
+- goals: 30 (reached 30); laps without failure: [1, 2, 3] of 3
+- true distance from the goal when reached (ground truth): mean 0.161 m, max 0.184 m (30 goals)
+- laps without failure and truly within 0.3 m of every goal: [1, 2, 3] of 3
+```
+
+**En önemli 3 öğrenim:**
+1. **"Ulaştım" robotun kendi inancı.** İlk haritalama koşusu kendi gözünde 7/7 başarılıydı, gerçekte hedeflerden 1.92 m uzaktaydı. Simülasyonun en büyük gücü ground truth: her katmanı (sensör, odometri, SLAM, AMCL) gerçeğe karşı ayrı ayrı ölçebiliyorsun. Kapıya "gerçekte 0.3 m" kriterini bu yüzden ekledim.
+2. **Varsayılanlar başka bir robotu varsayar.** slam_toolbox'ın scan matcher'ı, AMCL'in alpha'ları, Nav2'nin inflation'ı başka bir robot ve ortam için ayarlı. Doğru değer ölçülen hatadan çıkıyor: önce odometrinin hatasını ölçtüm, AMCL'in gürültüsünü ona göre boyutlandırdım. Boş bir koridordaki 27 nokta ise bir scan matcher'a yetmiyor.
+3. **Başarısızlık bir sonuçtur, gizlenen bir hata değil.** Humble'da `NavigateToPose`'un sonucu boş geliyor; "neden olmadı"yı sarmalayıcı kendisi çıkarıyor (planner sorgusu, son poz). NavFn'in toleransı 0, çünkü aksi halde engelli hedef en yakın boş hücreye kaydırılır ve "başarılı" sayılırdı. Altyapı hatası (kayıp servis, saat yok) ise bir sonuç değil, istisna (exception).
+
+**Birini daha derin anlatayım mı?** (Sabah cevabını bekliyorum. Gece kuralı gereği Faz 2'ye beklemeden geçiyorum; main'e merge yok.)

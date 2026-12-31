@@ -1,0 +1,269 @@
+{
+  "route": "src/nightcount_mission/config/mapping_route.yaml",
+  "git": {
+    "commit": "c121cf07dff2e87a01761279302d700ec0fd2c50",
+    "tracked_changes": false
+  },
+  "started": "2026-12-31T02:53:39.998046+03:00",
+  "finished": "2026-12-31T03:04:26.783099+03:00",
+  "completed": true,
+  "error": null,
+  "sim_time_s": 414.63,
+  "wall_time_s": 646.78,
+  "rtf": 0.641,
+  "summary": {
+    "goals": 7,
+    "outcomes": {
+      "reached": 7,
+      "unreachable": 0,
+      "failed": 0,
+      "stopped_short": 0,
+      "timeout": 0,
+      "rejected": 0,
+      "canceled": 0
+    },
+    "laps": 1,
+    "laps_without_failure": [
+      1
+    ],
+    "localization_error_while_driving": {
+      "samples": 414,
+      "mean_m": 0.7673,
+      "max_m": 1.9121,
+      "max_yaw_rad": 0.2055
+    }
+  },
+  "results": [
+    {
+      "lap": 1,
+      "name": "m1_east_end_aisle2",
+      "outcome": "reached",
+      "reason": "stopped 0.14 m and 0.09 rad from the goal",
+      "goal": [
+        16.6,
+        0.0,
+        1.5708
+      ],
+      "final_pose": [
+        16.4628,
+        -0.0382,
+        1.4849
+      ],
+      "position_error_m": 0.1425,
+      "yaw_error_rad": 0.0859,
+      "planned_length_m": 16.637,
+      "budget_s": 286.3675531907244,
+      "recoveries": 0,
+      "sim_time_s": 77.918,
+      "wall_time_s": 126.596,
+      "pl1_w": 20.5,
+      "truth_pose": [
+        16.4497,
+        0.1609,
+        1.4977
+      ],
+      "localization_error_m": 0.1995,
+      "localization_yaw_error_rad": 0.0078,
+      "scan_returns": 109,
+      "scan_beams": 360
+    },
+    {
+      "lap": 1,
+      "name": "m2_east_end_aisle3",
+      "outcome": "reached",
+      "reason": "stopped 0.14 m and 0.08 rad from the goal",
+      "goal": [
+        16.6,
+        4.9,
+        3.1416
+      ],
+      "final_pose": [
+        16.5803,
+        4.7564,
+        3.0638
+      ],
+      "position_error_m": 0.145,
+      "yaw_error_rad": 0.0778,
+      "planned_length_m": 4.976,
+      "budget_s": 169.76420225017662,
+      "recoveries": 0,
+      "sim_time_s": 25.174,
+      "wall_time_s": 25.458,
+      "pl1_w": 18.875,
+      "truth_pose": [
+        16.4464,
+        4.9362,
+        3.1066
+      ],
+      "localization_error_m": 0.2242,
+      "localization_yaw_error_rad": 0.0155,
+      "scan_returns": 199,
+      "scan_beams": 360
+    },
+    {
+      "lap": 1,
+      "name": "m3_west_end_aisle3",
+      "outcome": "reached",
+      "reason": "stopped 0.14 m and 0.05 rad from the goal",
+      "goal": [
+        0.0,
+        4.9,
+        -1.5708
+      ],
+      "final_pose": [
+        0.1054,
+        4.9948,
+        -1.6248
+      ],
+      "position_error_m": 0.1418,
+      "yaw_error_rad": 0.054,
+      "planned_length_m": 16.629,
+      "budget_s": 286.294816093117,
+      "recoveries": 0,
+      "sim_time_s": 78.026,
+      "wall_time_s": 109.898,
+      "pl1_w": 16.5,
+      "truth_pose": [
+        0.0198,
+        4.0264,
+        -1.4887
+      ],
+      "localization_error_m": 0.9721,
+      "localization_yaw_error_rad": 0.1241,
+      "scan_returns": 181,
+      "scan_beams": 360
+    },
+    {
+      "lap": 1,
+      "name": "m4_west_end_aisle1",
+      "outcome": "reached",
+      "reason": "stopped 0.14 m and 0.09 rad from the goal",
+      "goal": [
+        0.0,
+        -4.9,
+        0.0
+      ],
+      "final_pose": [
+        -0.0532,
+        -4.7655,
+        -0.0853
+      ],
+      "position_error_m": 0.1447,
+      "yaw_error_rad": 0.0853,
+      "planned_length_m": 9.923,
+      "budget_s": 219.22730966231393,
+      "recoveries": 0,
+      "sim_time_s": 47.591,
+      "wall_time_s": 83.955,
+      "pl1_w": 19.25,
+      "truth_pose": [
+        1.0394,
+        -5.6732,
+        0.0233
+      ],
+      "localization_error_m": 1.4205,
+      "localization_yaw_error_rad": 0.1056,
+      "scan_returns": 202,
+      "scan_beams": 360
+    },
+    {
+      "lap": 1,
+      "name": "m5_east_end_aisle1",
+      "outcome": "reached",
+      "reason": "stopped 0.14 m and 0.07 rad from the goal",
+      "goal": [
+        16.6,
+        -4.9,
+        1.5708
+      ],
+      "final_pose": [
+        16.4568,
+        -4.9054,
+        1.4965
+      ],
+      "position_error_m": 0.1433,
+      "yaw_error_rad": 0.0743,
+      "planned_length_m": 16.864,
+      "budget_s": 288.6437253899611,
+      "recoveries": 0,
+      "sim_time_s": 79.374,
+      "wall_time_s": 115.765,
+      "pl1_w": 15.125,
+      "truth_pose": [
+        17.3596,
+        -3.2321,
+        1.6774
+      ],
+      "localization_error_m": 1.9013,
+      "localization_yaw_error_rad": 0.1663,
+      "scan_returns": 167,
+      "scan_beams": 360
+    },
+    {
+      "lap": 1,
+      "name": "m6_east_end_aisle2",
+      "outcome": "reached",
+      "reason": "stopped 0.14 m and 0.10 rad from the goal",
+      "goal": [
+        16.6,
+        0.0,
+        3.1416
+      ],
+      "final_pose": [
+        16.5596,
+        -0.1345,
+        3.0461
+      ],
+      "position_error_m": 0.1404,
+      "yaw_error_rad": 0.0955,
+      "planned_length_m": 4.99,
+      "budget_s": 169.90175935478226,
+      "recoveries": 0,
+      "sim_time_s": 25.442,
+      "wall_time_s": 66.95,
+      "pl1_w": 23.0,
+      "truth_pose": [
+        16.6247,
+        1.4801,
+        -3.0393
+      ],
+      "localization_error_m": 1.6158,
+      "localization_yaw_error_rad": 0.175,
+      "scan_returns": 149,
+      "scan_beams": 360
+    },
+    {
+      "lap": 1,
+      "name": "m7_dock",
+      "outcome": "reached",
+      "reason": "stopped 0.14 m and 0.04 rad from the goal",
+      "goal": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "final_pose": [
+        0.065,
+        0.1269,
+        -0.0417
+      ],
+      "position_error_m": 0.1426,
+      "yaw_error_rad": 0.0417,
+      "planned_length_m": 17.076,
+      "budget_s": 290.75757640132076,
+      "recoveries": 0,
+      "sim_time_s": 81.104,
+      "wall_time_s": 117.111,
+      "pl1_w": 17.0,
+      "truth_pose": [
+        0.371,
+        -1.3572,
+        0.1581
+      ],
+      "localization_error_m": 1.5153,
+      "localization_yaw_error_rad": 0.1787,
+      "scan_returns": 130,
+      "scan_beams": 360
+    }
+  ]
+}

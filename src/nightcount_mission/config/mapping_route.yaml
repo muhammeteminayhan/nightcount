@@ -1,0 +1,10 @@
+# Mapping route: every aisle and both cross-aisles once, then aisle 2 again back to the dock
+# so that slam_toolbox can close a loop. World/map frame, metres and radians. ~86 m.
+waypoints:
+  - {name: m1_east_end_aisle2, x: 16.6, y: 0.0, yaw: 1.5708}
+  - {name: m2_east_end_aisle3, x: 16.6, y: 4.9, yaw: 3.1416}
+  - {name: m3_west_end_aisle3, x: 0.0, y: 4.9, yaw: -1.5708}
+  - {name: m4_west_end_aisle1, x: 0.0, y: -4.9, yaw: 0.0}
+  - {name: m5_east_end_aisle1, x: 16.6, y: -4.9, yaw: 1.5708}
+  - {name: m6_east_end_aisle2, x: 16.6, y: 0.0, yaw: 3.1416}
+  - {name: m7_dock, x: 0.0, y: 0.0, yaw: 0.0}

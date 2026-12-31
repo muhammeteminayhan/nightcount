@@ -1,0 +1,9 @@
+slam_correction_trace.txt: one line per second of sim time, recorded during this run by a
+read-only observer node (use_sim_time; it subscribes to /ground_truth/odom and reads TF):
+sim time, truth x y yaw, SLAM's map->odom x y yaw.
+
+This run had the scan matcher narrowed and penalized (commit 37f8c2a). The map -> odom yaw
+still moves in steps of 0.1-0.5 deg, one per processed scan, and adds up: -0.0157 rad at sim
+75 s, -0.1187 rad at 195 s, -0.2010 rad at its most negative. In Karto the search centre of a
+sequential match is the previous scan's corrected pose plus the odometry's motion, so the
+penalty only resists each new step; the steps themselves accumulate.
