@@ -1,0 +1,7 @@
+02:50:58 phase1_gate map: commit 37f8c2a; route mapping_route.yaml, 1 lap(s); logs /home/eminayhan/nightcount/log/phase1/map-20261231-025058
+02:50:58 start: PL1 73 W, load 1.34 4.68 3.92
+02:52:23 run_group: SIGINT to process group 18503
+02:52:33 run_group: group 18503 stopped, no nightcount Gazebo left
+02:52:33 foreign Gazebo samples during the run: 0
+02:52:33 end: PL1 11 W, load 2.26 4.15 3.81
+02:52:40 note: stopped by hand (SIGTERM to the gate script). lifecycle_manager_navigation hung at 'Configuring smoother_server' after '[smoother_server.rclcpp]: failed to send response to /smoother_server/change_state (timeout)'; the stack was starting while colcon build and test ran on the same machine. Not a result about navigation; re-run from scratch with the machine otherwise idle.
