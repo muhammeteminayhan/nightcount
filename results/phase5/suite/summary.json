@@ -1,0 +1,310 @@
+{
+ "nights": 10,
+ "per_kind": {
+  "missing": {
+   "tp": 19,
+   "fp": 1,
+   "fn": 1,
+   "precision": 0.95,
+   "recall": 0.95,
+   "f1": 0.95
+  },
+  "extra": {
+   "tp": 19,
+   "fp": 1,
+   "fn": 1,
+   "precision": 0.95,
+   "recall": 0.95,
+   "f1": 0.95
+  },
+  "wrong_sku": {
+   "tp": 20,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0
+  },
+  "misplaced": {
+   "tp": 18,
+   "fp": 2,
+   "fn": 2,
+   "precision": 0.9,
+   "recall": 0.9,
+   "f1": 0.9
+  }
+ },
+ "overall": {
+  "tp": 76,
+  "fp": 4,
+  "fn": 4,
+  "precision": 0.95,
+  "recall": 0.95,
+  "f1": 0.95
+ },
+ "spread_over_nights": {
+  "precision": [
+   0.75,
+   1.0
+  ],
+  "recall": [
+   0.75,
+   1.0
+  ],
+  "f1": [
+   0.75,
+   1.0
+  ]
+ },
+ "recall_where_covered": {
+  "found": 73,
+  "of": 76,
+  "recall": 0.9605
+ },
+ "located": {
+  "located": 80,
+  "of": 80
+ },
+ "traps": {
+  "held": 20,
+  "sprung": 0
+ },
+ "low_confidence": {
+  "findings": 1,
+  "tp": 1
+ },
+ "per_night": {
+  "s101": {
+   "night": "s101-20261231-093133",
+   "overall": {
+    "tp": 8,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "traps": {
+    "held": 2,
+    "sprung": 0
+   },
+   "coverage": 0.9333,
+   "sim_time_s": 651.37,
+   "wall_time_s": 1741.03,
+   "rtf": 0.374,
+   "git": {
+    "commit": "a58238b3cad7c92db2e692c458d5a064327973fc",
+    "tracked_changes": false
+   }
+  },
+  "s102": {
+   "night": "s102-20261231-100101",
+   "overall": {
+    "tp": 8,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "traps": {
+    "held": 2,
+    "sprung": 0
+   },
+   "coverage": 0.9333,
+   "sim_time_s": 648.87,
+   "wall_time_s": 1561.17,
+   "rtf": 0.416,
+   "git": {
+    "commit": "a58238b3cad7c92db2e692c458d5a064327973fc",
+    "tracked_changes": false
+   }
+  },
+  "s103": {
+   "night": "s103-20261231-102733",
+   "overall": {
+    "tp": 8,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "traps": {
+    "held": 2,
+    "sprung": 0
+   },
+   "coverage": 0.9333,
+   "sim_time_s": 658.07,
+   "wall_time_s": 1739.38,
+   "rtf": 0.378,
+   "git": {
+    "commit": "a58238b3cad7c92db2e692c458d5a064327973fc",
+    "tracked_changes": false
+   }
+  },
+  "s104": {
+   "night": "s104-20261231-105704",
+   "overall": {
+    "tp": 8,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "traps": {
+    "held": 2,
+    "sprung": 0
+   },
+   "coverage": 0.9333,
+   "sim_time_s": 666.37,
+   "wall_time_s": 1564.39,
+   "rtf": 0.426,
+   "git": {
+    "commit": "a58238b3cad7c92db2e692c458d5a064327973fc",
+    "tracked_changes": false
+   }
+  },
+  "s105": {
+   "night": "s105-20261231-112332",
+   "overall": {
+    "tp": 8,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "traps": {
+    "held": 2,
+    "sprung": 0
+   },
+   "coverage": 0.9111,
+   "sim_time_s": 658.83,
+   "wall_time_s": 1533.13,
+   "rtf": 0.43,
+   "git": {
+    "commit": "a58238b3cad7c92db2e692c458d5a064327973fc",
+    "tracked_changes": false
+   }
+  },
+  "s106": {
+   "night": "s106-20261231-114940",
+   "overall": {
+    "tp": 6,
+    "fp": 2,
+    "fn": 2,
+    "precision": 0.75,
+    "recall": 0.75,
+    "f1": 0.75
+   },
+   "traps": {
+    "held": 2,
+    "sprung": 0
+   },
+   "coverage": 0.9333,
+   "sim_time_s": 652.23,
+   "wall_time_s": 1626.3,
+   "rtf": 0.401,
+   "git": {
+    "commit": "a58238b3cad7c92db2e692c458d5a064327973fc",
+    "tracked_changes": false
+   }
+  },
+  "s107": {
+   "night": "s107-20261231-121709",
+   "overall": {
+    "tp": 8,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "traps": {
+    "held": 2,
+    "sprung": 0
+   },
+   "coverage": 0.9333,
+   "sim_time_s": 657.07,
+   "wall_time_s": 1620.51,
+   "rtf": 0.405,
+   "git": {
+    "commit": "a58238b3cad7c92db2e692c458d5a064327973fc",
+    "tracked_changes": false
+   }
+  },
+  "s108": {
+   "night": "s108-20261231-124444",
+   "overall": {
+    "tp": 8,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "traps": {
+    "held": 2,
+    "sprung": 0
+   },
+   "coverage": 0.9111,
+   "sim_time_s": 635.47,
+   "wall_time_s": 1481.62,
+   "rtf": 0.429,
+   "git": {
+    "commit": "a58238b3cad7c92db2e692c458d5a064327973fc",
+    "tracked_changes": false
+   }
+  },
+  "s109": {
+   "night": "s109-20261231-134037",
+   "overall": {
+    "tp": 6,
+    "fp": 2,
+    "fn": 2,
+    "precision": 0.75,
+    "recall": 0.75,
+    "f1": 0.75
+   },
+   "traps": {
+    "held": 2,
+    "sprung": 0
+   },
+   "coverage": 0.9333,
+   "sim_time_s": 647.48,
+   "wall_time_s": 1529.83,
+   "rtf": 0.423,
+   "git": {
+    "commit": "a58238b3cad7c92db2e692c458d5a064327973fc",
+    "tracked_changes": false
+   }
+  },
+  "s110": {
+   "night": "s110-20261231-131501",
+   "overall": {
+    "tp": 8,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "traps": {
+    "held": 2,
+    "sprung": 0
+   },
+   "coverage": 0.9333,
+   "sim_time_s": 658.77,
+   "wall_time_s": 1496.22,
+   "rtf": 0.44,
+   "git": {
+    "commit": "a58238b3cad7c92db2e692c458d5a064327973fc",
+    "tracked_changes": false
+   }
+  }
+ },
+ "tolerance_m": 0.3,
+ "max_distance_m": 2.5
+}

@@ -1,0 +1,940 @@
+{
+ "git": {
+  "commit": "a58238b3cad7c92db2e692c458d5a064327973fc",
+  "tracked_changes": false
+ },
+ "night": "results/phase5/s109-20261231-134037",
+ "erp": "generated/scenarios/s109/erp.db",
+ "parameters": {
+  "tolerance_m": 0.3,
+  "max_distance_m": 2.5,
+  "confidence": {
+   "FULL_SIGHTINGS": 5,
+   "GOOD_FIT_PX": 1.0,
+   "FULL_SEEN": 14,
+   "LOW": 0.5
+  }
+ },
+ "summary": {
+  "counts": 105,
+  "unplaced_counts": 0,
+  "findings": 8,
+  "by_kind": {
+   "extra": 2,
+   "misplaced": 2,
+   "missing": 2,
+   "wrong_sku": 2
+  },
+  "low_confidence": 0,
+  "locations": {
+   "discrepancy": 8,
+   "match": 76,
+   "not_surveyed": 6
+  }
+ },
+ "findings": [
+  {
+   "kind": "misplaced",
+   "address": "A05-02",
+   "sku": "SKU-0018",
+   "found_sku": null,
+   "target": "A02-02",
+   "confidence": 1.0,
+   "low_confidence": false,
+   "count": {
+    "sightings": 67,
+    "closest_m": 1.6,
+    "reprojection_px": 0.25,
+    "score": 0.952,
+    "crop": "crops/195.400000000_mast_camera_2_qr_SKU-0018_810x286.jpg",
+    "centre": [
+     5.572,
+     -6.132,
+     1.734
+    ],
+    "slot": 2
+   }
+  },
+  {
+   "kind": "missing",
+   "address": "C01-02",
+   "sku": "SKU-0007",
+   "found_sku": null,
+   "target": null,
+   "confidence": 1.0,
+   "low_confidence": false,
+   "count": null
+  },
+  {
+   "kind": "wrong_sku",
+   "address": "C04-02",
+   "sku": "SKU-0017",
+   "found_sku": "SKU-0038",
+   "target": null,
+   "confidence": 1.0,
+   "low_confidence": false,
+   "count": {
+    "sightings": 40,
+    "closest_m": 1.286,
+    "reprojection_px": 0.28,
+    "score": 1.0,
+    "crop": "crops/370.600000000_mast_camera_2_qr_SKU-0038_1232x234.jpg",
+    "centre": [
+     10.117,
+     -1.285,
+     1.734
+    ],
+    "slot": 1
+   }
+  },
+  {
+   "kind": "misplaced",
+   "address": "D02-03",
+   "sku": "SKU-0007",
+   "found_sku": null,
+   "target": "F02-01",
+   "confidence": 1.0,
+   "low_confidence": false,
+   "count": {
+    "sightings": 23,
+    "closest_m": 1.284,
+    "reprojection_px": 0.26,
+    "score": 1.0,
+    "crop": "crops/480.200000000_mast_camera_1_qr_SKU-0007_1210x288.jpg",
+    "centre": [
+     5.624,
+     6.183,
+     0.535
+    ],
+    "slot": 2
+   }
+  },
+  {
+   "kind": "extra",
+   "address": "D05-02",
+   "sku": "SKU-0013",
+   "found_sku": null,
+   "target": null,
+   "confidence": 1.0,
+   "low_confidence": false,
+   "count": {
+    "sightings": 35,
+    "closest_m": 1.364,
+    "reprojection_px": 0.21,
+    "score": 1.0,
+    "crop": "crops/319.800000000_mast_camera_2_qr_SKU-0013_1238x252.jpg",
+    "centre": [
+     13.72,
+     1.351,
+     1.734
+    ],
+    "slot": 2
+   }
+  },
+  {
+   "kind": "missing",
+   "address": "D05-03",
+   "sku": "SKU-0007",
+   "found_sku": null,
+   "target": null,
+   "confidence": 1.0,
+   "low_confidence": false,
+   "count": null
+  },
+  {
+   "kind": "extra",
+   "address": "F02-03",
+   "sku": "SKU-0008",
+   "found_sku": null,
+   "target": null,
+   "confidence": 1.0,
+   "low_confidence": false,
+   "count": {
+    "sightings": 22,
+    "closest_m": 1.284,
+    "reprojection_px": 0.265,
+    "score": 1.0,
+    "crop": "crops/476.800000000_mast_camera_3_qr_SKU-0008_1233x230.jpg",
+    "centre": [
+     4.769,
+     6.182,
+     2.933
+    ],
+    "slot": 1
+   }
+  },
+  {
+   "kind": "wrong_sku",
+   "address": "F04-01",
+   "sku": "SKU-0039",
+   "found_sku": "SKU-0030",
+   "target": null,
+   "confidence": 1.0,
+   "low_confidence": false,
+   "count": {
+    "sightings": 36,
+    "closest_m": 1.294,
+    "reprojection_px": 0.325,
+    "score": 1.0,
+    "crop": "crops/511.800000000_mast_camera_1_qr_SKU-0030_1213x289.jpg",
+    "centre": [
+     11.893,
+     6.195,
+     0.534
+    ],
+    "slot": 3
+   }
+  }
+ ],
+ "unplaced": [],
+ "locations": {
+  "A01-01": {
+   "status": "match",
+   "expected": {
+    "SKU-0030": 2
+   },
+   "counted": {
+    "SKU-0030": 2
+   },
+   "unconfirmed": 0
+  },
+  "A01-02": {
+   "status": "match",
+   "expected": {
+    "SKU-0033": 2
+   },
+   "counted": {
+    "SKU-0033": 2
+   },
+   "unconfirmed": 0
+  },
+  "A01-03": {
+   "status": "match",
+   "expected": {},
+   "counted": {},
+   "unconfirmed": 0
+  },
+  "A02-01": {
+   "status": "not_surveyed",
+   "expected": {
+    "SKU-0018": 2
+   },
+   "counted": {
+    "SKU-0018": 1
+   },
+   "unconfirmed": 1
+  },
+  "A02-02": {
+   "status": "not_surveyed",
+   "expected": {},
+   "counted": {
+    "SKU-0018": 1
+   },
+   "unconfirmed": 0
+  },
+  "A02-03": {
+   "status": "not_surveyed",
+   "expected": {
+    "SKU-0036": 3
+   },
+   "counted": {
+    "SKU-0036": 3
+   },
+   "unconfirmed": 0
+  },
+  "A03-01": {
+   "status": "match",
+   "expected": {},
+   "counted": {},
+   "unconfirmed": 0
+  },
+  "A03-02": {
+   "status": "match",
+   "expected": {
+    "SKU-0022": 3
+   },
+   "counted": {
+    "SKU-0022": 3
+   },
+   "unconfirmed": 0
+  },
+  "A03-03": {
+   "status": "match",
+   "expected": {},
+   "counted": {},
+   "unconfirmed": 0
+  },
+  "A04-01": {
+   "status": "match",
+   "expected": {},
+   "counted": {},
+   "unconfirmed": 0
+  },
+  "A04-02": {
+   "status": "match",
+   "expected": {},
+   "counted": {},
+   "unconfirmed": 0
+  },
+  "A04-03": {
+   "status": "match",
+   "expected": {
+    "SKU-0028": 2
+   },
+   "counted": {
+    "SKU-0028": 2
+   },
+   "unconfirmed": 0
+  },
+  "A05-01": {
+   "status": "match",
+   "expected": {
+    "SKU-0002": 2
+   },
+   "counted": {
+    "SKU-0002": 2
+   },
+   "unconfirmed": 0
+  },
+  "A05-02": {
+   "status": "discrepancy",
+   "expected": {
+    "SKU-0018": 3
+   },
+   "counted": {
+    "SKU-0018": 2
+   },
+   "unconfirmed": 0
+  },
+  "A05-03": {
+   "status": "match",
+   "expected": {},
+   "counted": {},
+   "unconfirmed": 0
+  },
+  "B01-01": {
+   "status": "match",
+   "expected": {
+    "SKU-0030": 2
+   },
+   "counted": {
+    "SKU-0030": 2
+   },
+   "unconfirmed": 0
+  },
+  "B01-02": {
+   "status": "match",
+   "expected": {},
+   "counted": {},
+   "unconfirmed": 0
+  },
+  "B01-03": {
+   "status": "match",
+   "expected": {},
+   "counted": {},
+   "unconfirmed": 0
+  },
+  "B02-01": {
+   "status": "match",
+   "expected": {
+    "SKU-0031": 2
+   },
+   "counted": {
+    "SKU-0031": 2
+   },
+   "unconfirmed": 0
+  },
+  "B02-02": {
+   "status": "match",
+   "expected": {},
+   "counted": {},
+   "unconfirmed": 0
+  },
+  "B02-03": {
+   "status": "match",
+   "expected": {
+    "SKU-0017": 2
+   },
+   "counted": {
+    "SKU-0017": 2
+   },
+   "unconfirmed": 0
+  },
+  "B03-01": {
+   "status": "match",
+   "expected": {},
+   "counted": {},
+   "unconfirmed": 0
+  },
+  "B03-02": {
+   "status": "match",
+   "expected": {
+    "SKU-0038": 1
+   },
+   "counted": {
+    "SKU-0038": 1
+   },
+   "unconfirmed": 0
+  },
+  "B03-03": {
+   "status": "match",
+   "expected": {},
+   "counted": {},
+   "unconfirmed": 0
+  },
+  "B04-01": {
+   "status": "match",
+   "expected": {},
+   "counted": {},
+   "unconfirmed": 0
+  },
+  "B04-02": {
+   "status": "match",
+   "expected": {},
+   "counted": {},
+   "unconfirmed": 0
+  },
+  "B04-03": {
+   "status": "match",
+   "expected": {
+    "SKU-0006": 3
+   },
+   "counted": {
+    "SKU-0006": 3
+   },
+   "unconfirmed": 0
+  },
+  "B05-01": {
+   "status": "match",
+   "expected": {},
+   "counted": {},
+   "unconfirmed": 0
+  },
+  "B05-02": {
+   "status": "match",
+   "expected": {
+    "SKU-0010": 2
+   },
+   "counted": {
+    "SKU-0010": 2
+   },
+   "unconfirmed": 0
+  },
+  "B05-03": {
+   "status": "match",
+   "expected": {},
+   "counted": {},
+   "unconfirmed": 0
+  },
+  "C01-01": {
+   "status": "match",
+   "expected": {
+    "SKU-0028": 2
+   },
+   "counted": {
+    "SKU-0028": 2
+   },
+   "unconfirmed": 0
+  },
+  "C01-02": {
+   "status": "discrepancy",
+   "expected": {
+    "SKU-0007": 3
+   },
+   "counted": {
+    "SKU-0007": 2
+   },
+   "unconfirmed": 0
+  },
+  "C01-03": {
+   "status": "match",
+   "expected": {
+    "SKU-0003": 1
+   },
+   "counted": {
+    "SKU-0003": 1
+   },
+   "unconfirmed": 0
+  },
+  "C02-01": {
+   "status": "match",
+   "expected": {
+    "SKU-0029": 3
+   },
+   "counted": {
+    "SKU-0029": 3
+   },
+   "unconfirmed": 0
+  },
+  "C02-02": {
+   "status": "match",
+   "expected": {},
+   "counted": {},
+   "unconfirmed": 0
+  },
+  "C02-03": {
+   "status": "match",
+   "expected": {
+    "SKU-0026": 1
+   },
+   "counted": {
+    "SKU-0026": 1
+   },
+   "unconfirmed": 0
+  },
+  "C03-01": {
+   "status": "match",
+   "expected": {
+    "SKU-0011": 1
+   },
+   "counted": {
+    "SKU-0011": 1
+   },
+   "unconfirmed": 0
+  },
+  "C03-02": {
+   "status": "match",
+   "expected": {},
+   "counted": {},
+   "unconfirmed": 0
+  },
+  "C03-03": {
+   "status": "match",
+   "expected": {
+    "SKU-0025": 3
+   },
+   "counted": {
+    "SKU-0025": 3
+   },
+   "unconfirmed": 0
+  },
+  "C04-01": {
+   "status": "match",
+   "expected": {},
+   "counted": {},
+   "unconfirmed": 0
+  },
+  "C04-02": {
+   "status": "discrepancy",
+   "expected": {
+    "SKU-0017": 1
+   },
+   "counted": {
+    "SKU-0038": 1
+   },
+   "unconfirmed": 0
+  },
+  "C04-03": {
+   "status": "match",
+   "expected": {
+    "SKU-0021": 3
+   },
+   "counted": {
+    "SKU-0021": 3
+   },
+   "unconfirmed": 0
+  },
+  "C05-01": {
+   "status": "match",
+   "expected": {
+    "SKU-0035": 1
+   },
+   "counted": {
+    "SKU-0035": 1
+   },
+   "unconfirmed": 0
+  },
+  "C05-02": {
+   "status": "match",
+   "expected": {},
+   "counted": {},
+   "unconfirmed": 0
+  },
+  "C05-03": {
+   "status": "match",
+   "expected": {},
+   "counted": {},
+   "unconfirmed": 0
+  },
+  "D01-01": {
+   "status": "match",
+   "expected": {
+    "SKU-0018": 2
+   },
+   "counted": {
+    "SKU-0018": 2
+   },
+   "unconfirmed": 0
+  },
+  "D01-02": {
+   "status": "match",
+   "expected": {},
+   "counted": {},
+   "unconfirmed": 0
+  },
+  "D01-03": {
+   "status": "match",
+   "expected": {},
+   "counted": {},
+   "unconfirmed": 0
+  },
+  "D02-01": {
+   "status": "not_surveyed",
+   "expected": {
+    "SKU-0032": 3
+   },
+   "counted": {
+    "SKU-0032": 2
+   },
+   "unconfirmed": 1
+  },
+  "D02-02": {
+   "status": "not_surveyed",
+   "expected": {
+    "SKU-0016": 2
+   },
+   "counted": {
+    "SKU-0016": 2
+   },
+   "unconfirmed": 0
+  },
+  "D02-03": {
+   "status": "not_surveyed",
+   "expected": {
+    "SKU-0007": 3
+   },
+   "counted": {
+    "SKU-0007": 2
+   },
+   "unconfirmed": 0
+  },
+  "D03-01": {
+   "status": "match",
+   "expected": {},
+   "counted": {},
+   "unconfirmed": 0
+  },
+  "D03-02": {
+   "status": "match",
+   "expected": {
+    "SKU-0030": 2
+   },
+   "counted": {
+    "SKU-0030": 2
+   },
+   "unconfirmed": 0
+  },
+  "D03-03": {
+   "status": "match",
+   "expected": {
+    "SKU-0002": 1
+   },
+   "counted": {
+    "SKU-0002": 1
+   },
+   "unconfirmed": 0
+  },
+  "D04-01": {
+   "status": "match",
+   "expected": {},
+   "counted": {},
+   "unconfirmed": 0
+  },
+  "D04-02": {
+   "status": "match",
+   "expected": {
+    "SKU-0033": 3
+   },
+   "counted": {
+    "SKU-0033": 3
+   },
+   "unconfirmed": 0
+  },
+  "D04-03": {
+   "status": "match",
+   "expected": {
+    "SKU-0001": 3
+   },
+   "counted": {
+    "SKU-0001": 3
+   },
+   "unconfirmed": 0
+  },
+  "D05-01": {
+   "status": "match",
+   "expected": {
+    "SKU-0038": 3
+   },
+   "counted": {
+    "SKU-0038": 3
+   },
+   "unconfirmed": 0
+  },
+  "D05-02": {
+   "status": "discrepancy",
+   "expected": {},
+   "counted": {
+    "SKU-0013": 1
+   },
+   "unconfirmed": 0
+  },
+  "D05-03": {
+   "status": "discrepancy",
+   "expected": {
+    "SKU-0007": 3
+   },
+   "counted": {
+    "SKU-0007": 2
+   },
+   "unconfirmed": 0
+  },
+  "E01-01": {
+   "status": "match",
+   "expected": {
+    "SKU-0004": 1
+   },
+   "counted": {
+    "SKU-0004": 1
+   },
+   "unconfirmed": 0
+  },
+  "E01-02": {
+   "status": "match",
+   "expected": {},
+   "counted": {},
+   "unconfirmed": 0
+  },
+  "E01-03": {
+   "status": "match",
+   "expected": {},
+   "counted": {},
+   "unconfirmed": 0
+  },
+  "E02-01": {
+   "status": "match",
+   "expected": {},
+   "counted": {},
+   "unconfirmed": 0
+  },
+  "E02-02": {
+   "status": "match",
+   "expected": {
+    "SKU-0026": 3
+   },
+   "counted": {
+    "SKU-0026": 3
+   },
+   "unconfirmed": 0
+  },
+  "E02-03": {
+   "status": "match",
+   "expected": {
+    "SKU-0018": 2
+   },
+   "counted": {
+    "SKU-0018": 2
+   },
+   "unconfirmed": 0
+  },
+  "E03-01": {
+   "status": "match",
+   "expected": {},
+   "counted": {},
+   "unconfirmed": 0
+  },
+  "E03-02": {
+   "status": "match",
+   "expected": {},
+   "counted": {},
+   "unconfirmed": 0
+  },
+  "E03-03": {
+   "status": "match",
+   "expected": {
+    "SKU-0018": 3
+   },
+   "counted": {
+    "SKU-0018": 3
+   },
+   "unconfirmed": 0
+  },
+  "E04-01": {
+   "status": "match",
+   "expected": {
+    "SKU-0039": 2
+   },
+   "counted": {
+    "SKU-0039": 2
+   },
+   "unconfirmed": 0
+  },
+  "E04-02": {
+   "status": "match",
+   "expected": {},
+   "counted": {},
+   "unconfirmed": 0
+  },
+  "E04-03": {
+   "status": "match",
+   "expected": {},
+   "counted": {},
+   "unconfirmed": 0
+  },
+  "E05-01": {
+   "status": "match",
+   "expected": {
+    "SKU-0020": 2
+   },
+   "counted": {
+    "SKU-0020": 2
+   },
+   "unconfirmed": 0
+  },
+  "E05-02": {
+   "status": "match",
+   "expected": {
+    "SKU-0021": 3
+   },
+   "counted": {
+    "SKU-0021": 3
+   },
+   "unconfirmed": 0
+  },
+  "E05-03": {
+   "status": "match",
+   "expected": {
+    "SKU-0038": 1
+   },
+   "counted": {
+    "SKU-0038": 1
+   },
+   "unconfirmed": 0
+  },
+  "F01-01": {
+   "status": "match",
+   "expected": {},
+   "counted": {},
+   "unconfirmed": 0
+  },
+  "F01-02": {
+   "status": "match",
+   "expected": {
+    "SKU-0018": 2
+   },
+   "counted": {
+    "SKU-0018": 2
+   },
+   "unconfirmed": 0
+  },
+  "F01-03": {
+   "status": "match",
+   "expected": {
+    "SKU-0018": 3
+   },
+   "counted": {
+    "SKU-0018": 3
+   },
+   "unconfirmed": 0
+  },
+  "F02-01": {
+   "status": "discrepancy",
+   "expected": {},
+   "counted": {
+    "SKU-0007": 1
+   },
+   "unconfirmed": 0
+  },
+  "F02-02": {
+   "status": "match",
+   "expected": {
+    "SKU-0012": 2
+   },
+   "counted": {
+    "SKU-0012": 2
+   },
+   "unconfirmed": 0
+  },
+  "F02-03": {
+   "status": "discrepancy",
+   "expected": {},
+   "counted": {
+    "SKU-0008": 1
+   },
+   "unconfirmed": 0
+  },
+  "F03-01": {
+   "status": "match",
+   "expected": {},
+   "counted": {},
+   "unconfirmed": 0
+  },
+  "F03-02": {
+   "status": "match",
+   "expected": {},
+   "counted": {},
+   "unconfirmed": 0
+  },
+  "F03-03": {
+   "status": "match",
+   "expected": {
+    "SKU-0006": 2
+   },
+   "counted": {
+    "SKU-0006": 2
+   },
+   "unconfirmed": 0
+  },
+  "F04-01": {
+   "status": "discrepancy",
+   "expected": {
+    "SKU-0039": 1
+   },
+   "counted": {
+    "SKU-0030": 1
+   },
+   "unconfirmed": 0
+  },
+  "F04-02": {
+   "status": "match",
+   "expected": {
+    "SKU-0006": 2
+   },
+   "counted": {
+    "SKU-0006": 2
+   },
+   "unconfirmed": 0
+  },
+  "F04-03": {
+   "status": "match",
+   "expected": {},
+   "counted": {},
+   "unconfirmed": 0
+  },
+  "F05-01": {
+   "status": "match",
+   "expected": {},
+   "counted": {},
+   "unconfirmed": 0
+  },
+  "F05-02": {
+   "status": "match",
+   "expected": {
+    "SKU-0007": 1
+   },
+   "counted": {
+    "SKU-0007": 1
+   },
+   "unconfirmed": 0
+  },
+  "F05-03": {
+   "status": "match",
+   "expected": {
+    "SKU-0005": 2
+   },
+   "counted": {
+    "SKU-0005": 2
+   },
+   "unconfirmed": 0
+  }
+ }
+}

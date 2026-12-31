@@ -1,0 +1,11 @@
+nights: 10: s101-20261231-093133, s102-20261231-100101, s103-20261231-102733, s104-20261231-105704, s105-20261231-112332, s106-20261231-114940, s107-20261231-121709, s108-20261231-124444, s109-20261231-134037, s110-20261231-131501
+coverage: 0.9111 to 0.9333
+tour sim time [s]: 635.47 to 666.37
+tour wall time [s]: 1481.62 to 1741.03
+RTF: 0.374 to 0.44
+goals reached per night: 49 to 49 of 49 to 49
+scans logged: 3182 to 3332; dropped: 1 to 9
+lost goal responses: 0
+PL1 at night start and end [W]: 15 to 131; foreign Gazebo samples: 0
+pallets (perception diagnostic, all nights): 1023 visible, 1023 counted right of 1023 counted; 20 hidden; per night recall 1.0 to 1.0, precision 1.0 to 1.0
+markers per night: read 86 to 90 of 90, counts 87 to 92, precision 0.9773 to 1.0
