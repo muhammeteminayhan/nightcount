@@ -24,6 +24,7 @@ setup(
     },
     entry_points={
         'console_scripts': [
+            'reconcile = nightcount_reconcile.reconcile_night:main',
         ],
     },
 )
