@@ -1,0 +1,29 @@
+Label read range, s001, marker 12 and the label of P0015 (SKU-0017) at A05-01 (floor level),
+robot camera lens and noise at three image sizes (range.json; run.txt has the tables).
+
+1. Reads are all-or-nothing per pose: every pose gave 10/10 or 0/10 frames, except two:
+   1640x1232 label at 0.5 m, 75 deg: 9/10; 1280x960 marker at 2.0 m, 75 deg: 2/10. The
+   camera noise (stddev 0.007) rarely moves a pose across the detectors' thresholds.
+
+2. At 75 deg, reads do not fall off monotonically with distance. 640x480 marker: read at 0.5
+   and 1.0 m, not at 0.75 m; 1280x960 marker: read at 0.75 m, not at 1.0-1.5 m, 2/10 at 2.0 m.
+   marker_75deg_0.75m_vs_1.0m_640x480.png shows the two 640x480 frames (crop of the image
+   centre, enlarged; left 0.75 m, right 1.0 m; rendered with look.py, whose paths point into
+   the session's scratchpad). At that angle the renderer's texture filtering smears the
+   pattern, and whether the detector still finds the quad varies with the pose. Treat 75 deg
+   as unreliable at every size; up to 60 deg the tables fall off monotonically.
+
+3. Thresholds, from the tables (px per cell = the horizontal size of one marker cell or one
+   QR module, computed from the pose, in run.txt in brackets):
+   - ArUco reads down to about 3 px per cell up to 45 deg (640x480 at 1.5 m, 45 deg: 3.1 px,
+     read; 1280x960 at 3.0 m, 45 deg: 3.1 px, read). At 60 deg it needs more: 1280x960 at
+     2.0 m, 60 deg (3.3 px) is not read, at 1.5 m (4.4 px) it is.
+   - zbar reads QR down to about 1.8-1.9 px per module (640x480 at 1.5 m, 0 deg: 1.8 px,
+     read; 1280x960 at 2.0 m, 45 deg: 1.9 px, read; 1640x1232 at 2.0 m, 60 deg: 1.8 px, read),
+     and not at 1.6-1.7 px.
+
+4. What a side-facing camera in the middle of an aisle needs: the near rack's labels are about
+   1.3 m away (half of 2.5 m, plus 0.05 m behind the rack front), and within the lens's
+   horizontal field of view (62.2 deg) a label is seen at up to 31 deg. 640x480 reads the QR
+   label head-on to 1.5 m and at 30 deg only to 1.25 m: no margin if the robot drives 0.2 m off
+   the middle. 1280x960 reads it to 2.0 m up to 45 deg.
