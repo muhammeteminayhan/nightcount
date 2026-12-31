@@ -1,0 +1,9 @@
+s105 occluders (id, hides, slot, x, y, size x, size y): [('O1', 'D02-01', 2, 5.6, 0.8, 1.2, 0.8), ('O2', 'D05-01', 1, 12.8333, 0.8, 1.2, 0.8)]
+  eastward: 38 scans, robot y from -0.43 to -0.23 m
+  westward: 38 scans, robot y from -0.46 to -0.27 m
+s101 occluders (id, hides, slot, x, y, size x, size y): [('O1', 'B05-01', 2, 13.7, -4.1, 1.2, 0.8), ('O2', 'D03-01', 1, 7.4333, 0.8, 1.2, 0.8)]
+  eastward: 36 scans, robot y from -0.17 to 0.00 m
+  westward: 37 scans, robot y from -0.23 to -0.07 m
+s105 C02-01 slot 2: covered True, seen 15, blocked 0, unchecked 0, reason None
+s105 C02-02 slot 2: covered False, seen 0, blocked 0, unchecked 0, reason not in view
+s105 C02-03 slot 2: covered False, seen 0, blocked 0, unchecked 0, reason not in view
