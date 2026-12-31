@@ -28,6 +28,7 @@ setup(
             'evaluate_perception = nightcount_eval.perception_eval:main',
             'score_reconcile = nightcount_eval.discrepancy_eval:main',
             'score_suite = nightcount_eval.suite_eval:main',
+            'plot_suite = nightcount_eval.plots:main',
         ],
     },
 )
