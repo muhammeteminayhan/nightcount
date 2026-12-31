@@ -21,6 +21,7 @@ wall:
 rack:
   bays: 5                 # bays per rack, along x
   bay_pitch: 2.7          # upright centre to upright centre (beam length for 3 pallets)
+  slots: 3                # pallet places per level of a bay, numbered from west to east
   depth: 1.1              # front face to back face of one rack
   flue: 0.2               # gap between two racks standing back to back
   upright_size: 0.1       # square section of an upright
