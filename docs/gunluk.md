@@ -490,3 +490,73 @@ Sonra kapı kanıtı ve senin onayın.
 
 ### Sırada ne var
 AMCL ile 10 waypoint'lik turun 3 kez arka arkaya koşusu (`tour`). İlk denemeyi 3 hedeften sonra durdurdum: AMCL'in düzeltmesi koridorda 0.9 m'ye kadar salınıyordu. Hareket gürültüsünü odometriye göre ayarlayıp baştan koşuyorum (gerekçe bir sonraki blokta). Ardından engelli waypoint koşusu (`blocked`), sonra kapı kanıtı.
+
+## 2026-12-31 — Faz 1, blok 5: AMCL'in hareket gürültüsü ve kapı koşuları
+
+### Ne yaptım
+- **İlk tur denemesi** (`results/phase1/tour-20261231-031806`), AMCL varsayılanlarıyla. Robot 3 hedefe ulaştı ve gerçekte her birinin en fazla 0.134 m yakınında durdu. Ama koşu boyunca çalışan salt-okur izleyici başka bir şey gösterdi: AMCL'in `map → odom` düzeltmesinin y'si −0.89 m ile +0.33 m arasında salınıyordu, sürüş sırasında konum hatası 0.278 m'ye çıktı. Denemeyi 3 hedeften sonra durdurdum; klasörü notuyla commit'te.
+- **AMCL'in hareket gürültüsünü odometriye göre ayarladım** (`a911018`):
+  - alpha1–4 = 0.001, 0.0004, 0.0004, 0.0025 (varsayılan hepsi 0.2);
+  - `max_beams` = 360, yani dönüşü olan her ışın kullanılıyor.
+- **Tur kapısı** (`tour-20261231-032546`): 3 tur × 10 hedef, 30/30 `reached`.
+  - Ground truth'a göre robot hiçbir hedeften 0.184 m'den uzakta durmadı.
+  - Konum hatası hedeflerde en fazla 0.060 m, sürüşte en fazla 0.085 m.
+  - 1 recovery oldu (1. tur, dock).
+- **Engelli waypoint** (`blocked-20261231-041633`): wp07 `unreachable` olarak raporlandı, sebebi "Nav2 aborted and the planner finds no path". Nav2 44.8 sim saniyesi uğraştı, sonra vazgeçti. Tur devam etti; wp08'e aisle 2 üzerinden 30 m'lik bir dolambaçla ulaşıldı.
+- **Kapı script'inde iki düzeltme:**
+  - "Yabancı Gazebo" kontrolü kendi bekleme komutumu yakalamıştı; o komutun satırında "ign gazebo" metni geçiyordu. Artık süreçler metne göre değil, çalıştırılabilir dosyalarına göre tanınıyor.
+  - Engelli koşunun ilk denemesinde (`blocked-20261231-040709`) Nav2'nin lifecycle manager'ı açılışı iptal etti ve script 7 dakika boşuna bekledi. Artık iptali görünce hemen duruyor ve ham satırları `run.txt`'ye kopyalıyor.
+
+### Neden böyle
+- **Kriter tutarken neden durdurdum.** İlk denemede robot hedeflere 0.134 m yakındı, yani 0.3 m'lik kriter tutuyordu. Ama sürüşteki 0.278 m'lik hata rastgele bir yürüyüşün o anki değeriydi. Kaç turda bir 0.3 m'yi aşacağı şansa kalmıştı. Sebep de ölçülmüştü: varsayılan gürültü, odometrinin ölçülen hatasının yüzlerce katı. Şansla geçen bir kapı kanıt sayılmaz. Kriteri değiştirmedim; 0.3 m, koşulardan önce `51c6012`'de sabitlenmişti. Sistemi düzeltip baştan koştum. Durdurulan deneme de commit'te; seçip gizlemiyorum.
+- **Alternatifler.**
+  - (a) Varsayılanla devam: kapının geçip geçmemesi şansa kalırdı.
+  - (b) AMCL'i kapatıp yalnız odometriyle sürmek: bu simülasyonda çalışırdı ama lokalizasyonu hiç test etmeyen bir kapı olurdu.
+  - (c) alpha'ları ölçülen odometri hatasından türetmek: seçtiğim yol.
+
+  Gürültü hâlâ odometrinin hatasından büyük; parçacıkların gerçeği kapsaması için öyle olmalı. Ama 27 noktalık bir taramanın bir arada tutabileceği kadar küçük.
+- **Dock'taki recovery'yi neden düzeltmedim.** Sebebini buldum ve kaynakla doğruladım (navigation2 humble, `regulated_pure_pursuit_controller.cpp`). RPP, hedefin yönüne dönme kararını carrot'un 0.15 m'den yakın olup olmamasına göre veriyor. Bu kararı her kontrol döngüsünde yeniden veriyor, hiçbir yere kilitlemiyor. Robot da her hedefte tam bu sınırda, 0.14–0.15 m'de duruyor. Dock'ta yarım tur dönerken tahmin sınırın iki yanına geçip geldi ve kontrolcü iki yön arasında gidip geldi.
+
+  Düzeltmenin iki yolu var: Humble'daki `PoseProgressChecker` ya da RPP ayarı. İkisi de config'i değiştirir ve kapının baştan koşulmasını gerektirir. Hedef yine `reached` oldu. Bu Faz 4'ün işi: viewpoint'ler, recovery ve timeout mantığı orada tasarlanacak. Dokümanın Limitations bölümüne yazdım.
+- **Açılış hatasında neden otomatik tekrar yok.** Açılış iptal olursa script duruyor ve deneme kendi klasöründe kalıyor; tekrar elle yapılıyor. Otomatik tekrar, kaç açılışın düştüğünü gizlerdi. 9 kapı koşusundan 2'sinde açılış düştü, bu sayının görünür kalması gerekiyor.
+- **Kayıt kararları** (onay beklemeden önerilen seçeneği uyguladığım kararlar; gece kuralı):
+  - AMCL ayarı ve ilk denemenin durdurulması;
+  - recovery'nin Faz 4'e bırakılması;
+  - kapı script'indeki iki düzeltme.
+
+### Yeni kavram
+**Particle filter (AMCL).** AMCL robotun pozunu tek bir tahminle değil, binlerce parçacıkla taşır; her parçacık bir poz hipotezi. Her filtre adımında iki iş var:
+1. **Motion update:** her parçacık odometrinin söylediği kadar hareket ettirilir ve üstüne alpha'larla ölçeklenen rastgele gürültü eklenir.
+2. **Sensor update:** her parçacık, LiDAR taraması o pozdan bakıldığında haritaya ne kadar iyi oturuyorsa o kadar ağırlık alır. Sonra parçacıklar ağırlıklarına göre yeniden örneklenir (resampling).
+
+Gürültü, odometrinin gerçek hatasını kapsayacak kadar büyük olmalı. Ama sensörün getirdiği bilgiden büyükse bulut her adımda dağılır ve az noktalı bir tarama onu geri toplayamaz. O zaman tahmin rastgele yürür; ilk denemede görülen tam buydu.
+
+**Lifecycle bringup ve kaybolan servis cevabı.** Nav2'nin node'ları lifecycle node'dur. Lifecycle manager onları sırayla configure ve activate eder; her adımda `get_state`/`change_state` servisleriyle konuşur. Humble'ın DDS katmanı, açılışta servis sunucusu istemcinin cevap kanalını henüz keşfetmemişse (discovery) cevabı gönderemeyip atabiliyor: log'daki "failed to send response ... (timeout)" satırı bu. İstemci 2 saniye bekleyip vazgeçiyor, manager da bütün açılışı iptal ediyor ("Aborting bringup"). Hata node'un kendisinde değil, keşif zamanlamasında.
+
+### Sırada ne var
+Faz 1 kapı özeti, hemen aşağıda. Ardından Faz 2: senaryo üreteci, ArUco ve QR etiketleri, ground truth ve mock ERP DB.
+
+## 2026-12-31 — Faz 1 kapı özeti
+
+**Kapı kriterleri ve kanıtları** (ayrıntı ve bütün denemeler: `docs/01-navigation.md`):
+
+| Kriter | Koşu, `results/phase1/` | Sonuç |
+|---|---|---|
+| 10 waypoint'lik tur, arka arkaya 3 kez hatasız | `tour-20261231-032546` (commit `a911018`) | 30/30 `reached`; hatasız turlar: 1, 2, 3 |
+| Ek kriter: robot gerçekte her hedefin 0.3 m yakınında | aynı | en fazla 0.184 m; turlar 1, 2, 3 |
+| Engelli waypoint "ulaşılamadı" olarak raporlanıyor | `blocked-20261231-041633` (commit `d32c515`) | wp07: `unreachable`, "Nav2 aborted and the planner finds no path"; diğer 9 hedef `reached` |
+| Harita, Nav2 parametreleri ve kapı çıktıları belgelenmiş | `docs/01-navigation.md`, `maps/example_warehouse.*` | var |
+
+`python3 scripts/summarize_tour.py results/phase1/tour-20261231-032546/tour.json` çıktısından:
+```
+- goals: 30 (reached 30); laps without failure: [1, 2, 3] of 3
+- true distance from the goal when reached (ground truth): mean 0.161 m, max 0.184 m (30 goals)
+- laps without failure and truly within 0.3 m of every goal: [1, 2, 3] of 3
+```
+
+**En önemli 3 öğrenim:**
+1. **"Ulaştım" robotun kendi inancı.** İlk haritalama koşusu kendi gözünde 7/7 başarılıydı, gerçekte hedeflerden 1.92 m uzaktaydı. Simülasyonun en büyük gücü ground truth: her katmanı (sensör, odometri, SLAM, AMCL) gerçeğe karşı ayrı ayrı ölçebiliyorsun. Kapıya "gerçekte 0.3 m" kriterini bu yüzden ekledim.
+2. **Varsayılanlar başka bir robotu varsayar.** slam_toolbox'ın scan matcher'ı, AMCL'in alpha'ları, Nav2'nin inflation'ı başka bir robot ve ortam için ayarlı. Doğru değer ölçülen hatadan çıkıyor: önce odometrinin hatasını ölçtüm, AMCL'in gürültüsünü ona göre boyutlandırdım. Boş bir koridordaki 27 nokta ise bir scan matcher'a yetmiyor.
+3. **Başarısızlık bir sonuçtur, gizlenen bir hata değil.** Humble'da `NavigateToPose`'un sonucu boş geliyor; "neden olmadı"yı sarmalayıcı kendisi çıkarıyor (planner sorgusu, son poz). NavFn'in toleransı 0, çünkü aksi halde engelli hedef en yakın boş hücreye kaydırılır ve "başarılı" sayılırdı. Altyapı hatası (kayıp servis, saat yok) ise bir sonuç değil, istisna (exception).
+
+**Birini daha derin anlatayım mı?** (Sabah cevabını bekliyorum. Gece kuralı gereği Faz 2'ye beklemeden geçiyorum; main'e merge yok.)
