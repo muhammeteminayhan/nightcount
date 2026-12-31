@@ -16,6 +16,10 @@
 # Writes results/phase4/<scenario>-<time>/ (committed, failures included); with extra survey
 # arguments it is a smoke test and writes to log/phase4/smoke-<scenario>-<time>/ instead.
 # Crops and launch logs go to log/phase4/<same name>/ (not committed).
+# The whole script is one { ... exit; } block: bash reads it all before running any of it, so an
+# edit to this file while a gate runs cannot change the running copy (bash otherwise reads a
+# script as it goes, and an edit made during a run once restarted the survey half-way).
+{
 set -uo pipefail
 [ "${NIGHTCOUNT_ENV:-}" = 1 ] || { echo "run inside scripts/shell.sh" >&2; exit 2; }
 ROOT="$NIGHTCOUNT_ROOT"
@@ -87,3 +91,4 @@ ros2 run nightcount_eval evaluate_perception "$LOGS/perception" --scenario "$SCE
   --racks A B C D E F --max-distance 2.5 --out "$OUT/perception.json" 2>&1 | tee -a "$OUT/run.txt"
 [ "${PIPESTATUS[0]}" = 0 ] || status=1
 exit "$status"
+}
