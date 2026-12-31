@@ -175,4 +175,30 @@ scripts/shell.sh ros2 run nightcount_mission coverage_report results/phase4/<run
 
 ## Limitations
 
-LIMITATIONS_PLACEHOLDER
+- **The line-of-sight check is 2D.** The LiDAR cannot tell a forklift from a 1 m stack of empty
+  pallets, so anything crossing its plane hides all three levels behind it. The upper levels
+  behind the occluders are reported not surveyed although the cameras see over them (in the first
+  smoke test perception read P0063, above O2, in a slot reported `view blocked`). The rule
+  handed to Phase 5: a pallet that was read counts, whatever the coverage says; coverage is
+  what a claim of absence needs. A depth camera on the mast would give the check its third
+  dimension.
+- **Coverage counts scans, not viewpoints.** A robot standing still in front of a slot (while
+  the planner is asked, or while it turns) adds a view every 0.2 s of sim time. Three scans is a
+  low bar; it says the cameras looked, not that they looked from different places.
+- **Coverage does not model the image.** Motion blur, lighting, dirt and damaged labels are not
+  simulated (CLAUDE.md §1), so "in view" means geometrically in view.
+- **A blockage is judged one bay at a time.** The survey stops at the bay boundary before a
+  blockage and the recovery restarts at the first boundary after it, so the stretch between a
+  blockage and the next boundary is seen only as far as the cameras reach from there.
+- **One recovery per run.** A run that is blocked again during its recovery is not tried a third
+  time; what stays undriven is reported, not retried.
+- **A blockage is seen only within the LiDAR's range.** The planner knows of a night obstacle
+  once the LiDAR has seen it (3.5 m). An obstacle farther away when a step is checked passes the
+  check; the robot then fails to reach the waypoint, which stops the run in the same way, only
+  later.
+- **The GPU LiDAR drops faces** (§4.3). Scans with an empty camera-side face are left unchecked,
+  which costs coverage if they bunch up in one place; with `inf_is_valid` they also wipe night
+  obstacles from the obstacle layer for a moment.
+- **Simulation artefacts.** The marker plates show their code on both faces (Phase 3); coverage
+  does not depend on perception, so this does not change it, and the 2.5 m counting rule keeps
+  reads from behind out of the counts. To be fixed in the scene generator before Phase 5.
