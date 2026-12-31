@@ -26,13 +26,17 @@ def curve(sweep, path, xlabel, title, frozen=None, frozen_label=None):
     xs = [x for x, _ in items]
     fig, ax = plt.subplots(figsize=(7.2, 4.2), dpi=150)
     fig.patch.set_facecolor(SURFACE)
+    ends = {}
     for metric, color in SERIES.items():
         points = [(x, v['overall'][metric]) for x, v in items
                   if v['overall'][metric] is not None]
         ax.plot(*zip(*points), color=color, linewidth=1.0, marker='o', markersize=4.5,
                 markeredgecolor=SURFACE, markeredgewidth=0.8, label=metric, zorder=3)
-        x, y = points[-1]
-        ax.annotate(metric, (x, y), xytext=(6, 0), textcoords='offset points', va='center',
+        ends[metric] = points[-1]
+    (low, (xl, yl)), (high, (xh, yh)) = sorted(ends.items(), key=lambda e: e[1][1])
+    apart = 6 if yh - yl < 0.06 else 0   # end labels closer than this would overlap
+    for metric, (x, y), dy in ((low, (xl, yl), -apart), (high, (xh, yh), apart)):
+        ax.annotate(metric, (x, y), xytext=(6, dy), textcoords='offset points', va='center',
                     color=TEXT, fontsize=9)
     if frozen is not None:
         ax.axvline(frozen, color=SECONDARY, linewidth=0.8, linestyle=(0, (3, 3)), zorder=1)
