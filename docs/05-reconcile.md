@@ -226,5 +226,5 @@ Two cases in s001_blocked show the rules at work:
 | 0.1 to 0.8 m | 16 / 0 / 0 | nothing |
 | 1.0 m | 12 / 53 / 4 | neighbours of one SKU, 0.87 m apart, merged: 49 false `missing`, both traps sprung |
 
-The frozen 0.3 m sits inside the plateau. This is one curve from two nights, chosen on
-before; the suite's curve is the one that counts.
+The frozen 0.3 m sits inside the plateau. This curve comes from the two development nights;
+the suite's curve is the one that counts.
