@@ -25,6 +25,7 @@ setup(
     entry_points={
         'console_scripts': [
             'generate_scenario = nightcount_eval.generate_scenario:main',
+            'evaluate_perception = nightcount_eval.perception_eval:main',
         ],
     },
 )
