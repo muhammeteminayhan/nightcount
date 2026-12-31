@@ -46,8 +46,9 @@ for t in "/clock rosgraph_msgs/msg/Clock clock" "/odom nav_msgs/msg/Odometry hea
   first $t || failed=1
 done
 clock() {
+  # echo may print 'A message was lost!!!' before the message: keep the first plain number
   timeout 30 ros2 topic echo --once --field clock.sec /clock rosgraph_msgs/msg/Clock 2> /dev/null |
-    head -1
+    grep -m1 -E '^[0-9]+$'
 }
 a=$(clock); timeout 20 tail -f /dev/null; b=$(clock)
 if [ -n "$a" ] && [ -n "$b" ] && [ "$b" -gt "$a" ]; then
