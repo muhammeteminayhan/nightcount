@@ -1,0 +1,22 @@
+Notes on this run, written after it ended (04:40).
+
+1. wp07_aisle1_mid, behind the blocker, ended 'unreachable' (tour.json): Nav2 aborted and the
+   wrapper's own planner query from where the robot stopped found no path either. Raw launch log:
+[bt_navigator-15] [INFO] [1798680167.997658655] [bt_navigator]: Begin navigating from current location (0.02, -4.76) to (8.30, -4.90)
+[planner_server-13] [WARN] [1798680196.850827056] [planner_server]: GridBased: failed to create plan with tolerance 0.00.
+[planner_server-13] [WARN] [1798680196.851138024] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (8.30, -4.90)
+[planner_server-13] [WARN] [1798680196.851218237] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+   ... 'failed to create plan with tolerance 0.00' 14 times while Nav2 tried, then:
+[bt_navigator-15] [ERROR] [1798680247.478786671] [bt_navigator]: Goal failed
+   The 15th 'failed to create plan' line, right after this one, is the wrapper's own query.
+   The robot gave up 2.85 m (ground truth) before the goal, 44.8 s of sim time after the goal
+   was sent, with 15 recoveries counted by the behavior tree; the box's near face is 0.1 m
+   before the goal. The tour went on: wp08, at the far end of the blocked aisle, was reached
+   by a 30.0 m detour through aisle 2.
+
+2. wp02_east_aisle2 has no localization error or true distance: no ground-truth message lay
+   within 0.05 s of the robot's pose stamp when it was read, and tour.py records none rather
+   than pair poses from different times.
+
+3. At the end several nodes and Gazebo did not exit within 5 s of SIGINT; ros2 launch and then
+   run_group.sh escalated to SIGTERM and SIGKILL (run.txt, launch.log). No process was left.

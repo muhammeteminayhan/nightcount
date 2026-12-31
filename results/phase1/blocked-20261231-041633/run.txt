@@ -1,0 +1,15 @@
+04:16:33 phase1_gate blocked: commit d32c515; route phase1_tour.yaml, 1 lap(s); logs /home/eminayhan/nightcount/log/phase1/blocked-20261231-041633
+04:16:34 start: PL1 69 W, load 0.88 2.68 4.79
+04:16:47 /bt_navigator active
+04:16:51 /amcl active
+04:16:52 layout map in the global costmap, check: ok (ends 100, 100; minimum 8)
+04:16:53 blocker spawned: box 1.0 x 2.4 x 1.0 m centred at (8.7, -4.9), near face x = 8.2
+04:16:53 tour started
+04:30:51 tour exit status 0
+04:30:52 RTF while driving: window RTF  : 0.370
+04:30:52 run_group: SIGINT to process group 41535
+04:31:03 run_group: SIGTERM to process group 41535
+04:31:14 run_group: SIGKILL to process group 41535
+04:31:15 run_group: group 41535 stopped, no nightcount Gazebo left
+04:31:15 foreign Gazebo samples during the run: 0
+04:31:15 end: PL1 11 W, load 5.48 7.59 6.85
