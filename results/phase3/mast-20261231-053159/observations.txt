@@ -1,0 +1,27 @@
+Camera mast check, s001 world, headless (run.txt). The attempt before it,
+mast-20261231-052520, stopped on two bugs in check_mast.sh: `ros2 topic echo --once /clock`
+without a message type fails at once while /clock does not exist yet, and a bare `wait` then
+waited for the tee of run.txt, forever. Both fixed; this run is the first measurement.
+
+1. Real-time factor over a 30 s window, 15 s after /clock, both windows starting at PL1 140 W:
+   0.943 without the mast, 0.847 with it (3 cameras 1280 x 960 at 5 Hz). Both windows ended at
+   PL1 24 W, but the RTF per 5 s held steady within each, so the lowered limit had not taken
+   effect yet; in Phase 1's tour it did, a minute in (RTF per 5 s fell to 0.17). Between the
+   two runs the script waited 4.5 min for PL1 to return to 140 W.
+
+2. Each mast camera: header stamps exactly 200 ms apart (5 Hz in sim time), 100 % delivered to
+   a reliable subscriber, arriving at 4.1-4.25 Hz of wall time at this RTF.
+
+3. TF base_footprint -> mast_camera_N_optical_frame: translation (-0.064, 0.020, z) with
+   z = 0.300, 1.440, 2.640 m; rotation RPY (-1.571, 0, 0), i.e. the optical z axis (viewing
+   direction) along base_footprint +y (the robot's left) and the optical x axis along +x.
+   camera_info: 1280 x 960, fx = fy = 1060.94 px, cx 640, cy 480.
+
+4. Robot moved to (8.3, -4.9), the middle of aisle 1, facing east (frames_east/): camera 1
+   read marker 21 (B03-01) and SKU-0036 (P0033, B03-01 slot 2); camera 2 marker 22 (B03-02)
+   and SKU-0037 (P0034, B03-02 slot 2); camera 3 marker 23 (B03-03), a level with no pallet.
+   P0035 (B03-02 slot 3, label at x 9.17) was not in view: at the rack face camera 2 sees
+   x 7.46-9.01 (camera at x 8.236, half-width 1.28 m x tan 31.1 deg). Facing west
+   (frames_west/): marker 6 (A03-01) and SKU-0035 (P0009, the only pallet in bay A03), marker 7
+   (A03-02), marker 8 (A03-03). Every camera read its own level's marker and labels, and
+   nothing of another level. Frames are saved at half size.

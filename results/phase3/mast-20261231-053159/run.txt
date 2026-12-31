@@ -1,0 +1,76 @@
+[05:31:59] check_mast: commit 79ab4c9 + uncommitted changes; scenario generated/scenarios/s001
+[05:31:59] before mast:=false: PL1 140 W, load 0.94 0.62 0.75
+[05:32:17] mast:=false, real-time factor over 30 s:
+messages    : 28273 in a 30 s window
+sim time    : 11.528 -> 39.800 s
+real time   : 16.814 -> 46.807 s
+window RTF  : 0.943
+instant RTF : min 0.272  median 1.000  mean 0.960  max 1.097
+RTF per 5 s : 0.94 0.95 0.95 0.94 0.94 0.94
+stalls      : 0 steps took >= 50 ms of real time, 0.0 s in total
+worst       : 
+[05:32:47] after the RTF window: PL1 24 W, load 1.30 0.77 0.80
+run_group: SIGINT to process group 59662
+run_group: group 59662 stopped, no nightcount Gazebo left
+[05:37:23] before mast:=true: PL1 140 W, load 0.30 0.50 0.68
+[05:37:40] mast:=true, real-time factor over 30 s:
+messages    : 25412 in a 30 s window
+sim time    : 10.706 -> 36.117 s
+real time   : 16.825 -> 46.823 s
+window RTF  : 0.847
+instant RTF : min 0.155  median 1.000  mean 0.924  max 1.095
+RTF per 5 s : 0.87 0.84 0.83 0.85 0.84 0.86
+stalls      : 3 steps took >= 50 ms of real time, 0.2 s in total
+worst       : 55 ms at +22.4 s, 54 ms at +14.5 s, 52 ms at +18.1 s
+[05:38:11] after the RTF window: PL1 24 W, load 0.78 0.60 0.71
+[05:38:11] mast_camera_1: rate and TF
+topic        : /mast_camera_1/image_raw  (reliable, depth 5, 10 s)
+received     : 43 messages, arrival rate 4.25 Hz
+stamp gaps   : min 200.0  median 200.0  max 200.0 ms  (expected 200.0 ms)
+missing      : 0 messages between the first and last received (100.0% delivered)
+arrival gaps : min 207.3  median 234.1  max 287.5 ms
+- Translation: [-0.064, 0.020, 0.300]
+- Rotation: in RPY (radian) [-1.571, 0.000, 0.000]
+    frame_id: mast_camera_1_optical_frame
+  height: 960
+  width: 1280
+  k: 1060.9398651123047 0.0 640.0 0.0 1060.9398651123047 480.0 0.0 0.0 1.0
+[05:38:25] mast_camera_2: rate and TF
+topic        : /mast_camera_2/image_raw  (reliable, depth 5, 10 s)
+received     : 43 messages, arrival rate 4.22 Hz
+stamp gaps   : min 200.0  median 200.0  max 200.0 ms  (expected 200.0 ms)
+missing      : 0 messages between the first and last received (100.0% delivered)
+arrival gaps : min 195.4  median 238.0  max 275.3 ms
+- Translation: [-0.064, 0.020, 1.440]
+- Rotation: in RPY (radian) [-1.571, 0.000, 0.000]
+    frame_id: mast_camera_2_optical_frame
+  height: 960
+  width: 1280
+  k: 1060.9398651123047 0.0 640.0 0.0 1060.9398651123047 480.0 0.0 0.0 1.0
+[05:38:40] mast_camera_3: rate and TF
+topic        : /mast_camera_3/image_raw  (reliable, depth 5, 10 s)
+received     : 41 messages, arrival rate 4.11 Hz
+stamp gaps   : min 200.0  median 200.0  max 200.0 ms  (expected 200.0 ms)
+missing      : 0 messages between the first and last received (100.0% delivered)
+arrival gaps : min 207.2  median 240.0  max 299.8 ms
+- Translation: [-0.064, 0.020, 2.640]
+- Rotation: in RPY (radian) [-1.571, 0.000, 0.000]
+    frame_id: mast_camera_3_optical_frame
+  height: 960
+  width: 1280
+  k: 1060.9398651123047 0.0 640.0 0.0 1060.9398651123047 480.0 0.0 0.0 1.0
+[05:38:54] robot moved into aisle 1 (x 8.3, y -4.9), facing east: its left is rack B
+data: true
+
+mast_camera_1 (0.3 m, frame mast_camera_1_optical_frame, 1280 x 960): read 2: marker 21 (B03-01), QR SKU-0036
+mast_camera_2 (1.44 m, frame mast_camera_2_optical_frame, 1280 x 960): read 2: marker 22 (B03-02), QR SKU-0037
+mast_camera_3 (2.64 m, frame mast_camera_3_optical_frame, 1280 x 960): read 1: marker 23 (B03-03)
+[05:39:07] robot turned to face west: its left is rack A
+data: true
+
+mast_camera_1 (0.3 m, frame mast_camera_1_optical_frame, 1280 x 960): read 2: marker 6 (A03-01), QR SKU-0035
+mast_camera_2 (1.44 m, frame mast_camera_2_optical_frame, 1280 x 960): read 1: marker 7 (A03-02)
+mast_camera_3 (2.64 m, frame mast_camera_3_optical_frame, 1280 x 960): read 1: marker 8 (A03-03)
+run_group: SIGINT to process group 60826
+run_group: group 60826 stopped, no nightcount Gazebo left
+[05:39:26] done; simulators left: 0
