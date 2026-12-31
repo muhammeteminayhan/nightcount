@@ -560,3 +560,112 @@ Faz 1 kapı özeti, hemen aşağıda. Ardından Faz 2: senaryo üreteci, ArUco v
 3. **Başarısızlık bir sonuçtur, gizlenen bir hata değil.** Humble'da `NavigateToPose`'un sonucu boş geliyor; "neden olmadı"yı sarmalayıcı kendisi çıkarıyor (planner sorgusu, son poz). NavFn'in toleransı 0, çünkü aksi halde engelli hedef en yakın boş hücreye kaydırılır ve "başarılı" sayılırdı. Altyapı hatası (kayıp servis, saat yok) ise bir sonuç değil, istisna (exception).
 
 **Birini daha derin anlatayım mı?** (Sabah cevabını bekliyorum. Gece kuralı gereği Faz 2'ye beklemeden geçiyorum; main'e merge yok.)
+
+## 2026-12-31 — Faz 2, blok 1: Senaryo envanteri, cevap anahtarı ve iki veritabanı
+
+### Ne yaptım
+- `phase-2-scenarios` dalını Faz 1'in son commit'inden (`6bc003e`) açtım. main'e merge yok.
+- **`nightcount_eval/scenario.py`** (`4f26361`) bir seed'den ERP stoğunu, dünyadaki paletleri ve enjekte edilen farkları üretiyor:
+  - Önce ERP doluyor: her göz `fill` olasılıkla dolu, tek SKU, 1–3 palet.
+  - Dünya ERP'nin birebir kopyası olarak başlıyor.
+  - Sonra beş fark tipi sabit bir sırayla yalnız dünyaya uygulanıyor ve her biri cevap anahtarına yazılıyor.
+- **`inventory_db.py`** (`408f891`) iki veritabanı yazıyor:
+  - `erp.db`: şirketin inandığı stok.
+  - `truth.db`: gerçekte olan, artı cevap anahtarı.
+  - `6d3e4ea`'da cevap anahtarının her satırına `pallet_id` ekledim.
+- **Testler:**
+  - 10 seed'in her birinde "dünya eksi ERP" tam olarak cevap anahtarının söylediği kadar; ne eksik ne fazla.
+  - Aynı seed aynı envanteri veriyor; aynı envanter de bayt bayt aynı DB dosyalarını.
+
+### Neden böyle
+- **Neden önce ERP, sonra dünyayı bozmak.** Tersi de aynı farkı üretirdi: önce dünyayı kurup ERP'yi bozmak. Ama CLAUDE.md'deki anlam bu değil: ground truth dünyada fiilen olan, ERP sistemin sandığı. Gerçekte de hata rafta olur. Biri paleti yanlış göze koyar, ERP'nin kaydı eskide kalır. ERP'yi önce sabitlemenin bir faydası daha var: "ERP'de listeli" koşulu isteyen dört tip (missing, wrong_sku, misplaced, occluded) için palet havuzu net tanımlanıyor.
+- **Göz başına en fazla bir fark.** Aynı gözde iki fark üst üste binerse beklenen sonuç belirsizleşir; örneğin missing + wrong_sku. O zaman Faz 5'te bir bulgunun hangi farka ait olduğu tartışmalı olur. Gerçekçilikten biraz ödün veriyor ama ölçümün temizliği daha değerli. Limitations'a yazdım.
+- **Yer yetmezse hata veriyor, eksik enjekte etmiyor.** İstenen sayıda fark enjekte edilemiyorsa üreteç `ValueError` veriyor. Sessizce daha az enjekte etseydi "40 farkın 37'sini bulduk" cümlesi yalan olurdu.
+- **QR'da yalnız SKU var, palet kimliği yok.** Her paletin QR'ı yalnız SKU'yu taşıyor. Benzersiz bir palet kimliği koysaydım dedup bedava olurdu: aynı kimlik iki kez görülürse tek palettir. CLAUDE.md'nin 1 numaralı zor problemi dedup'ı pozisyon + SKU ile yapmak. Etiketi gerçek bir SKU etiketi gibi tuttum ki problem gerçek kalsın.
+- **`pallet_id` neden sonradan.** Cevap anahtarındaki `detail` serbest metindi ("P0101 stands in D04-03 instead"), testlerim de palet kimliğini bu metinden ayrıştırıyordu. Faz 5'in metriklerini metin ayrıştırmaya bağlamak kırılgan olurdu. `pallet_id` sütunu varken `pallets` tablosuna bir join yetiyor: yanlış gözdeki palet nerede, yanlış SKU'lu palet ne taşıyor, görünüyor mu. Değişiklikten sonra kapıyı baştan koştum.
+
+### Sırada ne var
+Dünya: etiket dokuları, palet ve okluder modelleri, sahne yazıcısı.
+
+## 2026-12-31 — Faz 2, blok 2: Etiketler, sahne ve render kontrolü
+
+### Ne yaptım
+- **Etiket spike'ı** (`results/phase2/label-spike-20261231-043702`). İnce bir kutunun yüzüne PNG doku (`albedo_map`) koydum ve headless Gazebo'da bir kameraya baktırdım. QR her koşulda okundu. ArUco ise yalnız sahneye ambient ışık eklenince okundu.
+- **`nightcount_sim/labels.py`.** Her göz için bir ArUco (`DICT_4X4_100`, id = gözün sırası, 0–89), her SKU için bir QR. İkisinde de beyaz sessiz bölge (quiet zone) dokunun parçası.
+- **`nightcount_sim/scene.py`** (`bb1598d`) dünyaya şunları yerleştiriyor:
+  - işaretçiler: üst katlarda kirişin ön yüzünde, zemin katta LiDAR düzleminin altında kalan bir plaka;
+  - göz başına 3 slotlu paletler ve QR etiketleri;
+  - okluderler: koridorda bırakılmış boş palet yığınları.
+
+  `world_sdf()` artık bir `<scene>` öğesi ve ek modeller alıyor. Temel `warehouse.sdf` değişmedi (`generate_warehouse --check`: ok).
+- **`generate_scenario` CLI'si** (`602a3f0`). Tek bir YAML'dan `world.sdf`, dokular, `erp.db`, `truth.db` ve `manifest.json` üretiyor; manifest her dosyanın SHA-256'sını tutuyor. İki senaryo dosyası ekledim:
+  - `scenarios/s001.yaml`: her tipten 2 fark;
+  - `scenarios/occluded.yaml`: yalnız 4 gizli palet.
+- **`scripts/check_scene_labels.py`** (`7aa654e`). Verilen her gözün önüne bir test kamerası koyuyor ve dünyayı headless render ediyor. Okunan her kodu, truth.db'deki pozun piksele izdüşümüyle eşleştiriyor.
+- **Testler.** `colcon test` (nightcount_sim ve nightcount_eval, lint dahil): nightcount_sim 36 sonuç, nightcount_eval 44 sonuç. 0 hata, 0 başarısız; 1 atlanan, şablonun copyright testi.
+
+### Neden böyle
+- **Ambient ışık mı, başka bir şey mi.** Spike'ta güneş ışığıyla etiketin beyazı 167'de kaldı, arka plan 218'di. ArUco'nun adaptive threshold'u sessiz bölgeyi bölüp işaretçiyi reddetti. Üç seçenek vardı:
+  - (a) Etiketi emissive, yani kendi ışığını yayan yapmak. Gerçek dışı olurdu: ışıktan bağımsız bir etiket Faz 3'ün menzil ölçümünü iyimser yapar.
+  - (b) Güneşin yönünü etiketlere göre ayarlamak. Raflar iki yöne bakıyor; biri hep gölgede kalırdı.
+  - (c) Sahneye ambient ışık eklemek. Depo tavan aydınlatmasına en yakın basit model bu; onu seçtim.
+- **Zemin işaretçisi neden 0.105 m'nin altında.** Faz 1'in AMCL haritası boş depoda, yaklaşık 0.13 m'deki LiDAR düzleminde çıkarıldı. Bu düzleme giren her yeni nesne haritayla çelişir; işaretçiyi düzlemin altında tuttum. Palet tabanları (0.144 m) ve okluderler ise düzleme giriyor. Bu kaçınılmaz ve gerçekçi; etkisi Faz 4'te ölçülecek.
+- **Render kontrolü neden robotun kamerasıyla değil.** Faz 2'nin sorusu "dünya doğru mu": etiketler okunabiliyor mu, doğru yöne bakıyor mu, truth.db'nin dediği yerde mi. Robotun kamerasıyla bakarsam bu soruyu "robot neyi görebiliyor" sorusuyla karıştırırım; o soru Faz 3'ün ilk ölçümü. Test kamerası 1920 × 1080 ve koridorun ortasında duruyor. Böylece bir okuma hatası kameraya değil, dünyaya işaret ediyor.
+- **Okunan her kod truth.db'ye karşı eşleşmeli.** Yalnız "beklenen kod okundu mu" diye bakmak yetmezdi, çünkü yanlış yere yerleşmiş bir etiket de okunurdu. Her okuma, pozun izdüşümüne 25 px içinde eşleşmek zorunda. Böylece truth.db'deki pozların render'la tutarlı olduğu da kanıtlanıyor: en kötü sapma 1.2 px.
+- **Üretilen dosyalar git'e girmiyor, manifest giriyor.** Bir senaryo 122 doku ve iki DB'den oluşuyor (manifest'teki sayım) ve her zaman yeniden üretilebilir; `generated/` bu yüzden ignore'da. Kanıt olarak manifest yetiyor: her dosyanın SHA-256'sı orada.
+- **Kayıt kararları** (gece kuralı: onay beklemeden önerilen seçeneği uyguladım):
+  - ambient ışık;
+  - zemin işaretçisinin yeri;
+  - yalnız SKU taşıyan QR;
+  - göz başına tek fark;
+  - okluderin boyutu: 1.2 × 0.8 × 1.0 m, koridorda 1.65 m boşluk bırakıyor;
+  - `visible` tanımı;
+  - test kamerası;
+  - cevap anahtarına `pallet_id`.
+
+### Yeni kavram
+**Fiducial marker (ArUco).** Bir sözlükten (dictionary) seçilmiş, siyah çerçeveli, kare bir bit deseni. Dedektör görüntüyü adaptive threshold ile siyah-beyaza ayırır ve dörtgen konturlar arar. Her adayın içini hücrelere bölüp bitleri okur, sonra sözlükteki desenlerle karşılaştırır. Sözlükteki desenler birbirinden en az belirli sayıda bitle ayrılır; bu yüzden birkaç bitlik bir okuma hatası düzeltilebilir ya da reddedilir. `DICT_4X4_100`: 4×4 bit ve 100 desen. Aynı etiket boyutunda en büyük hücreler bununla elde edilir, yani en uzaktan okunabilen sözlük bu. Çerçevenin dışındaki beyaz sessiz bölge şart, çünkü dedektör dörtgeni o kontrastla buluyor.
+
+**Pinhole kamera modeli.** Kamera, uzaydaki bir noktayı tek bir merkezden geçen ışınla görüntü düzlemine düşürür:
+- u = cx − f·(yanal / derinlik), v = cy − f·(yükseklik / derinlik);
+- piksel cinsinden odak uzaklığı f = (genişlik / 2) / tan(HFOV / 2); 1920 px ve 1.6 rad için f ≈ 932 px.
+
+Render kontrolü, truth.db'deki her etiketin görüntüde hangi pikselde olması gerektiğini böyle hesaplıyor. Faz 3'te aynı model ters yönde kullanılacak: etiketin pikselleri ve bilinen boyutundan, kameraya göre pozu (`solvePnP`). Oradan da `tf2` ile map frame'deki yeri.
+
+### Sırada ne var
+Faz 2 kapı özeti, hemen aşağıda. Ardından Faz 3; ilk iş robotun kamerasıyla tespit menzilini ölçmek.
+
+## 2026-12-31 — Faz 2 kapı özeti
+
+**Kapı kriterleri ve kanıtları** (ayrıntı: `docs/02-scenarios.md`):
+
+| Kriter | Kanıt, `results/phase2/gate-20261231-045922/` (commit `6d3e4ea`) | Sonuç |
+|---|---|---|
+| Aynı seed ile iki kez: birebir aynı dünya ve ground truth | `run.txt` §1; `s001_a.manifest.json`, `s001_b.manifest.json` | `PYTHONHASHSEED`'i farklı iki süreç; `diff -r`: 126 dosyada fark yok |
+| Ek kriter: başka seed başka dünya | §2 | world.sdf, truth.db ve erp.db farklı; 112 yerine 81 palet |
+| `occluded` senaryosu üretilebiliyor | §3 | 4 okluder; 4 palette `visible = 0`, hepsi ERP'de listeli |
+| Ek kriter: gizli etiketler gerçekten okunamıyor | §3, `frames/` | 4 gizli etiketin hiçbiri okunmadı; o gözlerin işaretçileri ve diğer etiketleri okundu |
+
+`run.txt`'den:
+```
+no difference: 126 files, byte for byte
+world.sdf: differs
+truth.db: differs
+erp.db: differs
+hidden pallets: 4
+4 locations checked, 0 failures
+6 locations checked, 0 failures
+# gate: PASSED, 2026-12-31 04:59:37
+```
+
+**En önemli 3 öğrenim:**
+1. **Ground truth, dünyayla tutarlıysa ground truth'tur.** truth.db'ye "bu palet gizli" yazmak kolay. Asıl iş, render'da şunları göstermek:
+   - gizli palet gerçekten okunmuyor;
+   - komşusu okunuyor;
+   - her etiket truth.db'nin dediği pikselde çıkıyor.
+
+   Faz 5'teki her metrik bu DB'ye dayanacak. DB'yi render'a karşı doğrulamadan ölçmek, cetveli kalibre etmeden ölçmek olurdu.
+2. **Simülasyonda ışık bir tasarım parametresi.** Aynı etiket güneş ışığında okunmadı, ambient ışıkla okundu. QR her iki durumda okundu, ArUco okunmadı. Dedektörün neye duyarlı olduğunu bilmek (adaptive threshold, sessiz bölge) "neden okumuyor" sorusunu tahminden ölçüme çevirdi.
+3. **Tekrarlanabilirlik test edilmeden iddia edilemez.** Aynı süreçte iki kez üretmek, Python'un string set'lerinin sırasını değiştirmez. O sıra hash seed'e bağlı ve süreçten sürece değişebilir. Bu yüzden kapı, iki ayrı süreçte farklı `PYTHONHASHSEED` ile üretip çıktıları bayt bayt karşılaştırıyor. Aynı test her `colcon test`'te de koşuyor.
+
+**Birini daha derin anlatayım mı?** Sabah cevabını bekliyorum. Gece kuralı gereği Faz 3'e beklemeden geçiyorum; main'e merge yok.

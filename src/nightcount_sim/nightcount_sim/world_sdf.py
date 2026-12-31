@@ -98,13 +98,27 @@ def rack_boxes(rack, rack_spec):
     return boxes
 
 
-def world_sdf(warehouse, name='warehouse'):
-    """Return the world as an SDF string: ground, walls and one static model per rack."""
+GENERATED_BY = """  GENERATED from config/warehouse_layout.yaml by nightcount_sim/generate.py.
+  Do not edit by hand: change the layout and run
+    scripts/shell.sh ros2 run nightcount_sim generate_warehouse
+"""
+
+
+def world_sdf(warehouse, name='warehouse', generated_by=None, scene='', extra=''):
+    """
+    Return the world as an SDF string: ground, walls and one static model per rack.
+
+    generated_by replaces the comment that says how the file was made; scene (an SDF <scene>
+    element) and extra (more models) are added to the world, for a scenario's world.
+    """
     height = warehouse.layout['wall']['height']
     walls = [_box(f'wall_{i}', (*w.center, height / 2), (*w.size, height), COLORS['wall'])
              for i, w in enumerate(warehouse.walls)]
-    parts = [HEADER.format(name=name), _model('walls', walls)]
+    header = HEADER.format(name=name)
+    if generated_by is not None:
+        header = header.replace(GENERATED_BY, generated_by)
+    parts = [header, scene, _model('walls', walls)]
     for rack in warehouse.racks:
         parts.append(_model(f'rack_{rack.name}', rack_boxes(rack, warehouse.layout['rack'])))
-    parts.append(FOOTER)
+    parts += [extra, FOOTER]
     return ''.join(parts)

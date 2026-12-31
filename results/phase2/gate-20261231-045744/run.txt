@@ -1,0 +1,117 @@
+# Phase 2 gate, 2026-12-31 04:57:44, commit 7452d87
+# work directory: /tmp/tmp.ZBEs7ZuFw9
+
+## 1. Same seed, two processes
+
+$ env PYTHONHASHSEED=1 taskset -c 0-3 ros2 run nightcount_eval generate_scenario scenarios/s001.yaml --out /tmp/tmp.ZBEs7ZuFw9/s001_a
+s001: seed 1, 112 pallets in the world, 112 in the ERP, discrepancies {'missing': 2, 'extra': 2, 'wrong_sku': 2, 'misplaced': 2, 'occluded': 2}
+written to /tmp/tmp.ZBEs7ZuFw9/s001_a
+
+$ env PYTHONHASHSEED=2 taskset -c 0-3 ros2 run nightcount_eval generate_scenario scenarios/s001.yaml --out /tmp/tmp.ZBEs7ZuFw9/s001_b
+s001: seed 1, 112 pallets in the world, 112 in the ERP, discrepancies {'missing': 2, 'extra': 2, 'wrong_sku': 2, 'misplaced': 2, 'occluded': 2}
+written to /tmp/tmp.ZBEs7ZuFw9/s001_b
+
+$ diff -r /tmp/tmp.ZBEs7ZuFw9/s001_a /tmp/tmp.ZBEs7ZuFw9/s001_b
+no difference: 126 files, byte for byte
+
+$ sha256sum /tmp/tmp.ZBEs7ZuFw9/s001_a/world.sdf /tmp/tmp.ZBEs7ZuFw9/s001_a/truth.db /tmp/tmp.ZBEs7ZuFw9/s001_a/erp.db /tmp/tmp.ZBEs7ZuFw9/s001_a/manifest.json /tmp/tmp.ZBEs7ZuFw9/s001_b/world.sdf /tmp/tmp.ZBEs7ZuFw9/s001_b/truth.db /tmp/tmp.ZBEs7ZuFw9/s001_b/erp.db /tmp/tmp.ZBEs7ZuFw9/s001_b/manifest.json
+169a3b47dc8f618d5e7b6e31b3019dbc833baa17a6362112a5a90daf94a3b3e6  /tmp/tmp.ZBEs7ZuFw9/s001_a/world.sdf
+507c9bca0b612ca3f8cb59f9b8142bfdb8fbf960ad6d0c5ec33bd723e431e139  /tmp/tmp.ZBEs7ZuFw9/s001_a/truth.db
+8720277346d03d49e3276598fd32e6ade16f4fe20ee9060c9354b004a41a6f55  /tmp/tmp.ZBEs7ZuFw9/s001_a/erp.db
+fc6f92106ce468f957ddeb232bb8d02c7a83a7b89724f2d6fb7c9301d21ed5bc  /tmp/tmp.ZBEs7ZuFw9/s001_a/manifest.json
+169a3b47dc8f618d5e7b6e31b3019dbc833baa17a6362112a5a90daf94a3b3e6  /tmp/tmp.ZBEs7ZuFw9/s001_b/world.sdf
+507c9bca0b612ca3f8cb59f9b8142bfdb8fbf960ad6d0c5ec33bd723e431e139  /tmp/tmp.ZBEs7ZuFw9/s001_b/truth.db
+8720277346d03d49e3276598fd32e6ade16f4fe20ee9060c9354b004a41a6f55  /tmp/tmp.ZBEs7ZuFw9/s001_b/erp.db
+fc6f92106ce468f957ddeb232bb8d02c7a83a7b89724f2d6fb7c9301d21ed5bc  /tmp/tmp.ZBEs7ZuFw9/s001_b/manifest.json
+
+## 2. Another seed
+
+$ grep -n ^seed scenarios/s001.yaml /tmp/tmp.ZBEs7ZuFw9/s001_seed2.yaml
+scenarios/s001.yaml:4:seed: 1
+/tmp/tmp.ZBEs7ZuFw9/s001_seed2.yaml:4:seed: 2
+
+$ env PYTHONHASHSEED=1 taskset -c 0-3 ros2 run nightcount_eval generate_scenario /tmp/tmp.ZBEs7ZuFw9/s001_seed2.yaml --out /tmp/tmp.ZBEs7ZuFw9/s001_seed2
+s001: seed 2, 81 pallets in the world, 81 in the ERP, discrepancies {'missing': 2, 'extra': 2, 'wrong_sku': 2, 'misplaced': 2, 'occluded': 2}
+written to /tmp/tmp.ZBEs7ZuFw9/s001_seed2
+world.sdf: differs
+truth.db: differs
+erp.db: differs
+
+## 3. The occluded scenario
+
+$ env PYTHONHASHSEED=1 taskset -c 0-3 ros2 run nightcount_eval generate_scenario scenarios/occluded.yaml --out /tmp/tmp.ZBEs7ZuFw9/occluded
+occluded: seed 101, 101 pallets in the world, 101 in the ERP, discrepancies {'missing': 0, 'extra': 0, 'wrong_sku': 0, 'misplaced': 0, 'occluded': 4}
+written to /tmp/tmp.ZBEs7ZuFw9/occluded
+
+$ python3 - /tmp/tmp.ZBEs7ZuFw9/occluded/truth.db /tmp/tmp.ZBEs7ZuFw9/occluded/erp.db
+O1 hides A01-01 slot 1: P0001 SKU-0013, visible=0, ERP lists 3 of SKU-0013 there
+O2 hides C01-01 slot 3: P0042 SKU-0018, visible=0, ERP lists 3 of SKU-0018 there
+O3 hides D02-01 slot 3: P0062 SKU-0004, visible=0, ERP lists 2 of SKU-0004 there
+O4 hides E01-01 slot 1: P0071 SKU-0017, visible=0, ERP lists 1 of SKU-0017 there
+hidden pallets: 4
+
+$ python3 scripts/check_scene_labels.py /tmp/tmp.ZBEs7ZuFw9/occluded A01-01 C01-01 D02-01 E01-01 --out /tmp/tmp.ZBEs7ZuFw9/check_occluded
+4 frames in 7.1 s wall
+A01-01: camera at (2.900, -4.901, 0.300), yaw 4.712
+  marker 0         truth visible=1, line of sight clear: read, 0.6 px from its truth pose
+  P0001 SKU-0013   truth visible=0, line of sight blocked: not read
+  P0002 SKU-0013   truth visible=1, line of sight clear: read, 0.6 px from its truth pose
+  P0003 SKU-0013   truth visible=1, line of sight clear: read, 1.0 px from its truth pose
+  also read 0 labels of other locations, where truth.db puts them
+C01-01: camera at (2.900, -0.001, 0.300), yaw 4.712
+  marker 30        truth visible=1, line of sight clear: read, 0.6 px from its truth pose
+  P0040 SKU-0018   truth visible=1, line of sight clear: read, 0.4 px from its truth pose
+  P0041 SKU-0018   truth visible=1, line of sight clear: read, 0.6 px from its truth pose
+  P0042 SKU-0018   truth visible=0, line of sight blocked: not read
+  also read 0 labels of other locations, where truth.db puts them
+D02-01: camera at (5.600, 0.001, 0.300), yaw 1.571
+  marker 48        truth visible=1, line of sight clear: read, 0.6 px from its truth pose
+  P0061 SKU-0004   truth visible=1, line of sight clear: read, 1.0 px from its truth pose
+  P0062 SKU-0004   truth visible=0, line of sight blocked: not read
+  also read 1 labels of other locations, where truth.db puts them
+E01-01: camera at (2.900, 4.899, 0.300), yaw 4.712
+  marker 60        truth visible=1, line of sight clear: read, 0.6 px from its truth pose
+  P0071 SKU-0017   truth visible=0, line of sight blocked: not read
+  also read 1 labels of other locations, where truth.db puts them
+4 locations checked, 0 failures
+
+$ python3 scripts/check_scene_labels.py /tmp/tmp.ZBEs7ZuFw9/s001_a B01-01 D02-01 A05-01 A05-02 A02-03 B02-02 --out /tmp/tmp.ZBEs7ZuFw9/check_s001
+6 frames in 4.6 s wall
+B01-01: camera at (2.900, -4.899, 0.300), yaw 1.571
+  marker 15        truth visible=1, line of sight clear: read, 0.6 px from its truth pose
+  P0022 SKU-0003   truth visible=0, line of sight blocked: not read
+  P0023 SKU-0003   truth visible=1, line of sight clear: read, 0.6 px from its truth pose
+  also read 0 labels of other locations, where truth.db puts them
+D02-01: camera at (5.600, 0.001, 0.300), yaw 1.571
+  marker 48        truth visible=1, line of sight clear: read, 0.6 px from its truth pose
+  P0059 SKU-0015   truth visible=1, line of sight clear: read, 1.0 px from its truth pose
+  P0060 SKU-0015   truth visible=1, line of sight clear: read, 0.6 px from its truth pose
+  P0061 SKU-0015   truth visible=0, line of sight blocked: not read
+  also read 0 labels of other locations, where truth.db puts them
+A05-01: camera at (13.700, -4.901, 0.300), yaw 4.712
+  marker 12        truth visible=1, line of sight clear: read, 0.6 px from its truth pose
+  P0014 SKU-0036   truth visible=1, line of sight clear: read, 0.6 px from its truth pose
+  P0015 SKU-0017   truth visible=1, line of sight clear: read, 0.6 px from its truth pose
+  P0016 SKU-0036   truth visible=1, line of sight clear: read, 1.0 px from its truth pose
+  also read 0 labels of other locations, where truth.db puts them
+A05-02: camera at (13.700, -4.924, 1.442), yaw 4.712
+  marker 13        truth visible=1, line of sight clear: read, 0.6 px from its truth pose
+  P0017 SKU-0022   truth visible=1, line of sight clear: read, 0.3 px from its truth pose
+  P0018 SKU-0022   truth visible=1, line of sight clear: read, 0.2 px from its truth pose
+  P0019 SKU-0022   truth visible=1, line of sight clear: read, 0.7 px from its truth pose
+  also read 0 labels of other locations, where truth.db puts them
+A02-03: camera at (5.600, -4.924, 2.642), yaw 4.712
+  marker 5         truth visible=1, line of sight clear: read, 0.6 px from its truth pose
+  P0006 SKU-0015   truth visible=1, line of sight clear: read, 0.3 px from its truth pose
+  P0007 SKU-0015   truth visible=1, line of sight clear: read, 0.2 px from its truth pose
+  P0008 SKU-0015   truth visible=1, line of sight clear: read, 0.7 px from its truth pose
+  also read 0 labels of other locations, where truth.db puts them
+B02-02: camera at (5.600, -4.876, 1.442), yaw 1.571
+  marker 19        truth visible=1, line of sight clear: read, 0.9 px from its truth pose
+  P0029 SKU-0020   truth visible=1, line of sight clear: read, 1.2 px from its truth pose
+  P0030 SKU-0020   truth visible=1, line of sight clear: read, 0.2 px from its truth pose
+  P0031 SKU-0036   truth visible=1, line of sight clear: read, 0.3 px from its truth pose
+  also read 0 labels of other locations, where truth.db puts them
+6 locations checked, 0 failures
+
+# gate: PASSED, 2026-12-31 04:57:59

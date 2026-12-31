@@ -1,0 +1,13 @@
+# Scenario "occluded": the trap alone. Four floor-level pallets that the ERP lists and that
+# are really there stand behind stacks of empty pallets left in the aisle. A counter that
+# reports them missing is wrong; the honest answer is "could not be counted".
+name: occluded
+seed: 101
+layout: warehouse
+catalog:
+  skus: 40
+stock:
+  fill: 0.6
+  pallets: [1, 3]
+discrepancies:
+  occluded: 4

@@ -28,8 +28,10 @@ if(BUILD_TESTING)
   ament_lint_auto_find_test_dependencies()
 
   find_package(ament_cmake_pytest REQUIRED)
-  ament_add_pytest_test(test_warehouse test/test_warehouse.py
-    APPEND_ENV PYTHONPATH=${CMAKE_CURRENT_SOURCE_DIR})
+  foreach(test_name test_warehouse test_labels test_scene)
+    ament_add_pytest_test(${test_name} test/${test_name}.py
+      APPEND_ENV PYTHONPATH=${CMAKE_CURRENT_SOURCE_DIR})
+  endforeach()
 endif()
 
 ament_package()

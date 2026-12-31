@@ -1,0 +1,4 @@
+spike.png: aruco ids None, qr ['SKU-0042']; quiet zone median 167 (4836 px), background (top-left 20 x 20) 218
+spike_amb.png: aruco ids [7], qr ['SKU-0042']; quiet zone median 184 (4836 px), background (top-left 20 x 20) 149
+spike_rel.png: aruco ids [7], qr ['SKU-0042']; quiet zone median 184 (4836 px), background (top-left 20 x 20) 149
+spike_amb.png mirrored left to right: aruco ids None
