@@ -1122,3 +1122,125 @@ Açık takip işleri:
 - detector'ın kapanıştaki RuntimeError'ı;
 - lifecycle bringup'ta kaybolan cevap;
 - Faz 4'ten kalanlar (gerekçe kuralı, dropout'ların nedeni).
+
+## 2027-01-01 — Faz 6, blok 1: gece raporu, CI, Docker ve README
+
+### Ne yaptım
+- **Gece raporu (`nightcount_report`):** `night_report` komutu bir gecenin kayıtlarından ve mutabakatın `findings.json`'undan tek dosyalık bir HTML sayfa üretiyor. Sayfada sırasıyla şunlar var:
+  - üstte özet kutuları;
+  - fark tablosu: konum, beklenen, sayılan, güven ve fotoğraf kanıtı;
+  - düşük güvenli bulgular, ayrı bir bölümde;
+  - depo haritası: yer değiştiren paletler okla çizili;
+  - ayrı bir `not_surveyed` bölümü: neden görülemediği ve teyit edilemeyen adet.
+  Örnek: `assets/sample-report-s107.html`.
+- **CI (GitHub Actions):** imajı kuruyor ve imajın içinde şunları koşuyor:
+  - colcon build ve testler;
+  - Faz 5'in on gecesinin bulgularını commit'li kayıtlardan yeniden üretip commit'li olanlarla karşılaştırıyor;
+  - headless sim smoke test: yedi sensör topic'i yayın yapıyor mu, sim zamanı ilerliyor mu;
+  - `docker compose up` sonrasında `bt_navigator` ve `amcl` aktif mi.
+- **Docker:** `Dockerfile` ve `docker-compose.yml`. Bağımlılıkları rosdep kuruyor; render Mesa ile yazılımsal, GPU gerekmiyor.
+- **README:** CLAUDE.md §5'in on iki maddesi sırasıyla. Hero GIF'i `scripts/make_demo_gif.py` üretiyor.
+
+### Neden böyle
+- **PDF üreticisi yerine kendi içinde tam HTML.** Makinede wkhtmltopdf, WeasyPrint ya da pandoc yok. Kurmak hem sudo hem yeni bir sistem bağımlılığı demek. Fotoğraflar ve harita sayfaya gömülü (base64), yani dosya tek başına taşınabiliyor. Baskı stili satırları bölmüyor; PDF'e tarayıcının "yazdır"ıyla dönüşüyor.
+- **Harita bir kat planı değil, şema.** Her raf bir bant (gözler sütun, seviyeler satır), raflar koridorlarıyla aradaki y sırasında. Gerçek ölçekte bir kat planında seviyeler üst üste biner ve 90 gözün durumu görünmez. Anlam metinle taşınıyor ("missing", "moved in", "not surveyed"); renk yalnızca tekrar ediyor.
+- **Bir eksik fotoğrafın da kanıtı var.** Sayılan bir paletin kanıtı, sayımın en iyi okumasının kırpıntısı. `missing` için kırpılacak bir palet yok; kanıt, gözün kendi ArUco etiketinin en iyi görüntüsü: "buraya baktık, palet yoktu". Bu, kapsama kuralının fotoğraftaki karşılığı.
+- **CI, Docker imajının içinde koşuyor.** Docker bu makinede kurulu değil ve kurulumu sudo istiyor, yani `docker compose up`'ı burada doğrulayamam. GitHub'ın runner'ı her koşuda temiz bir makine. Testleri ayrı bir ROS konteynerinde koşmak yerine imajı kurup her şeyi onun içinde koşmak, bağımlılık kurulumunu tek seferde tutuyor (dakika tasarrufu), ve README'deki quickstart'ı tam olarak CI'ın denediği komutlar yapıyor.
+- **Temiz klonda deneme, push'tan önce.** İlk denemede mission paketinin `nightcount_sim` bağımlılığının `package.xml`'de olmadığı çıktı. Geliştirme ortamında `env.sh` tüm `install/`'ı source ettiği için hiç görünmemişti; CI'da test toplama aşaması düşecekti. Bir CI dakikası harcamadan bulundu.
+- **CI'da düşen bir testin log'u görünmüyorsa, önce testi kendini anlatır hale getirdim.** Docker içinde smoke test hiçbir topic almadan 20 dakikalık zaman aşımına takıldı ve `sim.log` hiç basılamadı. Artifact'ı indirip bakmak yerine script'i değiştirdim: `/clock` gelmezse bekleme bitiyor, Gazebo ile ROS'un topic listesi ve log'daki hatalar basılıyor. Bu yeni çıktıyı yerelde göreli bir yolla denerken neden hemen göründü: CI script'e `out/smoke` diye göreli bir yol veriyordu ve `sim.launch.py` mutlak olmayan bir dünyayı kendi `worlds/` klasöründe bir ad olarak arıyor. Gazebo `worlds/out/smoke/s107/world.sdf.sdf`'i bulamayıp 255 ile çıkıyordu. Native konteyner işinde yol `$RUNNER_TEMP`'ten geldiği için mutlaktı.
+- **GIF'te robot sürülmüyor, yerleştiriliyor.** Nav2 ile sürmek, GIF'i navigasyonun zamanlamasına ve bir gecelik kuruluma bağlardı. `set_pose` ile her 0.15 m'de yerleştirmek deterministik ve bir dakika sürüyor. README'nin alt yazısı bunu açıkça söylüyor.
+
+### Yeni kavram
+**Ortam izolasyonu ve gizli bağımlılık.** colcon her paketin testini, yalnızca o paketin `package.xml`'de bildirdiği bağımlılıkların ortamıyla koşturuyor (her bağımlılığın `local_setup` dosyası source ediliyor). Bizim `env.sh` ise kabuk açılırken bütün `install/setup.bash`'i source ediyor, yani geliştirme kabuğunda her paket her paketi görüyor. Bu yüzden bildirilmemiş bir bağımlılık, temiz bir klonda (`install/` henüz yokken açılan bir kabukta) ilk kez ortaya çıkar. CI'ın değeri biraz da bu: geliştiricinin ortamında birikmiş durumu (kurulu paketler, source edilmiş workspace'ler) taşımadığı için gizli bağımlılıkları yakalıyor.
+
+### Kayıt kararları (gece kuralı: onay beklemeden önerilen seçeneği uyguladım)
+- **PDF yerine baskıya hazır HTML** (yukarıda). PDF üreticisi kurmak sudo istiyor.
+- **Faz 6 PR'ını CI'ı GitHub'da koşturmak için taslak (draft) olarak erken açtım** (#6). Workflow yalnızca main push'unda ve PR'larda tetikleniyor; faz dalına push'ta tetikleseydim kapıda her push iki kez koşardı.
+- **Docker'ı yerelde değil, GitHub runner'ında doğruladım.** Docker kurulumu sudo istiyor.
+- **README'nin CI badge'i şu an görünmez,** çünkü repo private. Public yapma kararı kullanıcıda.
+- **`nightcount_bringup` boş kaldı.** Gece `scripts/phase5_night.sh` ile kuruluyor; tek bir bringup launch dosyası yol haritasında.
+
+## 2027-01-01 — Faz 6 kapısı: rapor, CI ve README
+
+### Kapı kriteri ve kanıt
+CLAUDE.md §4'teki kriter: "README şartnamesindeki 12 maddenin hepsi var, CI yeşil, `docker compose up` temiz bir makinede çalışıyor."
+
+| # | Kriter | Sonuç | Kanıt |
+|---|---|---|---|
+| 1 | README'de §5'in 12 maddesi, sırasıyla | geçti | aşağıdaki tablo; `README.md` |
+| 2 | CI yeşil | geçti | GitHub Actions run 53053386909, PR #6, commit `0b1dbae`: tek iş `docker`, 10 dk |
+| 3 | `docker compose up` temiz bir makinede çalışıyor | geçti: GitHub'ın her koşuda sıfırdan açılan runner'ında, imaj sıfırdan kuruldu; `bt_navigator` ve `amcl` `active [3]` | aynı run, "docker compose up brings Gazebo and Nav2 to active" adımı |
+
+| §5 maddesi | README'de |
+|---|---|
+| 1. Başlık ve tek cümlelik değer önermesi | `# nightcount` ve altındaki cümle |
+| 2. Hero demo GIF | `assets/demo.gif`, robot rack B boyunca ilerliyor, tespitler çizili |
+| 3. Badge'ler | ROS 2 Humble, CI, MIT |
+| 4. Problem (3 cümle) | `## Problem` |
+| 5. Key results tablosu | `## Key results`: P/R/F1, kapsama, tur süresi, senaryo sayısı; her satır kaynak dosyasına bağlı |
+| 6. Architecture | Mermaid akış şeması ve paket tablosu |
+| 7. Quickstart | `docker compose up` ve üç komut (CI'ın koştuğu komutlar), native kurulum |
+| 8. How it works | etiketler, frame dönüşümleri, bay ilişkilendirme, dedup, okluzyon ve üçüncü durum, kapsama dürüstlüğü, güven |
+| 9. Evaluation methodology | senaryolar, fark tipleri, ön kayıt, skorlama, tekrar üretim |
+| 10. Design decisions & tradeoffs | 11 satırlık tablo; reddedilen seçenekler ve Humble'ın Mayıs 2027 EOL'u kaynaklarıyla |
+| 11. Limitations | 8 madde |
+| 12. Roadmap | 6 madde |
+
+Ham çıktı (run 53053386909'un log'undan):
+```
+Unit tests and linters: Summary: 178 tests, 0 errors, 0 failures, 5 skipped
+s101: same findings (results/phase5/s101-20261231-093133)
+...                                   (s102-s109 aynı)
+s110: same findings (results/phase5/s110-20261231-131501)
+out/reproduce/s107-report.html: coverage 0.9333, 8 findings (1 low confidence), 6 locations not surveyed
+ok   /clock (first clock: sec: 0)
+ok   /odom (first header.stamp: sec: 0)
+ok   /scan (first header.stamp: sec: 0)
+ok   /camera/image_raw (first header.stamp: sec: 0)
+ok   /mast_camera_1/image_raw (first header.stamp: sec: 1)
+ok   /mast_camera_2/image_raw (first header.stamp: sec: 1)
+ok   /mast_camera_3/image_raw (first header.stamp: sec: 2)
+ok   simulated time advanced from 2 s to 4 s over 20 s of wall time
+23:19:27 bt_navigator: not up yet
+23:19:41 bt_navigator: inactive [2]
+23:19:56 bt_navigator: active [3]
+active [3]                            (amcl)
+```
+
+Sapmalar:
+- "Temiz makine" kullanıcının makinesi değil, GitHub runner'ı. Bu makinede Docker kurulu değil ve kurulumu sudo istiyor.
+- `0b1dbae`'den sonraki commit'ler yalnızca dokümantasyon (README sınırlama maddesi ve bu günlük). PR'ın son hali için CI bir kez daha koşacak.
+- PDF yerine baskıya hazır HTML (Kayıt kararları, blok 1).
+
+### Ne yaptım
+Faz 6'nın tamamı:
+- gece raporu ve örneği;
+- Docker imajı ve compose dosyası;
+- imajın içinde build, test, bulguların yeniden üretimi, smoke test ve `docker compose up` kontrolü yapan CI;
+- 12 maddelik README ve hero GIF.
+Temiz klon denemesinde mission paketinin bildirilmemiş bağımlılığı bulundu ve düzeltildi. CI'da iki hata görüldü ve düzeltildi: göreli dünya yolu ve saat okuması.
+
+### Neden böyle
+- **Kapıyı CI'a taşıdım.** "`docker compose up` temiz bir makinede çalışıyor" iddiasını burada test edemem. Her push'ta temiz bir makinede kendiliğinden test edilen bir iddia, bir kez elle denenmiş olandan daha güçlü. README'nin quickstart'ı tam olarak CI'ın koştuğu komutlar, yani "çalışmazsa README yalan söylüyor" kuralı her push'ta denetleniyor.
+- **CI, Faz 5'in sonucunu da koruyor.** On gecenin bulguları commit'li kayıtlardan yeniden üretilip commit'li bulgularla karşılaştırılıyor. Mutabakat koduna yapılacak bir değişiklik dondurulmuş sonucu sessizce değiştiremez; CI kırmızı yanar.
+- **README'deki her sayı bir dosyaya bağlı.** Key results tablosunun her satırında kaynak sütunu var. GPU'suz simülasyonun hızı için sonuç dosyasında bir sayı olmadığından README bunu sayısız söylüyor.
+
+### Yeni kavram
+**Headless rendering: EGL ve Mesa.** Gazebo'nun kamera ve GPU LiDAR sensörleri görüntüyü Ogre2 ile, yani OpenGL ile render ediyor. Normalde bir pencere (X/Wayland) ve bir GPU sürücüsü gerekir. `--headless-rendering`, OpenGL bağlamını pencere sistemi olmadan EGL üzerinden açıyor. GPU yoksa Mesa'nın llvmpipe sürücüsü OpenGL'i CPU'da yürütüyor (`libegl-mesa0`, `libgl1-mesa-dri`). Görüntü aynı çıkıyor ama çok daha yavaş: CI'da 20 saniyelik duvar saatinde sim zamanı 2 s'den 4 s'ye ilerledi. Bu yüzden CI tüm geceyi değil yalnızca stack'in ayağa kalkmasını ve sensörlerin yayınını deniyor.
+
+### Faz 6'nın en önemli 3 öğrenimi
+1. **Temiz ortam, geliştirme ortamının sakladığını bulur.** Bildirilmemiş paket bağımlılığı ve göreli dünya yolu, geliştirme makinesinde hiç görünmüyordu: biri source edilmiş tüm workspace yüzünden, diğeri hep mutlak yol verildiği için. İkisini de temiz bir klon ve temiz bir runner buldu. CI'ın asıl değeri bu.
+2. **Düşen bir test önce kendini anlatmalı.** Log'u görünmeyen bir hatada tahminle düzeltme denemek her seferinde 10 dakikalık bir CI koşusu demekti. Script'e teşhis çıktısı ekleyince neden yerelde, ilk denemede göründü.
+3. **Raporda "yok" da kanıtlanır.** Bir fabrika müdürü "missing" satırına bakınca robotun oraya gerçekten baktığını görmeli. Eksik bir paletin fotoğrafı, gözün kendi adres etiketinin görüntüsü. Bakılamayan yer ise ayrı bölümde, nedeniyle ve teyit edilemeyen adediyle duruyor. Kapsama kuralı (yokluk kapsama ister) raporda böyle görünür hale geliyor.
+
+**Birini daha derin anlatayım mı?** (Bu soru sabaha kalıyor.)
+
+### Sırada ne var
+CLAUDE.md'deki yedi fazın (0–6) hepsinin kapısı geçti. Sabah kullanıcıya kalan kararlar:
+- repoyu public yapmak (README'nin CI badge'i ancak o zaman görünür);
+- commit'lerdeki ve package.xml'lerdeki e-posta;
+- PL1 güç limiti;
+- Docker'ı kendi makinesinde denemek (sudo ile kurulum);
+- Jazzy'ye geçişin zamanı (Mayıs 2027).
+
+Yol haritası ve açık takip işleri README'de ve Faz 5 kapısında.
