@@ -797,7 +797,7 @@ all: pallets 37/37 counted right (recall 1.0; 37 counts in racks A B, precision 
 
 **Koşu sırasında değişen şeyler, açıkça:**
 - **Değerlendiriciye iki alan ekledim** (`ee1feb0`): `precision_in_racks` ve `--max-distance`. 1. geçişin verisine baktıktan sonra, 2. geçiş sürerken ekledim. Koşu öncesi tanımlanan alanlar (`counted`, `precision`, `extra`) değişmedi ve sonuç dosyasında duruyor. Kapının değerlendirme adımı commit'lenmiş `ee1feb0` ile koştu. Robotun ve dedektörün çalıştırdığı hiçbir şey değişmedi.
-- **2.5 m menzil sınırı post-hoc bir analiz** (`perception_max2.5m.json`). Değeri raf düzenindeki koridor genişliğinden geliyor, bu hataya uydurulmadı. Ama kararı veriyi gördükten sonra verdim. Bu yüzden kapının kendi sayılarından ayrı raporladım. Veri dışı ilk testi Faz 5'in senaryo süiti olacak.
+- **2.5 m menzil sınırı post-hoc bir analiz** (`perception_max2.5m.json`). Değeri raf düzenindeki koridor genişliğinden geliyor, bu hataya uydurulmadı. Ama kararı veriyi gördükten sonra verdim. Bu yüzden kapının kendi sayılarından ayrı raporladım. Seçildiği veri dışında ilk kez Faz 4'ün tam turunda (bütün raflar), sonra Faz 5'in senaryo süitinde sınanacak.
 - **Bulunan iki kusur:**
   - Aynı karede aynı SKU'dan iki etiket olunca kırpıntı adları çakıştı (`5561442` ile düzeltildi; metrikleri etkilemiyor).
   - Simülasyondaki işaretçi plakaları kodu arka yüzlerinde de gösteriyor: robot, C rafının zemin işaretçilerini 1. koridordan arkalarından okudu. Menzil sınırı bu okumaları eliyor; asıl düzeltme sahne üretecinde, Faz 5'ten önce yapılacak.

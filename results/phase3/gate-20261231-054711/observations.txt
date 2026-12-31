@@ -59,7 +59,8 @@ POST-HOC: A RANGE LIMIT OF 2.5 M (perception_max2.5m.json)
   distance band. The marker's size in the image explains it (same file): median pixels per cell 10.6
   within 1.5 m, 3.3 at 2.5-4 m, 1.8 at 4-8 m. With so few pixels, a corner error of a fraction of a
   pixel moves the PnP depth by decimetres.
-- Not yet tested on data it was not chosen on: Phase 5's scenario suite will be the first such test.
+- Not yet tested on data it was not chosen on. Phase 4's full tour (every rack) and Phase 5's scenario
+  suite will be those tests.
 
 ASSOCIATION
 - By volume: 37/37 in every pass. By nearest marker: 23/37. All 14 errors give a level-2 label the

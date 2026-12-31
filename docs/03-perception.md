@@ -38,8 +38,8 @@ Two findings change what comes next:
 - **Sightings from farther than 2.5 m are badly placed** and split the marker count: 101 counts for
   30 markers on pass 1. Left out after the run (a post-hoc analysis, §7.2), the marker count is 30
   on every pass and all are right. From Phase 4 on, counting uses only sightings within 2.5 m, the
-  aisle width. Phase 5's scenario suite will be the first test of that limit on data it was not
-  chosen on.
+  aisle width. Its tests on data it was not chosen on: Phase 4's full tour, which sees every
+  rack, then Phase 5's suite of ten or more seeds.
 
 ## 1. First, the range: how far the robot camera reads a label
 
@@ -336,9 +336,10 @@ which surveys it from up close. With sightings beyond 2.5 m left out (`perceptio
 numbers do not change.
 
 This analysis was decided after seeing the run's data, so it is reported apart from the gate's
-own numbers. The limit becomes a fixed part of the counting from Phase 4 on. Phase 5's suite is
-its first test on data it was not chosen on. A pixel-size threshold would be the alternative: it
-carries over to other cameras and label sizes, but it needs its own calibration.
+own numbers. The limit becomes a fixed part of the counting from Phase 4 on. Phase 4's full tour,
+which sees every rack, and Phase 5's suite are its tests on data it was not chosen on. A
+pixel-size threshold would be the alternative: it carries over to other cameras and label sizes,
+but it needs its own calibration.
 
 ## Reproduce
 
