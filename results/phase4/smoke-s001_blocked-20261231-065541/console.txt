@@ -1,0 +1,58 @@
+06:55:41 phase4_gate: commit 936d295; scenario generated/scenarios/s001_blocked; survey --runs aisle2_east aisle2_west --no-dock; logs /home/eminayhan/nightcount/log/phase4/smoke-s001_blocked-20261231-065541
+06:55:41 scenario world.sdf sha256 f6124c8fb2fadf98
+06:55:41 start: PL1 140 W, load 0.87 1.36 1.52
+06:55:54 /bt_navigator active
+06:55:56 /amcl active
+06:56:06 survey started
+forward   aisle2_east[0]   reached       stopped 0.00 m and 0.00 rad from the goal [0.5 s sim, 0.6 s wall]
+forward   aisle2_east[1]   reached       stopped 0.14 m and 0.03 rad from the goal [7.8 s sim, 10.2 s wall]
+forward   aisle2_east[2]   reached       stopped 0.15 m and 0.00 rad from the goal [13.7 s sim, 17.8 s wall]
+forward   aisle2_east[3]   reached       stopped 0.14 m and 0.10 rad from the goal [15.8 s sim, 20.9 s wall]
+forward   aisle2_east[4]  blocked       the planner goes round: 37.7 m for 2.8 m
+forward   aisle2_west[0]   reached       stopped 0.14 m and 0.10 rad from the goal [148.1 s sim, 465.9 s wall]
+forward   aisle2_west[1]   reached       stopped 0.15 m and 0.11 rad from the goal [7.8 s sim, 12.6 s wall]
+forward   aisle2_west[2]   reached       stopped 0.15 m and 0.02 rad from the goal [13.8 s sim, 20.6 s wall]
+forward   aisle2_west[3]   reached       stopped 0.15 m and 0.01 rad from the goal [13.8 s sim, 43.3 s wall]
+forward   aisle2_west[4]  blocked       the planner goes round: 37.7 m for 2.8 m
+recovery  aisle2_east[4]   reached       stopped 0.14 m and 0.08 rad from the goal [3.4 s sim, 27.6 s wall]
+recovery  aisle2_east[5]   reached       stopped 0.15 m and 0.09 rad from the goal [12.6 s sim, 20.8 s wall]
+recovery  aisle2_east[6]   reached       stopped 0.15 m and 0.02 rad from the goal [13.8 s sim, 24.6 s wall]
+recovery  aisle2_east[7]   reached       stopped 0.15 m and 0.00 rad from the goal [8.6 s sim, 49.5 s wall]
+recovery  aisle2_west[4]   reached       stopped 0.15 m and 0.11 rad from the goal [158.4 s sim, 450.9 s wall]
+recovery  aisle2_west[5]   reached       stopped 0.14 m and 0.09 rad from the goal [13.7 s sim, 23.6 s wall]
+recovery  aisle2_west[6]   reached       stopped 0.15 m and 0.10 rad from the goal [13.6 s sim, 23.8 s wall]
+recovery  aisle2_west[7]   reached       stopped 0.15 m and 0.12 rad from the goal [8.7 s sim, 51.1 s wall]
+survey: 18 goals, 2271 scans logged, 5 dropped; completed
+/home/eminayhan/nightcount/scripts/phase4_gate.sh: line 66: moves: command not found
+07:17:13 survey started
+forward   aisle2_east[0]   reached       stopped 0.15 m and 0.13 rad from the goal [31.7 s sim, 89.5 s wall]
+forward   aisle2_east[1]   reached       stopped 0.15 m and 0.06 rad from the goal [7.3 s sim, 15.6 s wall]
+forward   aisle2_east[2]   reached       stopped 0.15 m and 0.02 rad from the goal [13.9 s sim, 21.9 s wall]
+forward   aisle2_east[3]   reached       stopped 0.14 m and 0.11 rad from the goal [15.9 s sim, 71.2 s wall]
+forward   aisle2_east[4]  blocked       the planner goes round: 37.7 m for 2.8 m
+07:20:53 run_group: SIGINT to process group 76438
+07:20:53 run_group: nightcount Gazebo still running:
+07:20:53 75944 /bin/sh -c ruby /usr/bin/ign gazebo -r -v 2 /home/eminayhan/nightcount/generated/scenarios/s001_blocked/world.sdf -s --headless-rendering --force-version 6
+07:20:53 75947 ign gazebo -r -v 2 /home/eminayhan/nightcount/generated/scenarios/s001_blocked/world.sdf -s --headless-rendering
+07:20:53 run_group: SIGINT to process group 75928
+07:20:54 run_group: group 75928 stopped, no nightcount Gazebo left
+07:20:54 foreign Gazebo samples during the run: 0
+07:20:54 end: PL1 25 W, load 5.16 6.09 5.42
+survey: 5 goals, 400 scans logged, 5 dropped; RuntimeError during the runs: no transform map -> base_footprint
+Traceback (most recent call last):
+  File "/home/eminayhan/nightcount/install/nightcount_mission/lib/nightcount_mission/survey", line 33, in <module>
+    sys.exit(load_entry_point('nightcount-mission==0.0.0', 'console_scripts', 'survey')())
+  File "/home/eminayhan/nightcount/install/nightcount_mission/lib/python3.10/site-packages/nightcount_mission/survey.py", line 168, in main
+    summary = survey_runs(node, runs, entries)
+  File "/home/eminayhan/nightcount/install/nightcount_mission/lib/python3.10/site-packages/nightcount_mission/survey.py", line 124, in survey_runs
+    reached, why = node.drive(run, 0, 'forward', entries)
+  File "/home/eminayhan/nightcount/install/nightcount_mission/lib/python3.10/site-packages/nightcount_mission/survey.py", line 100, in drive
+    entries.append(self.go(run, start, phase))
+  File "/home/eminayhan/nightcount/install/nightcount_mission/lib/python3.10/site-packages/nightcount_mission/survey.py", line 91, in go
+    result = self.navigator.go(name or f'{run.name}[{i}]', x, y, yaw)
+  File "/home/eminayhan/nightcount/install/nightcount_mission/lib/python3.10/site-packages/nightcount_mission/navigator.py", line 151, in go
+    pose = self.robot_pose(at=self.sim_now())
+  File "/home/eminayhan/nightcount/install/nightcount_mission/lib/python3.10/site-packages/nightcount_mission/navigator.py", line 89, in robot_pose
+    raise RuntimeError(f'no transform {self.frame} -> {self.base}')
+RuntimeError: no transform map -> base_footprint
+[ros2run]: Process exited with failure 1
