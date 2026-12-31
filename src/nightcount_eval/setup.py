@@ -27,6 +27,7 @@ setup(
             'generate_scenario = nightcount_eval.generate_scenario:main',
             'evaluate_perception = nightcount_eval.perception_eval:main',
             'score_reconcile = nightcount_eval.discrepancy_eval:main',
+            'score_suite = nightcount_eval.suite_eval:main',
         ],
     },
 )
