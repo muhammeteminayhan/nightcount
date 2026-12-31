@@ -46,6 +46,17 @@ def rotation_matrix(q):
                      [2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)]])
 
 
+def crop_name(stamp, camera, code):
+    """
+    Name a sighting's crop file: stamp, camera, code, and where the code is in the image.
+
+    The pixel centre keeps two labels of one SKU in the same frame apart.
+    """
+    u, v = code.corners.mean(axis=0).round().astype(int)
+    value = re.sub(r'[^A-Za-z0-9-]', '_', code.value)
+    return f'{stamp.sec}.{stamp.nanosec:09d}_{camera}_{code.kind}_{value}_{u}x{v}.jpg'
+
+
 class LabelDetector(Node):
 
     def __init__(self):
@@ -102,7 +113,7 @@ class LabelDetector(Node):
                 'distance': round(seen.distance, 3), 'angle_deg': round(np.degrees(seen.angle), 1),
                 'px_per_unit': round(seen.px_per_unit, 2),
                 'reprojection_px': round(seen.reprojection, 2), 'score': round(seen.score, 3),
-                'crop': self.save_crop(rgb, code, msg.header.stamp, camera)}
+                'crop': self.save_crop(rgb, code, crop_name(msg.header.stamp, camera, code))}
             self.sightings += 1
             self.pending.append((msg.header.frame_id, msg.header.stamp, seen.position,
                                  seen.normal, record, code.side))
@@ -141,15 +152,13 @@ class LabelDetector(Node):
         if out.detections:
             self.publisher.publish(out)
 
-    def save_crop(self, rgb, code, stamp, camera):
+    def save_crop(self, rgb, code, name):
         if not self.out_dir:
             return None
         lo, hi = code.corners.min(axis=0), code.corners.max(axis=0)
         margin = CROP_MARGIN * (hi - lo).max()
         (x0, y0), (x1, y1) = (np.maximum(lo - margin, 0).astype(int),
                               np.minimum(hi + margin, rgb.shape[1::-1]).astype(int))
-        name = (f'{stamp.sec}.{stamp.nanosec:09d}_{camera}_{code.kind}_'
-                f'{re.sub(r"[^A-Za-z0-9-]", "_", code.value)}.jpg')
         cv2.imwrite(os.path.join(self.out_dir, 'crops', name),
                     cv2.cvtColor(rgb[y0:y1, x0:x1], cv2.COLOR_RGB2BGR),
                     [cv2.IMWRITE_JPEG_QUALITY, 90])
