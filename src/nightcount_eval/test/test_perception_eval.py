@@ -27,8 +27,8 @@ def locs():
         return locations(yaml.safe_load(f))
 
 
-def made_up(items, kind, rng, shift=(0.0, 0.0, 0.0), n=5, noise=0.02):
-    return [{'kind': kind, 'value': t['value'], 'score': 1.0,
+def made_up(items, kind, rng, shift=(0.0, 0.0, 0.0), n=5, noise=0.02, distance=1.3):
+    return [{'kind': kind, 'value': t['value'], 'score': 1.0, 'distance': distance,
              'map': [p + s + rng.gauss(0, noise) for p, s in zip(t['position'], shift)]}
             for t in items if t['visible'] for _ in range(n)]
 
@@ -37,7 +37,7 @@ def test_sightings_at_every_visible_label_score_fully(scenario, locs):
     pallets, markers, addresses = read_truth(scenario, {'A', 'B'})
     rng = random.Random(1)
     r = score(made_up(pallets, 'qr', rng) + made_up(markers, 'aruco', rng),
-              pallets, markers, addresses, locs, 0.3)
+              pallets, markers, addresses, locs, 0.3, {'A', 'B'})
     assert r['qr']['recall'] == r['qr']['precision'] == r['qr']['read_recall'] == 1.0
     assert r['aruco']['recall'] == r['aruco']['precision'] == 1.0
     assert r['aruco']['visible'] == 30
@@ -66,3 +66,16 @@ def test_two_passes_count_each_pallet_once(scenario, tmp_path):
     visible = passes['all']['qr']['visible']
     assert passes['all']['qr']['matched'] == visible - 1
     assert passes['all']['qr']['missed'] == [skipped['id']]
+
+
+def test_other_racks_and_far_sightings(scenario, locs):
+    pallets, markers, addresses = read_truth(scenario, {'A', 'B'})
+    others, _, _ = read_truth(scenario, {'D'})
+    rng = random.Random(3)
+    near = made_up(pallets, 'qr', rng) + made_up(markers, 'aruco', rng)
+    far = made_up(others[:3], 'qr', rng, distance=6.2)   # rack D, seen from aisle 1
+    r = score(near + far, pallets, markers, addresses, locs, 0.3, {'A', 'B'})
+    assert r['qr']['other_racks'] == 3 and r['qr']['precision_in_racks'] == 1.0
+    assert r['qr']['precision'] < 1.0
+    r = score(near + far, pallets, markers, addresses, locs, 0.3, {'A', 'B'}, max_distance=2.5)
+    assert r['beyond_max_distance'] == 15 and r['qr']['precision'] == 1.0

@@ -12,6 +12,12 @@ of them together: a pallet seen on two passes must still count once. For the giv
 - association: matched counts given the right address by volume and by nearest marker;
 - markers: location markers counted the same way.
 The robot learns a marker's address from the ERP (erp.db), never from the truth.
+
+"counted" and "precision" take every count. A run in one aisle also reads, correctly, labels
+of other racks (through gaps in the racks, or while turning); "counted_in_racks" and
+"precision_in_racks" leave out counts that lie over another rack (its locations seen from
+above: markers sit on beam faces, between two levels' spaces). --max-distance leaves out
+sightings farther from the camera than that, before counting.
 """
 import argparse
 import json
@@ -69,13 +75,25 @@ def spread(values):
         if values else None
 
 
+def rack_of(position, locs):
+    """Rack whose locations, seen from above (x and y only), hold the position, or None."""
+    for loc in locs:
+        if loc.x[0] <= position[0] <= loc.x[1] and loc.y[0] <= position[1] <= loc.y[1]:
+            return loc.address[0]
+    return None
+
+
 def ratio(a, b):
     return round(a / b, 4) if b else None
 
 
-def score(sightings, pallets, markers, addresses, locs, tolerance):
+def score(sightings, pallets, markers, addresses, locs, tolerance, racks, max_distance=None):
     placed = [s for s in sightings if s.get('map') is not None]
     report = {'sightings': len(sightings), 'unplaced': len(sightings) - len(placed)}
+    if max_distance is not None:
+        near = [s for s in placed if s['distance'] <= max_distance]
+        report['beyond_max_distance'] = len(placed) - len(near)
+        placed = near
     for kind, items in (('qr', pallets), ('aruco', markers)):
         mine = [s for s in placed if s['kind'] == kind]
         visible = [t for t in items if t['visible']]
@@ -85,6 +103,8 @@ def score(sightings, pallets, markers, addresses, locs, tolerance):
         counts = cluster(mine, tolerance)
         matched = match(counts, visible)
         found = {id(c) for c, _, _ in matched}
+        rack = {id(c): rack_of(c.centre, locs) for c in counts}
+        ours = [c for c in counts if rack[id(c)] is None or rack[id(c)] in racks]
         report[kind] = {
             'sightings': len(mine), 'visible': len(visible),
             'read': sum(t['visible'] for t in read), 'read_recall': ratio(
@@ -94,10 +114,14 @@ def score(sightings, pallets, markers, addresses, locs, tolerance):
             'counted': len(counts), 'matched': len(matched),
             'recall': ratio(len(matched), len(visible)),
             'precision': ratio(len(matched), len(counts)),
+            'counted_in_racks': len(ours), 'precision_in_racks': ratio(len(matched), len(ours)),
+            'other_racks': len(counts) - len(ours),
             'position_error_m': spread([d for _, _, d in matched]),
             'missed': sorted(set(t['id'] for t in visible) - {t['id'] for _, t, _ in matched}),
             'extra': [{'value': c.value, 'centre': [round(v, 3) for v in c.centre],
-                       'sightings': len(c.members)} for c in counts if id(c) not in found]}
+                       'rack': rack[id(c)], 'sightings': len(c.members),
+                       'distance_m': spread([m['distance'] for m in c.members])}
+                      for c in counts if id(c) not in found]}
         if kind == 'aruco':
             seen_markers = {addresses[c.value]: c.centre for c in counts if c.value in addresses}
     tally, wrong = {'by_volume': [0, 0], 'by_nearest_marker': [0, 0]}, []
@@ -124,6 +148,8 @@ def main(argv=None):
     parser.add_argument('--scenario', required=True)
     parser.add_argument('--racks', nargs='+', required=True)
     parser.add_argument('--tolerance', type=float, default=TOLERANCE)
+    parser.add_argument('--max-distance', type=float,
+                        help='leave out sightings farther than this from the camera [m]')
     parser.add_argument('--layout', default=os.path.join(
         get_package_share_directory('nightcount_sim'), 'config', 'warehouse_layout.yaml'))
     parser.add_argument('--out')
@@ -135,15 +161,19 @@ def main(argv=None):
     if len(runs) > 1:
         runs['all'] = [s for sightings in list(runs.values()) for s in sightings]
     result = {'scenario': args.scenario, 'racks': args.racks, 'tolerance_m': args.tolerance,
-              'match_m': MATCH, 'passes': {name: score(s, pallets, markers, addresses, locs,
-                                                       args.tolerance)
-                                           for name, s in runs.items()}}
+              'max_distance_m': args.max_distance, 'match_m': MATCH,
+              'passes': {name: score(s, pallets, markers, addresses, locs, args.tolerance,
+                                     set(args.racks), args.max_distance)
+                         for name, s in runs.items()}}
     for name, r in result['passes'].items():
-        print(f"{name}: pallets {r['qr']['matched']}/{r['qr']['visible']} counted right "
-              f"(recall {r['qr']['recall']}, precision {r['qr']['precision']}, "
-              f"{r['qr']['counted']} counts); markers {r['aruco']['matched']}/"
-              f"{r['aruco']['visible']}; address by volume {r['association']['by_volume']}, "
-              f"by nearest marker {r['association']['by_nearest_marker']}")
+        q, a = r['qr'], r['aruco']
+        print(f"{name}: pallets {q['matched']}/{q['visible']} counted right (recall "
+              f"{q['recall']}; {q['counted_in_racks']} counts in racks {' '.join(args.racks)}, "
+              f"precision {q['precision_in_racks']}; {q['other_racks']} in other racks); "
+              f"markers {a['matched']}/{a['visible']} ({a['counted_in_racks']} counts in "
+              f"racks, {a['other_racks']} in others); address right by volume "
+              f"{r['association']['by_volume']['accuracy']}, by nearest marker "
+              f"{r['association']['by_nearest_marker']['accuracy']}")
     if args.out:
         with open(args.out, 'w') as f:
             json.dump(result, f, indent=1)
