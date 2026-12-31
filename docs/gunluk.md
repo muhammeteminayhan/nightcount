@@ -978,3 +978,26 @@ Faz 5 (mutabakat ve ölçüm) için `phase-4-mission`'dan açılan `phase-5-reco
 4. Diff motoru, güven değeri, fark tipine göre P/R/F1 ve dedup tolerans taraması.
 
 Açık kalan takip işleri `docs/04` Limitations'ta: gerekçe kuralı, dropout'ların nedeni, `inf_is_valid` temizlemesi, survey'de lokalizasyon hatasının ölçülmemesi.
+
+## 2026-12-31 — Faz 5, blok 1: tasarım önce, süit arka planda, motor geliştirme verisinde
+
+### Ne yaptım
+`phase-5-reconcile` dalını açtım.
+- **Marker plakaları:** kodu artık yalnızca ön yüzde taşıyor (`40c7329`). Kısa bir smoke koşusunda aynı rotada arkadan okumalar 333'ten 0'a indi; ön yüz okumaları korundu (`dff81ae`).
+- **Deney tasarımı:** hiçbir süit gecesi başlamadan `docs/05-reconcile.md` §1'e yazdım (`e8d8d10`). Senaryolar, hangi gecenin sayılacağı, mutabakat kuralları, skorlama kuralları, metrikler ve iki tradeoff eğrisi orada.
+- **Süit:** 10 seed (s101–s110) 09:31'de arka planda başladı, yaklaşık 5 saat sürecek.
+- **Motor:** bu sürede mutabakat motorunu (`nightcount_reconcile`) ve skorlamayı (`score_reconcile`, `score_suite`, `plot_suite`) yazdım. Faz 4'ün iki gecesinde (geliştirme verisi) 16 farkın 16'sını buldu, yanlış pozitif vermedi, 4 tuzağın 4'ü tutuldu.
+- **Dondurma:** motoru `c9e4f6f`'de dondurdum (`docs/05` §2). Süitin cevap anahtarları ve süit üzerindeki çıktı hâlâ açılmadı.
+
+### Neden böyle
+- **Neden süiti motor bitmeden başlattım?** Gece koşuları yalnızca ham veri topluyor: sighting'ler, LiDAR taramaları, kapsama. Mutabakat sonradan, kayıtlı veri üzerinde koşuyor. Simülasyon en yavaş kalem (gece başına ~31 dk), o yüzden veri toplamayı hemen başlatıp motoru paralelde geliştirmek beş saat kazandırıyor. Bedeli bir disiplin: veri toplama tasarımını süitten önce sabitlemek (yaptım) ve motor donana kadar süitin sonuçlarına bakmamak. Bu yüzden Faz 5 gece script'i algı skorunu bile hesaplamıyor.
+- **Neden geliştirme ve test verisi ayrımı?** Kuralları ve sabitleri s001 üzerinde seçip aynı s001 üzerinde ölçseydim, sonuç iyimser olurdu: sabitler o veriye uydurulmuş olurdu. s101–s110 hiç görülmemiş veri, ölçüm onlarda yapılacak. Makine öğrenmesindeki train/test ayrımının aynısı.
+- **"Varlık için bir okuma, yokluk için kapsama" kuralını slot düzeyine indirdim.** Lokasyon düzeyinde "ya hep ya hiç" yapsaydım, occluder gölgesindeki bir lokasyonda iddia edilebilecek eksikleri de kaybederdim. Kural şu: kapsanmamış ve sayım içermeyen slotların alabileceğinden fazla eksik varsa, fazlası kesin eksiktir. Faz 4'te okunamayan P0064 bu sayede yanlış bir "missing" üretmedi.
+- **§1.3'teki bir boşluğu skorlamadan önce düzelttim ve açıkça yazdım.** Yazdığım haliyle, kimsenin görmediği ve ERP'de boş görünen bir lokasyon `match` sayılırdı. Durum artık Faz 4'teki gibi kapsamaya bağlı. Bulgular ve skorlar bundan etkilenmiyor.
+- **Güven formülünün sınırı.** Sabitleri geliştirme verisindeki gözlemlere bağladım: gerçek sayımlar en az 6 sighting'e dayanıyor ve köşe uyumu ≤0.35 px; okunan paletli slotlar en az 14 kez görülmüş. Ama geliştirme verisinde hiç yanlış bulgu olmadığı için formülün doğruyu yanlıştan ayırıp ayırmadığını orada sınayamıyorum. Bunu süit gösterecek.
+
+### Yeni kavram
+**Pre-registration (ön kayıt) ve held-out test seti.** Bir deneyin sonucunu görmeden önce neyin ölçüleceğini, nasıl sayılacağını ve hangi verinin test verisi olduğunu yazıp sabitlemek. Amaç "garden of forking paths" denen tuzaktan kaçınmak: sonucu gördükten sonra verilen her küçük karar (bu eşik mi, şu kural mı, bu gece sayılsın mı) sonucu farkında olmadan iyi gösterilen yöne iter. Robotikte bu, simülasyonda "ölçülmüş doğruluk" iddiasının değerini belirliyor. Sabitleri test verisine bakarak seçen bir sistemin %95'i, sabitleri önceden donduran bir sistemin %85'inden daha az şey söyler. Git burada doğal bir noter: tasarım commit'i (`e8d8d10`) ilk gecenin başlangıç zamanından önce, freeze commit'i (`6d379f8`) süitin skorlanmasından önce.
+
+### Sırada ne var
+Süit gecelerini izleyip her biri bitince ham kayıtlarını commit'lemek. Hepsi bitince `score_suite` ile skorlama, `plot_suite` ile eğriler, sonra `docs/05` Results ve kapı özeti.
