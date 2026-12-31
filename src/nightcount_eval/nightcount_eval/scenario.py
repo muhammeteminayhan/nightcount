@@ -57,6 +57,7 @@ class Inventory:
     pallets: list                # Pallet, as they stand in the world
     discrepancies: list          # Discrepancy, the answer key
     hidden: list = field(default_factory=list)  # (address, slot) behind an occluder
+    catalog: list = field(default_factory=list)  # every SKU of the scenario
 
 
 def address(rack, bay, level):
@@ -143,4 +144,4 @@ def generate(layout, spec, seed):
                 hidden.append((p.address, p.slot))
                 found.append(Discrepancy(kind, p.address, p.sku,
                                          f'{p.pallet_id} is there but hidden from the aisle'))
-    return Inventory(locs, erp, world, found, hidden)
+    return Inventory(locs, erp, world, found, hidden, skus)
