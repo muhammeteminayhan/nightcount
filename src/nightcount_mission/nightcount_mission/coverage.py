@@ -17,6 +17,15 @@ import math
 from nightcount_sim.warehouse import build
 
 EAST, WEST = 0.0, math.pi
+# A step along an aisle counts as blocked when the planner's path is longer than this times
+# the straight line, plus the slack: a way round through another aisle is at least two aisle
+# spacings (2 x 4.9 m) longer, while a path down a clear aisle bends by centimetres.
+DETOUR_FACTOR, DETOUR_SLACK = 1.5, 1.0   # [-], [m]
+
+
+def is_detour(planned, direct):
+    """Whether a planned path of length planned [m] is a way round, not the aisle itself."""
+    return planned > DETOUR_FACTOR * direct + DETOUR_SLACK
 
 
 @dataclass(frozen=True)
