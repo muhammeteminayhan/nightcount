@@ -1001,3 +1001,124 @@ Açık kalan takip işleri `docs/04` Limitations'ta: gerekçe kuralı, dropout'l
 
 ### Sırada ne var
 Süit gecelerini izleyip her biri bitince ham kayıtlarını commit'lemek. Hepsi bitince `score_suite` ile skorlama, `plot_suite` ile eğriler, sonra `docs/05` Results ve kapı özeti.
+
+## 2026-12-31 — Koordinasyon: Faz 1–4 main'e merge ve GitHub
+(Paralel oturumun yazıp eklenmesini istediği blok, olduğu gibi.)
+
+### Ne yaptım
+GitHub'da private `nightcount` reposunu açtım ve `origin` olarak ekledim. Faz 1–4 dallarını push'ladım. Her faz için bir PR açıp sırayla merge commit ile main'e aldım (#1–#4). main'in ağacı phase-4-mission ile birebir aynı.
+### Neden böyle
+- **Yerel `--no-ff` merge yerine PR.** CLAUDE.md §8 anlamlı PR'ları portföyün parçası sayıyor. Merge edilmiş bir dal için sonradan PR açılamıyor.
+- **Squash yerine merge commit.** Dallar üst üste açıldı; squash, sonraki dalların geçmişini bozar ve tek tek commit'leri kaybettirirdi.
+- **Private.** Public yapmak geri alınması zor bir yayın. Commit'lerde ve package.xml'lerde kişisel e-posta var; bu karar kullanıcının.
+- **main'de build/test yeniden koşulmadı.** Arka planda Faz 5 süiti koşuyor ve CPU güç limiti paylaşılıyor. main'in ağacı phase-4-mission'la aynı.
+### Sırada ne var
+Faz 5 kapısı ve onayı. Repoyu public yapma ve e-posta kararı kullanıcıda.
+
+## 2027-01-01 — Faz 5, blok 2: süit, bir kapanma ve dört hata
+
+### Ne yaptım
+- **Süit:** On süit gecesi 31.12'de 09:31–14:06 arasında koştu. Her gece bitince ham kayıtlarını commit'ledim. s109'un ilk denemesi açılışta takıldı; kuralı gereği saklandı ve süitin sonunda yeniden koştu.
+- **Kapanma:** Makine 14:07'de, son gece bittikten bir dakika sonra kapandı. 01:00'de açılınca son gecenin dosyalarını denetleyip commit'ledim (`af43827`).
+- **Skorlama:** Süiti dondurulmuş mutabakatla (`c9e4f6f`), temiz bir checkout'tan (`a58238b`) tek seferde skorladım. 80 farkın 76'sı bulundu, 4 FP, 4 FN, F1 0.95. 20 tuzağın 20'si tutuldu (`90bb86d`).
+- **Analiz:** Dört hatanın dördünü de açıklayıp `docs/05` §3'e yazdım.
+- **Bekleme sırasında eklenenler:** iki tanı aracı (`explain_errors.py`, `phase5_perception.sh`), `summary.md` tablosu ve iki gece analizi (s103 detector çıkışı, s105 kapsama).
+
+### Neden böyle
+- **Neden her geceyi biter bitmez commit'ledim?** Ham kayıt, iddianın kanıtı. Gece bitip sonuç henüz görülmemişken commit'lemek, "sonuca bakıp seçtim" şüphesini ortadan kaldırıyor. Kapanma bunun değerini hemen gösterdi: commit'lenmemiş tek gece (s109'un ikinci denemesi) denetlenmeden kullanılamazdı.
+- **"Tek commit" sapmasını durdurup baştan koşmak yerine kanıtladım.** §1.2 tüm gecelerin tek commit'te koşacağını söylüyordu. Süit sürerken commit attığım için geceler on ayrı commit'te koştu. §6.6'nın derdi deney tasarımının değişmesi. Gecenin çalıştırdığı kod ise hiç değişmedi: `git diff --stat e8d8d10 af43827` o yollar üzerinde boş. Bu yüzden sapmayı sonuçlara yazdım, süiti tekrarlamadım.
+- **Hataları düzeltmeden raporladım.** Yanlış eşleşmeler, aynı SKU'dan birden çok aday olduğunda çıkıyor. Post-hoc analiz bunu tam olarak gösteriyor: seçim olan 2 eşleşmenin 2'si de yanlış, seçim olmayan 18'in 18'i de doğru. Ama bu fikir test verisinden çıktı. Dondurulmuş motoru şimdi değiştirip aynı süitte ölçseydim, ön kaydın bütün değerini kaybederdim. Fikir yol haritasına gitti.
+- **Güven eğrisinin "tradeoff yok" çıkmasını olduğu gibi yazdım.** Dört FP'nin dördü de güven 1.0. Eşik yükseldikçe yalnızca TP kaybediliyor. Bu kötü bir haber değil, bilgi: güven formülü sayımı ve kapsamayı tartıyor, hatalar ise eşleştirmeden geliyor.
+- **Kendi hatalarım:**
+  - Bir usage mesajındaki kesme işareti (`folders'`), bash'in `${2:?...}` genişletmesinde iki satırı birleştirdi. `RESULTS` atanmadı; çalıştırınca yakalandı.
+  - Suite script'i gate_lib'in `log`'unu `OUT` tanımsızken çağırıyordu; satırlar hiç yazılmadı. Süitten sonra düzelttim (`90e02a0`).
+  - Bir commit mesajında yanlış revizyon yazdım; push'tan önce düzelttim.
+
+### Yeni kavram
+**Lifecycle node ve bringup.** Nav2 sunucuları lifecycle node: `unconfigured → inactive → active` durumlarından servis çağrılarıyla geçiyorlar (`change_state`). `lifecycle_manager` bu çağrıları sırayla yapıyor (controller, smoother, planner, …) ve her birinin cevabını bekliyor. s109'un ilk denemesinde planner_server 40 ms'de configure oldu ama cevabı DDS'te kayboldu ("failed to send response … (timeout)"). Muhtemel sebep, cevap yazıcısının istemcinin okuyucusunu henüz keşfetmemiş olması. Manager cevabı hiç almadığı için sonraki node'lara geçmedi, bt_navigator hiç aktive olmadı. Ders şu: bringup'ı "launch başladı" ile değil, kritik node'un `active` durumuyla doğrulamak, ve bunu bir zaman aşımına bağlamak. Gece script'i tam bunu yaptığı için takılma 5 dakikada yakalandı ve gece tekrarlandı.
+
+### Kayıt kararları (gece kuralı: onay beklemeden önerilen seçeneği uyguladım)
+- **s109'un ikinci denemesini geçerli saydım.** Önce denetledim: `run.txt` sonuna kadar yazılmış, iki gz dosyası da `gzip -t`'den geçiyor, sighting sayısı detector'ın saydığına eşit, scan log `survey.json` ile tutarlı.
+- **"On commit" sapmasını kullanıcı kararı gerektiren bir §6.6 sapması saymadım,** çünkü gece kodu değişmedi. Faz 5 PR'ı bu yüzden merge edilecek. Sapma `docs/05` §3.1'de yazılı.
+- **"Belirsiz eşleşme" işaretini motora eklemedim;** yeni bir held-out süitle ölçülmeli.
+- **Grafik etiketi çakışmasını final skorlamadan önce düzelttim** (`a58238b`). Yalnızca çizim değişti, sayılar aynı; doğrulaması skorlamanın ilk ve son koşusunun birebir aynı birleşik sayıları.
+- **s101'i, dondurma commit'lendikten sonra scratch'te skorladım.** Amaç araçları Faz 5 verisinde erken denemekti; sonuç (8/8) hiçbir şeyi değiştirmedi.
+
+### Sırada ne var
+Faz 5 kapı özeti, PR ve main'e merge, ardından Faz 6.
+
+## 2027-01-01 — Faz 5 kapısı: mutabakat ve ölçüm
+
+### Kapı kriteri ve kanıt
+CLAUDE.md §4'teki kriter: "`results/` altında 10+ senaryonun sonucu, fark tipine göre P/R/F1 tablosu, ve en az bir tradeoff eğrisi. Rapordaki her sayı bir sonuç dosyasından izlenebilir olmalı." Deney tasarımı ilk geceden önce (`e8d8d10`), mutabakat skorlamadan önce (`c9e4f6f`, `6d379f8`) commit'lendi.
+
+| # | Kriter | Sonuç | Kanıt |
+|---|---|---|---|
+| 1 | 10+ senaryonun sonucu | geçti: 10 sayılan gece (s101–s110), her biri skorlu | `results/phase5/s1xx-*`, `results/phase5/suite/<s>-score.json` |
+| 2 | Fark tipine göre P/R/F1 tablosu | geçti | `results/phase5/suite/summary.md` |
+| 3 | En az bir tradeoff eğrisi | geçti: iki eğri (dedup toleransı, güven eşiği) | `sweep_tolerance.png/.json`, `sweep_confidence.png/.json` |
+| 4 | Her sayı bir sonuç dosyasından izlenebilir | geçti: `docs/05` §3 her sayının dosyasını adlandırıyor; toplam ve aralıklar `numbers.py` → `numbers.txt` | `docs/05-reconcile.md` §3 |
+
+Ham çıktı (`results/phase5/suite/run.txt`, `score_suite`, `a58238b`):
+```
+s101: TP 8 FP 0 FN 0, traps sprung 0, coverage 0.9333
+s102: TP 8 FP 0 FN 0, traps sprung 0, coverage 0.9333
+s103: TP 8 FP 0 FN 0, traps sprung 0, coverage 0.9333
+s104: TP 8 FP 0 FN 0, traps sprung 0, coverage 0.9333
+s105: TP 8 FP 0 FN 0, traps sprung 0, coverage 0.9111
+s106: TP 6 FP 2 FN 2, traps sprung 0, coverage 0.9333
+s107: TP 8 FP 0 FN 0, traps sprung 0, coverage 0.9333
+s108: TP 8 FP 0 FN 0, traps sprung 0, coverage 0.9111
+s109: TP 6 FP 2 FN 2, traps sprung 0, coverage 0.9333
+s110: TP 8 FP 0 FN 0, traps sprung 0, coverage 0.9333
+suite: 10 nights; TP 76 FP 4 FN 4; precision 0.95, recall 0.95, F1 0.95
+```
+`summary.md`'den:
+```
+| | TP | FP | FN | Precision | Recall | F1 |
+| missing | 19 | 1 | 1 | 0.95 | 0.95 | 0.95 |
+| extra | 19 | 1 | 1 | 0.95 | 0.95 | 0.95 |
+| wrong_sku | 20 | 0 | 0 | 1.0 | 1.0 | 1.0 |
+| misplaced | 18 | 2 | 2 | 0.9 | 0.9 | 0.9 |
+| all | 76 | 4 | 4 | 0.95 | 0.95 | 0.95 |
+```
+Tanı dosyalarından (`numbers.txt`, `pairing_ambiguity.txt`):
+```
+pallets (perception diagnostic, all nights): 1023 visible, 1023 counted right of 1023 counted; 20 hidden; per night recall 1.0 to 1.0, precision 1.0 to 1.0
+20 misplaced findings; 2 had a choice; 2 wrong; 2 wrong with a choice; 0 wrong without one
+```
+Sapmalar (`docs/05` §3.1): geceler on commit'te koştu ama gece kodu değişmedi; s109'un ilk denemesi lifecycle cevabı kaybolduğu için sayılmadı; s103'te detector kapanışta 1 ile çıktı (veri kaybı yok); suite döngüsünün kendi satırları yazılmadı (düzeltildi); makine son geceden bir dakika sonra kapandı (dosyalar denetlendi).
+
+### Ne yaptım
+Faz 5'in tamamı:
+- **Deney tasarımı:** önce yazıldı (`docs/05` §1).
+- **Marker düzeltmesi:** plakalarda kod artık yalnızca ön yüzde.
+- **Mutabakat motoru (`nightcount_reconcile`):** sayımları ERP ile karşılaştırıyor ve kapsama asimetrisini (varlık için bir okuma, yokluk için kapsama) slot düzeyinde uyguluyor. `wrong_sku` ve `misplaced` eşleştirmesini yapıyor ve her bulguya güven veriyor.
+- **Skorlama (`score_reconcile`, `score_suite`, `plot_suite`):** cevap anahtarına bire bir eşleşme, türe göre P/R/F1, tuzaklar, iki tarama.
+- **Ölçüm:** on gecelik süitin sonucu F1 0.95, wrong_sku 20/20, tuzaklar 20/20.
+
+### Neden böyle
+- **Ön kayıt.** Ne ölçüleceğini, nasıl sayılacağını ve hangi gecenin sayılacağını sonuçları görmeden yazdım; motoru da test verisini görmeden dondurdum. Bu yüzden 0.95 test verisine göre ayarlanmış bir sayı değil. Gördükten sonra çıkan iyileştirme fikri (belirsiz eşleşme) ölçülmüş gibi sunulmuyor.
+- **İki eğri.** Tolerans eğrisi gerçek bir fiziksel sınırı gösteriyor: 0.05 m'de paletler bölünüyor, 1.0 m'de aynı SKU'lu komşular (0.87 m) birleşiyor. Güven eğrisi ise beklenenin tersini gösteriyor. İkisini de yayınlamak, yalnızca "iyi görüneni" seçmekten daha dürüst.
+- **Algıyı ayrıca skorladım.** Bir FN'in "görülmedi"den mi "yanlış eşleşti"den mi geldiğini ayırmak gerekiyordu. 1023/1023 sonucu, hataların tamamını mutabakatın eşleştirme kuralına bağladı.
+
+### Yeni kavram
+**Costmap inflation, sensör geometrisini de değiştiriyor.** Nav2'nin inflation layer'ı her engelin çevresine, uzaklaştıkça azalan bir maliyet yayıyor. Planner ve controller da bu maliyeti en aza indirecek şekilde engelden uzak duruyor. Dar bir koridorda bir tarafa konan occluder, robotu karşı rafa 0.2–0.3 m yaklaştırdı (s105'te koridor ortasından 0.23–0.46 m güneyde, s101'de 0.00–0.23 m). Kameralar rafa yaklaşınca tam karşıdaki slotun üst seviyeleri görüş alanından çıktı. Yani navigasyon parametresi gibi görünen bir şey (inflation radius) doğrudan kapsamayı belirliyor. CLAUDE.md'nin "dar koridorlarda inflation radius en sık yapılan hata" uyarısının algı tarafındaki karşılığı bu.
+
+### Faz 5'in en önemli 3 öğrenimi
+1. **Hata analizi metrik kadar değerli.** F1 0.95 tek başına "iyi" diyor. Dört hatanın tek tek açıklanması ise ne yapılacağını söylüyor: hataların tamamı, aynı SKU'dan birden çok aday varken yapılan en-yakın eşleştirmeden geliyor. Algı kusursuzdu, kapsama dürüsttü, tuzakların hepsi tutuldu.
+2. **Güven değeri, hatanın olduğu yeri ölçmeli.** Güven formülü sayımın ve kapsamanın kalitesini tartıyor. Hatalar ise eşleştirme kararından çıktı, bu yüzden dört FP'nin dördü de güven 1.0 aldı. Bir güven değeri, sistemin gerçekte nerede yanıldığını modellemiyorsa eşiği bir tradeoff vermez, sadece recall kaybettirir.
+3. **Ham kayıt, kanıtın ta kendisi.** Her geceyi bitince commit'lemek; başarısız denemeyi saklamak; kapanmadan sonra dosyaları denetlemek; skorlamayı temiz checkout'tan, çıktıyı repo dışına yazıp yapmak. Bunların hepsi "bu sayı nereden geldi" sorusuna bir commit ile cevap verebilmek için. Bir makine kapanması bile sonucu şüpheli hale getirmedi.
+
+**Birini daha derin anlatayım mı?** (Bu soru sabaha kalıyor; gece talimatı gereği PR'ı açıp Faz 6'ya geçiyorum.)
+
+### Sırada ne var
+- Faz 5 PR'ı ve main'e merge.
+- Faz 6 (rapor, CI, README) için `phase-5-reconcile`'dan açılan `phase-6-report` dalı: gece raporu (HTML), GitHub Actions CI, README.
+- Docker bu makinede kurulu değil ve kurulumu sudo istiyor. `docker compose up` kriteri sabaha, kullanıcının kararına kalıyor.
+
+Açık takip işleri:
+- belirsiz eşleşmeyi işaretlemek (yeni bir held-out süitle ölçülmeli);
+- detector'ın kapanıştaki RuntimeError'ı;
+- lifecycle bringup'ta kaybolan cevap;
+- Faz 4'ten kalanlar (gerekçe kuralı, dropout'ların nedeni).
