@@ -11,6 +11,7 @@ WORK="${2:-$(mktemp -d)}"
 WAIT="${3:-240}"   # s to wait for the first message of each topic
 cd "$ROOT"
 mkdir -p "$WORK"
+WORK="$(cd "$WORK" && pwd)"   # sim.launch.py reads a relative world as a name in its worlds/
 [ -f "$WORK/$SCENARIO/world.sdf" ] || ros2 run nightcount_eval generate_scenario \
   "scenarios/$SCENARIO.yaml" --out "$WORK/$SCENARIO" > /dev/null || exit 1
 
