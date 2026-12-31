@@ -8,7 +8,9 @@ Geometry, from the layout (config/warehouse_layout.yaml) and the constants below
   and its QR label sits in the middle of the load's front face.
 - A location marker is a plate centred in its bay: for level 2 and up on the front face of the
   beam the level stands on; for the floor level standing on the floor at the rack front, its
-  top at 0.105 m, below the LiDAR's scan plane (about 0.13 m).
+  top at 0.105 m, below the LiDAR's scan plane (about 0.13 m). Its code is printed on the front
+  only: the plate is a thin coded box in front of a blank one (a textured box shows its texture
+  on every face, and the floor-level codes were read from behind, through the rack).
 - An occluder, a stack of empty pallets left in the aisle, stands in front of a floor-level
   slot and hides that pallet's label from a camera in the aisle. It may also hide labels of
   the same bay from some viewpoints; it has no label of its own.
@@ -25,7 +27,7 @@ PLATE = 0.002                # label plate thickness
 OCCLUDER = (1.2, 0.8, 1.0)   # x, y, z [m]: seven empty 1.2 x 0.8 m pallets, stacked
 OCCLUDER_GAP = 0.05          # between the rack front and the occluder
 COLORS = {'base': '0.55 0.4 0.25 1', 'load': '0.75 0.62 0.45 1', 'occluder': '0.5 0.36 0.22 1',
-          'blocker': '0.85 0.6 0.1 1'}
+          'blocker': '0.85 0.6 0.1 1', 'plate_back': '0.8 0.8 0.8 1'}
 # A forklift with its load parked across an aisle, in front of a bay: length along the aisle,
 # the gap it leaves to each rack front (less than the robot's 0.24 m radius), and its height.
 BLOCKER = {'length': 1.2, 'gap': 0.1, 'height': 2.2}   # [m]
@@ -136,8 +138,13 @@ def scene_sdf(warehouse, locations, pallets, hidden, blockers=()):
         pose = g.marker_pose(loc)
         texture = f'textures/marker_{loc.marker_id:03d}.png'
         textures[texture] = ('aruco', loc.marker_id)
-        markers.append(_box(f'marker_{loc.address}', pose, (PLATE, MARKER_SIZE, MARKER_SIZE),
+        x, y, z, yaw = pose
+        n, half = g.frame(loc.rack)[2], PLATE / 2   # the front half carries the code
+        size = (half, MARKER_SIZE, MARKER_SIZE)
+        markers.append(_box(f'marker_{loc.address}_code', (x, y + n * half / 2, z, yaw), size,
                             texture=texture, collision=False))
+        markers.append(_box(f'marker_{loc.address}_back', (x, y - n * half / 2, z, yaw), size,
+                            color=COLORS['plate_back'], collision=False))
         poses['markers'][loc.address] = tuple(round(v, 4) for v in pose)
     models = [_model('location_markers', markers)]
     w, d, base, load = PALLET['width'], PALLET['depth'], PALLET['base'], PALLET['load']
