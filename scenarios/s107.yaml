@@ -1,0 +1,18 @@
+# Scenario s107: Phase 5 suite (s101-s110), s001's spec with another seed: two of each
+# kind of discrepancy in the Phase 1 warehouse. Held out: not looked at while the
+# reconciliation is built (docs/05-reconcile.md).
+# Generate: scripts/shell.sh ros2 run nightcount_eval generate_scenario scenarios/s107.yaml
+name: s107
+seed: 107
+layout: warehouse            # nightcount_sim/config/warehouse_layout.yaml
+catalog:
+  skus: 40                   # SKU-0001 .. SKU-0040
+stock:
+  fill: 0.6                  # share of locations the ERP lists as occupied
+  pallets: [1, 3]            # an occupied location holds 1 to 3 pallets of one SKU
+discrepancies:               # the world differs from the ERP by exactly these
+  missing: 2                 # a listed pallet is not there
+  extra: 2                   # a pallet stands in a location the ERP lists as empty
+  wrong_sku: 2               # a listed pallet holds another SKU
+  misplaced: 2               # a listed pallet stands in another location, one the ERP lists as empty
+  occluded: 2                # a listed pallet is there but hidden from the aisle: a trap
