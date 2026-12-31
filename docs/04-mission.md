@@ -5,7 +5,106 @@ coverage report shows the locations it hides as `not_surveyed`.
 
 ## Results
 
-RESULTS_PLACEHOLDER
+Gate runs, both scored for all racks with the 2.5 m counting rule:
+[`results/phase4/s001-20261231-072209`](../results/phase4/s001-20261231-072209) (s001, the full
+night, code `7bf247d`) and [`results/phase4/s001_blocked-20261231-080859`](../results/phase4/s001_blocked-20261231-080859)
+(s001_blocked, aisle 2 closed by a forklift at bay 3, code `1f85ee0`, the second attempt: see
+below). One scenario each: checks of the mission, not metrics to publish (Phase 5 runs ten or
+more seeds).
+
+| | s001 | s001_blocked |
+|---|---|---|
+| Survey completed, robot back at the dock | yes | yes |
+| Goals reached | 49 of 49 (48 waypoints + dock) | 49 of 49 (40 forward, 8 in recovery, dock) |
+| Runs driven to the last waypoint without a blocked step | 6 of 6 | 4 of 6 |
+| Blocked steps found (planner's path vs straight line) | none | 2: aisle 2, both directions, before the forklift (37.7 m planned for 2.8 m) |
+| Unfinished runs finished from the far end | none needed | 2 of 2 |
+| Locations surveyed | 84 / 90 (93.3%) | 78 / 90 (86.7%) |
+| Locations not surveyed, against the expectation written beforehand | 6, all as expected | 12, all as expected |
+| Scans logged / dropped / unchecked (empty camera-side LiDAR face) | 3265 / 4 / 173 | 5654 / 5 / 451 |
+| Pallets counted right, all racks (110 visible) | 110, precision 1.0 | 109, precision 1.0 |
+| Hidden pallets read (2 hidden) | 0 | 0 |
+| Location markers counted right (90) | 90, precision 1.0 | 86, precision 0.9885 (one false marker) |
+| Sim time / wall time / RTF | 652.94 s / 1772.56 s / 0.368 | 1130.6 s / 3100.95 s / 0.365 |
+| PL1 at the end of each goal (min-max) | 10-26 W | 10-25.5 W |
+
+**Gate passed.** Both conditions written before the runs (§6) hold.
+- *Run 1:* the survey completed, all six runs were driven to their last waypoint without a
+  blocked step, the robot went back to the dock, and the coverage report and the perception score
+  were written.
+- *Run 2:* both aisle 2 runs stopped before the forklift with a blocked step: the east-bound run
+  after its waypoint at x = 6.95, the west-bound one after x = 9.65. The recovery finished each
+  from the other end. The coverage report lists the six locations of bay 3 in racks C and D as not
+  surveyed, beside the six behind the occluders, and surveys the other 78. So every location is
+  surveyed or listed with a reason. In [`expected.txt`](../results/phase4/s001_blocked-20261231-080859/expected.txt): "surveyed 78/90;
+  expected 78/90", all twelve "as expected".
+
+Two things did not go as written:
+- *The two runs were not at the same commit.* §6 planned both at one.
+  - Run 2's first attempt, at `273b1d2`, failed at its first goal: Fast DDS dropped the planner's
+    goal response. The attempt is kept, with the planner's log line, in
+    [`s001_blocked-20261231-075457`](../results/phase4/s001_blocked-20261231-075457).
+  - The fix (`f23f62c`) sends a goal again when its response is lost, up to 4 times, and counts
+    the resends. It changed `navigator.py` and added one field to `survey.json`. Nothing else in
+    `src/` or `scripts/` changed between the runs (`git diff --stat 7bf247d 1f85ee0 -- src
+    scripts`).
+  - Run 2 lost no goal response (`lost_goal_responses: 0`), so every goal in either run went
+    through the code path run 1 used.
+- *Slot 2's reason was forecast wrong.* §6 said the middle slots of C03 and D03 could never be in
+  view. They were, while the robot turned on the spot at the stops either side of the forklift.
+  - Slot 2 of C03-02 was in view in 20 scans and slot 2 of D03-02 in 16; neither was ever seen.
+  - In scans where the LiDAR's camera-side face returned anything, the forklift blocked the beam:
+    5 and 3 scans.
+  - The other scans had an empty face: 15 and 13 ([`slot_views_C03-02_2.txt`](../results/phase4/s001_blocked-20261231-080859/slot_views_C03-02_2.txt)).
+
+  By the rule of §4.4 the reason therefore reads `view unchecked: LiDAR face empty`, not
+  `view blocked`. The slots are not surveyed either way, but the reason says less than it could
+  (Limitations).
+
+**Run 2's perception misses are the slots the coverage report flags.**
+- *P0064*, the one visible pallet not read, stands in D03-01 slot 1. The report calls that slot
+  `view blocked`: O2 shadows it from the west and the forklift from the east. Run 1, with no
+  forklift, read it.
+- *The four markers not read* (C03-01, C03-02, D03-01, D03-02) sit at x = 8.3, right behind the
+  forklift. The level-3 markers of the same bays are above the forklift's 2.2 m, and perception
+  read them.
+
+In Phase 5 these become `not_surveyed`, not `missing`.
+
+**One false marker.** Run 2 counted a marker 85 on rack E, at (14.11, 3.53, 1.20), where there is
+none; the real marker 85 is on rack F, across the aisle.
+- It rests on a single sighting: 1.37 m away and 47.4° off the normal, with a corner fit off by a
+  reprojection error of 4.09 px. In the same frame, the real marker 73 fitted to 0.10 px.
+- Its crop ([`false_marker_85.jpg`](../results/phase4/s001_blocked-20261231-080859/false_marker_85.jpg)) holds no marker. The detector found
+  a four-cornered outline where there is no marker and decoded a valid code inside it.
+- The 2.5 m rule cannot reject it, since it is close. A count resting on one sighting with a bad
+  corner fit can be rejected: that is the job of Phase 5's confidence value.
+
+**LiDAR dropouts come with turning** ([`dropouts_and_turning.txt`](../results/phase4/s001_blocked-20261231-080859/dropouts_and_turning.txt)).
+Run 2 left 451 scans unchecked against 173 in run 1. It also turned more, round the forklift and
+back. The count below is limited to the aisles, where the cameras' side always has a rack front
+within reach:
+
+| Robot | Scans | Empty face |
+|---|---|---|
+| Not turning (yaw rate under 0.05 rad/s) | 3312 | 4 (0.1%) |
+| Turning | 444 | 88 (13.6% to 39.4% by yaw-rate band, rising with the rate) |
+
+Why a turning sensor loses whole faces I have not found out; this is measured, not explained.
+Coverage pays for it where the robot turns in front of a slot, as at the forklift.
+
+**The 2.5 m counting rule on data it was not chosen on.** Phase 3 picked the rule after seeing
+aisle 1's data (`docs/03-perception.md` §7.2). Run 1 is its first test on all six racks: every
+visible pallet and every marker counted once, none outside its rack. In Phase 3, without the
+rule, pass 1 counted 41 marker clusters in racks A and B for their 30 markers, and 60 more
+elsewhere. Run 2 counted nothing outside a rack either. Its one false marker is a detection
+error close up, which a range rule is not meant to catch (above). One scenario per run; Phase 5's
+suite is the real test.
+
+**What the 2D check cost** ([`blocked_slots_read.txt`](../results/phase4/s001-20261231-072209/blocked_slots_read.txt)):
+of the six slots run 1 reported `view blocked`, four hold a pallet. Two are the hidden ones
+(P0022, P0061), which perception never read; the other two (P0026 on B01-03, P0063 on D02-02)
+stand above the occluders, and perception read and counted them.
 
 ## 1. The coverage plan (`coverage.py`)
 
@@ -106,6 +205,8 @@ neither seen nor blocked, and the report lists these scans. Before this rule, th
 slot D02-01/3 came out covered, from 7 dropout scans alone
 ([`without_dropout_rule.txt`](../results/phase4/smoke-s001-20261231-064343/without_dropout_rule.txt)).
 
+In gate run 2 they came mostly while the robot turned (Results).
+
 The dropouts matter for navigation too: with `inf_is_valid: True` (Phase 1) a beam without a
 return clears the costmap along it, so a dropout can wipe a night obstacle from the obstacle
 layer for a moment. The racks are in the static layout layer and are not affected.
@@ -196,9 +297,18 @@ scripts/shell.sh ros2 run nightcount_mission coverage_report results/phase4/<run
   once the LiDAR has seen it (3.5 m). An obstacle farther away when a step is checked passes the
   check; the robot then fails to reach the waypoint, which stops the run in the same way, only
   later.
-- **The GPU LiDAR drops faces** (§4.3). Scans with an empty camera-side face are left unchecked,
-  which costs coverage if they bunch up in one place; with `inf_is_valid` they also wipe night
-  obstacles from the obstacle layer for a moment.
+- **The GPU LiDAR drops faces** (§4.3), mostly while the robot turns. In gate run 2, inside the
+  aisles, 0.1% of the scans taken while it was not turning had an empty camera-side face,
+  against 13.6% to 39.4% while it turned. Scans with an empty face are left unchecked. That
+  costs coverage where the robot turns in front of a slot. With `inf_is_valid` they also wipe
+  night obstacles from the obstacle layer for a moment.
+- **The reason follows the majority of a slot's views.** By §4.4, a slot that was never seen
+  reads `view unchecked` when it has more unchecked views than blocked ones. Behind the
+  forklift, slot 2 was blocked in every scan whose LiDAR face returned anything, yet it reads
+  `view unchecked`, because most of its views came while the robot turned. A slot with blocked
+  views and not one clear view could read `view blocked` whatever its unchecked count. Changing
+  that changes only the reason, never surveyed or not; it is left for a later decision, not made
+  after the gate.
 - **Simulation artefacts.** The marker plates show their code on both faces (Phase 3); coverage
   does not depend on perception, so this does not change it, and the 2.5 m counting rule keeps
   reads from behind out of the counts. To be fixed in the scene generator before Phase 5.
