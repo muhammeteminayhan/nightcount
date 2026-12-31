@@ -27,6 +27,12 @@ STATUS = {GoalStatus.STATUS_SUCCEEDED: 'succeeded', GoalStatus.STATUS_ABORTED: '
           GoalStatus.STATUS_CANCELED: 'canceled'}
 SERVER_TIMEOUT_S = 60.0   # wall time for a server to answer one request
 MIN_RTF = 0.05            # a simulation slower than this counts as stalled
+GOAL_RESPONSE_TIMEOUT_S = 15.0   # wall time for an action server to accept or reject a goal
+GOAL_ATTEMPTS = 4                # sends of one goal before a lost answer is an error
+
+
+class NoAnswer(RuntimeError):
+    """A server did not answer within the wall-time backstop."""
 
 
 def yaw_of(q):
@@ -43,6 +49,7 @@ class Navigator:
         self.tf = tf2_ros.Buffer()
         self.tf_listener = tf2_ros.TransformListener(self.tf, node)
         self.recoveries = 0
+        self.lost_goal_responses = 0
 
     def sim_now(self):
         return self.node.get_clock().now()
@@ -54,9 +61,31 @@ class Navigator:
             if deadline is not None and self.sim_now() >= deadline:
                 return False
             if time.monotonic() > wall_end:
-                raise RuntimeError(f'no answer within {wall_timeout_s:.0f} s of wall time')
+                raise NoAnswer(f'no answer within {wall_timeout_s:.0f} s of wall time')
             rclpy.spin_until_future_complete(self.node, future, timeout_sec=0.1)
         return True
+
+    def send_goal(self, client, goal, **kwargs):
+        """
+        Send a goal and return its handle; send it again if the server's answer was lost.
+
+        Fast DDS in Humble can drop an action server's goal response when the server has not
+        yet discovered the client's reader for it ("Failed to send goal response ... (timeout):
+        client will not receive response" in the server's log), and the client never hears
+        back. Seen once, at the first goal of a Phase 4 gate run.
+        """
+        for attempt in range(1, GOAL_ATTEMPTS + 1):
+            future = client.send_goal_async(goal, **kwargs)
+            try:
+                self.spin_until(future, wall_timeout_s=GOAL_RESPONSE_TIMEOUT_S)
+                return future.result()
+            except NoAnswer:
+                self.lost_goal_responses += 1
+                self.node.get_logger().warn(
+                    f'{client._action_name}: no goal response within '
+                    f'{GOAL_RESPONSE_TIMEOUT_S:.0f} s of wall time (send {attempt} of '
+                    f'{GOAL_ATTEMPTS})')
+        raise NoAnswer(f'{client._action_name}: no goal response after {GOAL_ATTEMPTS} sends')
 
     def wait_for_servers(self, timeout_s=60.0):
         """Wait (wall time, at startup) for the action servers, /clock and localization."""
@@ -102,9 +131,7 @@ class Navigator:
     def plan_length(self, goal):
         """Ask the planner for a path from the robot's pose to goal; return its length or None."""
         request = ComputePathToPose.Goal(goal=self.pose_msg(*goal), use_start=False)
-        handle_future = self.planner.send_goal_async(request)
-        self.spin_until(handle_future)
-        handle = handle_future.result()
+        handle = self.send_goal(self.planner, request)
         if not handle.accepted:
             return None
         result_future = handle.get_result_async()
@@ -120,10 +147,8 @@ class Navigator:
 
     def drive(self, goal, budget):
         """Send the goal to navigate_to_pose; return how it ended, as a status for classify."""
-        handle_future = self.nav.send_goal_async(
-            NavigateToPose.Goal(pose=self.pose_msg(*goal)), feedback_callback=self.on_feedback)
-        self.spin_until(handle_future)
-        handle = handle_future.result()
+        handle = self.send_goal(self.nav, NavigateToPose.Goal(pose=self.pose_msg(*goal)),
+                                feedback_callback=self.on_feedback)
         if not handle.accepted:
             return 'rejected'
         result_future = handle.get_result_async()

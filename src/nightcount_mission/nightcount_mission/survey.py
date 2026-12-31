@@ -187,6 +187,7 @@ def main(argv=None):
             'rtf': round(sim_s / wall_s, 3) if wall_s > 0 else None,
             'scan_log': os.path.relpath(os.path.abspath(args.log), root),
             'scans_logged': node.logged, 'scans_dropped': node.dropped,
+            'lost_goal_responses': node.navigator.lost_goal_responses,
             'runs': summary, 'goals': entries}
         os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
         with open(args.out, 'w') as f:
