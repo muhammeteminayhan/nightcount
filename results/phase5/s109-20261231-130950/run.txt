@@ -1,0 +1,8 @@
+13:09:50 phase5_night: commit b0df977; scenario generated/scenarios/s109; logs /home/eminayhan/nightcount/log/phase5/s109-20261231-130950
+13:09:50 scenario world.sdf sha256 2aa48084cf2d8121
+13:09:50 start: PL1 26 W, load 5.23 5.82 6.13
+13:14:51 /bt_navigator not active after 5 min; see /home/eminayhan/nightcount/log/phase5/s109-20261231-130950/launch.log
+13:14:51 run_group: SIGINT to process group 184237
+13:15:01 run_group: group 184237 stopped, no nightcount Gazebo left
+13:15:01 foreign Gazebo samples during the run: 0
+13:15:01 end: PL1 16 W, load 2.14 4.02 5.31

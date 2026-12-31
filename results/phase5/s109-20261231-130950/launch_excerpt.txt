@@ -1,0 +1,17 @@
+# Lines of log/phase5/s109-20261231-130950/launch.log (the log folder is not committed), with their line numbers:
+# the navigation lifecycle manager asked planner_server to configure; planner_server configured
+# but could not send its answer, so the manager waited, and bt_navigator was never activated.
+40:[lifecycle_manager-19] [INFO] [1798711790.804506502] [lifecycle_manager_navigation]: Creating
+41:[lifecycle_manager-19] [INFO] [1798711790.806714833] [lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+128:[lifecycle_manager-19] [INFO] [1798711791.177516941] [lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
+129:[lifecycle_manager-19] [INFO] [1798711791.177548704] [lifecycle_manager_navigation]: [34m[1mConfiguring controller_server[0m[0m
+148:[lifecycle_manager-19] [INFO] [1798711791.200209052] [lifecycle_manager_navigation]: [34m[1mConfiguring smoother_server[0m[0m
+152:[lifecycle_manager-19] [INFO] [1798711791.210963083] [lifecycle_manager_navigation]: [34m[1mConfiguring planner_server[0m[0m
+159:[planner_server-14] [INFO] [1798711791.869932431] [planner_server]: Configuring
+171:[planner_server-14] [INFO] [1798711791.907476845] [planner_server]: Configuring plugin GridBased of type NavfnPlanner
+172:[planner_server-14] [INFO] [1798711791.908271804] [planner_server]: Planner Server has GridBased  planners available.
+173:[planner_server-14] [WARN] [1798711792.018182722] [planner_server.rclcpp]: failed to send response to /planner_server/change_state (timeout): client will not receive response, at ./src/rmw_response.cpp:154, at ./src/rcl/service.c:314
+222:[bt_navigator-16] [WARN] [1798711906.355737283] [bt_navigator.rclcpp]: failed to send response to /bt_navigator/get_state (timeout): client will not receive response, at ./src/rmw_response.cpp:154, at ./src/rcl/service.c:314
+223:[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+272:[lifecycle_manager-19] [INFO] [1798712091.492555056] [lifecycle_manager_navigation]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_navigation)
+337:[ERROR] [lifecycle_manager-19]: process has died [pid 184290, exit code -9, cmd '/opt/ros/humble/lib/nav2_lifecycle_manager/lifecycle_manager --ros-args --log-level info --ros-args -r __node:=lifecycle_manager_navigation --params-file /tmp/launch_params_c_
