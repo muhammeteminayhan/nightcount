@@ -1,0 +1,22 @@
+# tail of log/phase5/s103-20261231-102733/detector.log (the log folder is not committed)
+label_detector: 9006 frames, 8315 sightings, 0 without a transform
+Traceback (most recent call last):
+  File "/home/eminayhan/nightcount/install/nightcount_perception/lib/nightcount_perception/label_detector", line 33, in <module>
+    sys.exit(load_entry_point('nightcount-perception==0.0.0', 'console_scripts', 'label_detector')())
+  File "/home/eminayhan/nightcount/install/nightcount_perception/lib/python3.10/site-packages/nightcount_perception/label_detector.py", line 187, in main
+    rclpy.spin(node)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 229, in spin
+    executor.spin_once()
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 812, in spin_once
+    self._spin_once_impl(timeout_sec)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 809, in _spin_once_impl
+    raise handler.exception()
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/task.py", line 309, in _execute_coroutine_step
+    result = coro.send(None)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 478, in handler
+    arg = take_from_wait_list(entity)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 400, in _take_subscription
+    msg_info = sub.handle.take_message(sub.msg_type, sub.raw)
+RuntimeError: Unable to convert call argument to Python object (compile in debug mode for details)
+[ros2run]: Process exited with failure 1
+# sightings.jsonl.gz holds 8315 lines, as the summary line counts

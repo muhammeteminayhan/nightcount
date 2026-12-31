@@ -1,0 +1,75 @@
+{
+ "per_kind": {
+  "missing": {
+   "tp": 2,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0
+  },
+  "extra": {
+   "tp": 2,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0
+  },
+  "wrong_sku": {
+   "tp": 2,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0
+  },
+  "misplaced": {
+   "tp": 2,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0
+  }
+ },
+ "overall": {
+  "tp": 8,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0
+ },
+ "recall_where_covered": {
+  "found": 8,
+  "of": 8,
+  "recall": 1.0
+ },
+ "located": {
+  "located": 8,
+  "of": 8
+ },
+ "traps": {
+  "held": 2,
+  "sprung": 0,
+  "each": [
+   {
+    "pallet": "P0067",
+    "address": "E01-01",
+    "sprung": false
+   },
+   {
+    "pallet": "P0012",
+    "address": "A05-01",
+    "sprung": false
+   }
+  ]
+ },
+ "low_confidence": {
+  "findings": 0,
+  "tp": 0
+ },
+ "false_positives": [],
+ "false_negatives": []
+}

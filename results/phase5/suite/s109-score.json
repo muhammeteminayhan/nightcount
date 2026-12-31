@@ -1,0 +1,114 @@
+{
+ "per_kind": {
+  "missing": {
+   "tp": 1,
+   "fp": 1,
+   "fn": 1,
+   "precision": 0.5,
+   "recall": 0.5,
+   "f1": 0.5
+  },
+  "extra": {
+   "tp": 2,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0
+  },
+  "wrong_sku": {
+   "tp": 2,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0
+  },
+  "misplaced": {
+   "tp": 1,
+   "fp": 1,
+   "fn": 1,
+   "precision": 0.5,
+   "recall": 0.5,
+   "f1": 0.5
+  }
+ },
+ "overall": {
+  "tp": 6,
+  "fp": 2,
+  "fn": 2,
+  "precision": 0.75,
+  "recall": 0.75,
+  "f1": 0.75
+ },
+ "recall_where_covered": {
+  "found": 5,
+  "of": 6,
+  "recall": 0.8333
+ },
+ "located": {
+  "located": 8,
+  "of": 8
+ },
+ "traps": {
+  "held": 2,
+  "sprung": 0,
+  "each": [
+   {
+    "pallet": "P0006",
+    "address": "A02-01",
+    "sprung": false
+   },
+   {
+    "pallet": "P0055",
+    "address": "D02-01",
+    "sprung": false
+   }
+  ]
+ },
+ "low_confidence": {
+  "findings": 0,
+  "tp": 0
+ },
+ "false_positives": [
+  {
+   "kind": "missing",
+   "address": "C01-02",
+   "sku": "SKU-0007",
+   "found_sku": null,
+   "target": null,
+   "confidence": 1.0
+  },
+  {
+   "kind": "misplaced",
+   "address": "D02-03",
+   "sku": "SKU-0007",
+   "found_sku": null,
+   "target": "F02-01",
+   "confidence": 1.0
+  }
+ ],
+ "false_negatives": [
+  {
+   "kind": "missing",
+   "pallet": "P0059",
+   "key": [
+    "missing",
+    "D02-03",
+    "SKU-0007"
+   ],
+   "covered": false
+  },
+  {
+   "kind": "misplaced",
+   "pallet": "P0035",
+   "key": [
+    "misplaced",
+    "C01-02",
+    "SKU-0007",
+    "F02-01"
+   ],
+   "covered": true
+  }
+ ]
+}

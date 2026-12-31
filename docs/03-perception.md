@@ -377,4 +377,5 @@ To re-score those, unzip each into a directory as `sightings.jsonl` and pass the
 - **Marker plates show their code on the back as well** (§7.1). Each plate is a box whose texture
   covers every face, so the robot read rack C's level-1 plates from behind, from the next aisle.
   The 2.5 m limit leaves out those sightings, but the scene generator should put the code on the
-  front face only. That is to be fixed before Phase 5's suite.
+  front face only. That is to be fixed before Phase 5's suite. (Fixed in Phase 5, `40c7329`,
+  checked in `docs/05-reconcile.md` §1.6.)

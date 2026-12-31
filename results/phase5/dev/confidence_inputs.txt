@@ -1,0 +1,27 @@
+Summary: 1 package finished [14.3s]
+== s001: 110 counts with a pallet there, 0 without
+  real counts, sightings: n 110: min 16, 10% 23, median 32, 90% 42, max 69
+  real counts, closest_m: n 110: min 0.916, 10% 1.217, median 1.294, 90% 1.394, max 1.674
+  real counts, reprojection_px: n 110: min 0.09, 10% 0.22, median 0.255, 90% 0.295, max 0.35
+  real counts, score: n 110: min 0.913, 10% 1.0, median 1.0, 90% 1.0, max 1.0
+  false counts, sightings: none
+  false counts, closest_m: none
+  false counts, reprojection_px: none
+  false counts, score: none
+  covered slots with a visible pallet, seen when counted: n 108: min 17, 10% 29, median 33, 90% 43, max 51
+  covered slots with a visible pallet, seen when not counted: none
+  all covered slots, seen: n 264: min 9, 10% 29, median 33, 90% 40, max 51
+  median seen over all covered slots: 33.0
+== s001_blocked: 109 counts with a pallet there, 0 without
+  real counts, sightings: n 109: min 6, 10% 29, median 63, 90% 90, max 133
+  real counts, closest_m: n 109: min 0.91, 10% 1.195, median 1.285, 90% 1.399, max 1.972
+  real counts, reprojection_px: n 109: min 0.15, 10% 0.215, median 0.25, 90% 0.27, max 0.29
+  real counts, score: n 109: min 0.659, 10% 1.0, median 1.0, 90% 1.0, max 1.0
+  false counts, sightings: none
+  false counts, closest_m: none
+  false counts, reprojection_px: none
+  false counts, score: none
+  covered slots with a visible pallet, seen when counted: n 104: min 14, 10% 30, median 63, 90% 104, max 141
+  covered slots with a visible pallet, seen when not counted: none
+  all covered slots, seen: n 255: min 8, 10% 29, median 62, 90% 101, max 141
+  median seen over all covered slots: 62

@@ -7,7 +7,7 @@ import xml.etree.ElementTree as ET
 import pytest
 
 from nightcount_sim.scene import (BLOCKER, Geometry, MARKER_SIZE, OCCLUDER, OCCLUDER_GAP,
-                                  PALLET, scene_sdf)
+                                  PALLET, PLATE, scene_sdf)
 from nightcount_sim.warehouse import build, load_layout
 
 PACKAGE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -40,6 +40,34 @@ def test_markers_face_the_aisle_from_the_rack_front(warehouse, locations):
         assert x == pytest.approx(g.slot_x(loc.rack, loc.bay, 2))
         if loc.level == 1:
             assert z + MARKER_SIZE / 2 < LIDAR_PLANE, loc.address
+
+
+def test_marker_code_shows_on_the_front_face_only(warehouse, locations):
+    """A printed plate is blank on the back: a thin coded box in front of a plain one."""
+    g = Geometry(warehouse)
+    models, poses, _ = scene_sdf(warehouse, locations, [], [])
+    visuals = ET.fromstring(f'<world>{models}</world>').iter('visual')
+    by_address = {}
+    for v in visuals:
+        by_address.setdefault(v.get('name').split('_')[1], []).append(v)
+
+    def span(visual, n):
+        """(back, front) of a box along the plate's normal, towards the aisle."""
+        y = float(visual.find('pose').text.split()[1])
+        depth = float(visual.find('.//size').text.split()[0])
+        return n * y - depth / 2, n * y + depth / 2
+
+    for loc in locations:
+        _, _, n = g.frame(loc.rack)
+        y = g.marker_pose(loc)[1]
+        coded = [v for v in by_address[loc.address] if v.find('.//albedo_map') is not None]
+        plain = [v for v in by_address[loc.address] if v.find('.//albedo_map') is None]
+        assert len(coded) == 1 and len(plain) == 1, loc.address
+        (coded_back, coded_front), (plain_back, plain_front) = span(coded[0], n), span(plain[0], n)
+        assert coded_front == pytest.approx(n * y + PLATE / 2)   # the face read, where it was
+        assert plain_front == pytest.approx(coded_back)           # blank plate right behind it
+        assert plain_back == pytest.approx(n * y - PLATE / 2)     # as thick as before
+        assert poses['markers'][loc.address] == tuple(round(v, 4) for v in g.marker_pose(loc))
 
 
 def test_pallets_fit_their_bay_and_level(warehouse, locations):

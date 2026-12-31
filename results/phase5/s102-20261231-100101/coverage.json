@@ -1,0 +1,2609 @@
+{
+ "parameters": {
+  "max_distance_m": 2.5,
+  "max_angle_deg": 60,
+  "min_views": 3,
+  "clearance_m": 0.15,
+  "beams": 1
+ },
+ "scans": 3245,
+ "scans_unchecked": [
+  [
+   14.6,
+   15.4,
+   5
+  ],
+  [
+   39.0,
+   39.6,
+   4
+  ],
+  [
+   126.0,
+   126.6,
+   4
+  ],
+  [
+   127.6,
+   128.2,
+   4
+  ],
+  [
+   129.4,
+   130.0,
+   4
+  ],
+  [
+   131.0,
+   132.4,
+   8
+  ],
+  [
+   133.4,
+   134.0,
+   4
+  ],
+  [
+   220.0,
+   220.8,
+   5
+  ],
+  [
+   244.2,
+   244.8,
+   4
+  ],
+  [
+   331.6,
+   332.0,
+   3
+  ],
+  [
+   333.0,
+   334.4,
+   8
+  ],
+  [
+   335.4,
+   336.8,
+   8
+  ],
+  [
+   337.8,
+   338.4,
+   4
+  ],
+  [
+   424.6,
+   425.6,
+   6
+  ],
+  [
+   448.8,
+   449.4,
+   4
+  ],
+  [
+   466.8,
+   469.2,
+   13
+  ],
+  [
+   475.2,
+   476.6,
+   8
+  ],
+  [
+   487.6,
+   487.8,
+   2
+  ],
+  [
+   539.4,
+   539.8,
+   3
+  ],
+  [
+   541.0,
+   541.6,
+   4
+  ],
+  [
+   542.6,
+   544.4,
+   10
+  ],
+  [
+   545.4,
+   546.0,
+   4
+  ],
+  [
+   607.0,
+   610.6,
+   19
+  ],
+  [
+   615.4,
+   618.0,
+   14
+  ],
+  [
+   623.0,
+   626.0,
+   16
+  ],
+  [
+   633.6,
+   635.6,
+   11
+  ],
+  [
+   637.4,
+   638.6,
+   7
+  ],
+  [
+   661.8,
+   662.2,
+   3
+  ]
+ ],
+ "summary": {
+  "locations": 90,
+  "surveyed": 84,
+  "coverage": 0.9333,
+  "slots": 270,
+  "slots_covered": 264,
+  "by_rack": {
+   "A": "15/15",
+   "B": "15/15",
+   "C": "15/15",
+   "D": "15/15",
+   "E": "12/15",
+   "F": "12/15"
+  },
+  "not_surveyed": [
+   {
+    "address": "E01-01",
+    "slots": {
+     "1": "view unchecked: LiDAR face empty"
+    }
+   },
+   {
+    "address": "E01-02",
+    "slots": {
+     "1": "view unchecked: LiDAR face empty"
+    }
+   },
+   {
+    "address": "E01-03",
+    "slots": {
+     "1": "view unchecked: LiDAR face empty"
+    }
+   },
+   {
+    "address": "F02-01",
+    "slots": {
+     "1": "view blocked"
+    }
+   },
+   {
+    "address": "F02-02",
+    "slots": {
+     "1": "view blocked"
+    }
+   },
+   {
+    "address": "F02-03",
+    "slots": {
+     "1": "view blocked"
+    }
+   }
+  ]
+ },
+ "locations": {
+  "A01-01": {
+   "slots": {
+    "1": {
+     "covered": true,
+     "seen": 42,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "2": {
+     "covered": true,
+     "seen": 31,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 36,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    }
+   },
+   "surveyed": true
+  },
+  "A01-02": {
+   "slots": {
+    "1": {
+     "covered": true,
+     "seen": 40,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "2": {
+     "covered": true,
+     "seen": 31,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 36,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    }
+   },
+   "surveyed": true
+  },
+  "A01-03": {
+   "slots": {
+    "1": {
+     "covered": true,
+     "seen": 40,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "2": {
+     "covered": true,
+     "seen": 31,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 36,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    }
+   },
+   "surveyed": true
+  },
+  "A02-01": {
+   "slots": {
+    "1": {
+     "covered": true,
+     "seen": 39,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "2": {
+     "covered": true,
+     "seen": 32,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 33,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    }
+   },
+   "surveyed": true
+  },
+  "A02-02": {
+   "slots": {
+    "1": {
+     "covered": true,
+     "seen": 39,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "2": {
+     "covered": true,
+     "seen": 32,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 33,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    }
+   },
+   "surveyed": true
+  },
+  "A02-03": {
+   "slots": {
+    "1": {
+     "covered": true,
+     "seen": 39,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "2": {
+     "covered": true,
+     "seen": 32,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 33,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    }
+   },
+   "surveyed": true
+  },
+  "A03-01": {
+   "slots": {
+    "1": {
+     "covered": true,
+     "seen": 39,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "2": {
+     "covered": true,
+     "seen": 30,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 35,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    }
+   },
+   "surveyed": true
+  },
+  "A03-02": {
+   "slots": {
+    "1": {
+     "covered": true,
+     "seen": 39,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "2": {
+     "covered": true,
+     "seen": 30,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 35,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    }
+   },
+   "surveyed": true
+  },
+  "A03-03": {
+   "slots": {
+    "1": {
+     "covered": true,
+     "seen": 39,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "2": {
+     "covered": true,
+     "seen": 30,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 35,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    }
+   },
+   "surveyed": true
+  },
+  "A04-01": {
+   "slots": {
+    "1": {
+     "covered": true,
+     "seen": 38,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "2": {
+     "covered": true,
+     "seen": 31,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 37,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    }
+   },
+   "surveyed": true
+  },
+  "A04-02": {
+   "slots": {
+    "1": {
+     "covered": true,
+     "seen": 38,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "2": {
+     "covered": true,
+     "seen": 31,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 37,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    }
+   },
+   "surveyed": true
+  },
+  "A04-03": {
+   "slots": {
+    "1": {
+     "covered": true,
+     "seen": 38,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "2": {
+     "covered": true,
+     "seen": 31,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 37,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    }
+   },
+   "surveyed": true
+  },
+  "A05-01": {
+   "slots": {
+    "1": {
+     "covered": true,
+     "seen": 39,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "2": {
+     "covered": true,
+     "seen": 30,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 31,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    }
+   },
+   "surveyed": true
+  },
+  "A05-02": {
+   "slots": {
+    "1": {
+     "covered": true,
+     "seen": 39,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "2": {
+     "covered": true,
+     "seen": 30,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 31,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    }
+   },
+   "surveyed": true
+  },
+  "A05-03": {
+   "slots": {
+    "1": {
+     "covered": true,
+     "seen": 39,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "2": {
+     "covered": true,
+     "seen": 30,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 31,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    }
+   },
+   "surveyed": true
+  },
+  "B01-01": {
+   "slots": {
+    "1": {
+     "covered": true,
+     "seen": 42,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "2": {
+     "covered": true,
+     "seen": 31,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 38,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    }
+   },
+   "surveyed": true
+  },
+  "B01-02": {
+   "slots": {
+    "1": {
+     "covered": true,
+     "seen": 42,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "2": {
+     "covered": true,
+     "seen": 31,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 38,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    }
+   },
+   "surveyed": true
+  },
+  "B01-03": {
+   "slots": {
+    "1": {
+     "covered": true,
+     "seen": 42,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "2": {
+     "covered": true,
+     "seen": 31,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 38,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    }
+   },
+   "surveyed": true
+  },
+  "B02-01": {
+   "slots": {
+    "1": {
+     "covered": true,
+     "seen": 36,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "2": {
+     "covered": true,
+     "seen": 33,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 38,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    }
+   },
+   "surveyed": true
+  },
+  "B02-02": {
+   "slots": {
+    "1": {
+     "covered": true,
+     "seen": 36,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "2": {
+     "covered": true,
+     "seen": 33,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 38,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    }
+   },
+   "surveyed": true
+  },
+  "B02-03": {
+   "slots": {
+    "1": {
+     "covered": true,
+     "seen": 36,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "2": {
+     "covered": true,
+     "seen": 33,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 38,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    }
+   },
+   "surveyed": true
+  },
+  "B03-01": {
+   "slots": {
+    "1": {
+     "covered": true,
+     "seen": 32,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "2": {
+     "covered": true,
+     "seen": 32,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 39,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    }
+   },
+   "surveyed": true
+  },
+  "B03-02": {
+   "slots": {
+    "1": {
+     "covered": true,
+     "seen": 32,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "2": {
+     "covered": true,
+     "seen": 32,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 39,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    }
+   },
+   "surveyed": true
+  },
+  "B03-03": {
+   "slots": {
+    "1": {
+     "covered": true,
+     "seen": 32,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "2": {
+     "covered": true,
+     "seen": 32,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 39,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    }
+   },
+   "surveyed": true
+  },
+  "B04-01": {
+   "slots": {
+    "1": {
+     "covered": true,
+     "seen": 32,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "2": {
+     "covered": true,
+     "seen": 33,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 39,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    }
+   },
+   "surveyed": true
+  },
+  "B04-02": {
+   "slots": {
+    "1": {
+     "covered": true,
+     "seen": 32,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "2": {
+     "covered": true,
+     "seen": 33,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 39,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    }
+   },
+   "surveyed": true
+  },
+  "B04-03": {
+   "slots": {
+    "1": {
+     "covered": true,
+     "seen": 32,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "2": {
+     "covered": true,
+     "seen": 33,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 39,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    }
+   },
+   "surveyed": true
+  },
+  "B05-01": {
+   "slots": {
+    "1": {
+     "covered": true,
+     "seen": 30,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "2": {
+     "covered": true,
+     "seen": 33,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 40,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    }
+   },
+   "surveyed": true
+  },
+  "B05-02": {
+   "slots": {
+    "1": {
+     "covered": true,
+     "seen": 30,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "2": {
+     "covered": true,
+     "seen": 33,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 40,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    }
+   },
+   "surveyed": true
+  },
+  "B05-03": {
+   "slots": {
+    "1": {
+     "covered": true,
+     "seen": 30,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "2": {
+     "covered": true,
+     "seen": 33,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 40,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    }
+   },
+   "surveyed": true
+  },
+  "C01-01": {
+   "slots": {
+    "1": {
+     "covered": true,
+     "seen": 40,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "2": {
+     "covered": true,
+     "seen": 33,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 30,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    }
+   },
+   "surveyed": true
+  },
+  "C01-02": {
+   "slots": {
+    "1": {
+     "covered": true,
+     "seen": 40,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "2": {
+     "covered": true,
+     "seen": 33,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 30,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    }
+   },
+   "surveyed": true
+  },
+  "C01-03": {
+   "slots": {
+    "1": {
+     "covered": true,
+     "seen": 40,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "2": {
+     "covered": true,
+     "seen": 33,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 30,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    }
+   },
+   "surveyed": true
+  },
+  "C02-01": {
+   "slots": {
+    "1": {
+     "covered": true,
+     "seen": 39,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "2": {
+     "covered": true,
+     "seen": 31,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 31,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    }
+   },
+   "surveyed": true
+  },
+  "C02-02": {
+   "slots": {
+    "1": {
+     "covered": true,
+     "seen": 39,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "2": {
+     "covered": true,
+     "seen": 31,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 31,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    }
+   },
+   "surveyed": true
+  },
+  "C02-03": {
+   "slots": {
+    "1": {
+     "covered": true,
+     "seen": 39,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "2": {
+     "covered": true,
+     "seen": 31,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 31,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    }
+   },
+   "surveyed": true
+  },
+  "C03-01": {
+   "slots": {
+    "1": {
+     "covered": true,
+     "seen": 40,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "2": {
+     "covered": true,
+     "seen": 31,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 39,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    }
+   },
+   "surveyed": true
+  },
+  "C03-02": {
+   "slots": {
+    "1": {
+     "covered": true,
+     "seen": 40,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "2": {
+     "covered": true,
+     "seen": 31,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 39,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    }
+   },
+   "surveyed": true
+  },
+  "C03-03": {
+   "slots": {
+    "1": {
+     "covered": true,
+     "seen": 40,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "2": {
+     "covered": true,
+     "seen": 31,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 39,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    }
+   },
+   "surveyed": true
+  },
+  "C04-01": {
+   "slots": {
+    "1": {
+     "covered": true,
+     "seen": 40,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "2": {
+     "covered": true,
+     "seen": 31,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 37,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    }
+   },
+   "surveyed": true
+  },
+  "C04-02": {
+   "slots": {
+    "1": {
+     "covered": true,
+     "seen": 40,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "2": {
+     "covered": true,
+     "seen": 31,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 37,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    }
+   },
+   "surveyed": true
+  },
+  "C04-03": {
+   "slots": {
+    "1": {
+     "covered": true,
+     "seen": 40,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "2": {
+     "covered": true,
+     "seen": 31,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 37,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    }
+   },
+   "surveyed": true
+  },
+  "C05-01": {
+   "slots": {
+    "1": {
+     "covered": true,
+     "seen": 39,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "2": {
+     "covered": true,
+     "seen": 31,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 30,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    }
+   },
+   "surveyed": true
+  },
+  "C05-02": {
+   "slots": {
+    "1": {
+     "covered": true,
+     "seen": 39,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "2": {
+     "covered": true,
+     "seen": 31,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 30,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    }
+   },
+   "surveyed": true
+  },
+  "C05-03": {
+   "slots": {
+    "1": {
+     "covered": true,
+     "seen": 39,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "2": {
+     "covered": true,
+     "seen": 31,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 30,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    }
+   },
+   "surveyed": true
+  },
+  "D01-01": {
+   "slots": {
+    "1": {
+     "covered": true,
+     "seen": 33,
+     "blocked": 0,
+     "unchecked": 5,
+     "reason": null
+    },
+    "2": {
+     "covered": true,
+     "seen": 33,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 39,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    }
+   },
+   "surveyed": true
+  },
+  "D01-02": {
+   "slots": {
+    "1": {
+     "covered": true,
+     "seen": 33,
+     "blocked": 0,
+     "unchecked": 5,
+     "reason": null
+    },
+    "2": {
+     "covered": true,
+     "seen": 33,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 39,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    }
+   },
+   "surveyed": true
+  },
+  "D01-03": {
+   "slots": {
+    "1": {
+     "covered": true,
+     "seen": 33,
+     "blocked": 0,
+     "unchecked": 5,
+     "reason": null
+    },
+    "2": {
+     "covered": true,
+     "seen": 33,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 39,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    }
+   },
+   "surveyed": true
+  },
+  "D02-01": {
+   "slots": {
+    "1": {
+     "covered": true,
+     "seen": 34,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "2": {
+     "covered": true,
+     "seen": 33,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 39,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    }
+   },
+   "surveyed": true
+  },
+  "D02-02": {
+   "slots": {
+    "1": {
+     "covered": true,
+     "seen": 34,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "2": {
+     "covered": true,
+     "seen": 33,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 39,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    }
+   },
+   "surveyed": true
+  },
+  "D02-03": {
+   "slots": {
+    "1": {
+     "covered": true,
+     "seen": 34,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "2": {
+     "covered": true,
+     "seen": 33,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 39,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    }
+   },
+   "surveyed": true
+  },
+  "D03-01": {
+   "slots": {
+    "1": {
+     "covered": true,
+     "seen": 30,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "2": {
+     "covered": true,
+     "seen": 33,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 40,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    }
+   },
+   "surveyed": true
+  },
+  "D03-02": {
+   "slots": {
+    "1": {
+     "covered": true,
+     "seen": 30,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "2": {
+     "covered": true,
+     "seen": 33,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 40,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    }
+   },
+   "surveyed": true
+  },
+  "D03-03": {
+   "slots": {
+    "1": {
+     "covered": true,
+     "seen": 30,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "2": {
+     "covered": true,
+     "seen": 33,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 40,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    }
+   },
+   "surveyed": true
+  },
+  "D04-01": {
+   "slots": {
+    "1": {
+     "covered": true,
+     "seen": 31,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "2": {
+     "covered": true,
+     "seen": 32,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 39,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    }
+   },
+   "surveyed": true
+  },
+  "D04-02": {
+   "slots": {
+    "1": {
+     "covered": true,
+     "seen": 31,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "2": {
+     "covered": true,
+     "seen": 32,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 39,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    }
+   },
+   "surveyed": true
+  },
+  "D04-03": {
+   "slots": {
+    "1": {
+     "covered": true,
+     "seen": 31,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "2": {
+     "covered": true,
+     "seen": 32,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 39,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    }
+   },
+   "surveyed": true
+  },
+  "D05-01": {
+   "slots": {
+    "1": {
+     "covered": true,
+     "seen": 33,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "2": {
+     "covered": true,
+     "seen": 32,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 40,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    }
+   },
+   "surveyed": true
+  },
+  "D05-02": {
+   "slots": {
+    "1": {
+     "covered": true,
+     "seen": 33,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "2": {
+     "covered": true,
+     "seen": 32,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 40,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    }
+   },
+   "surveyed": true
+  },
+  "D05-03": {
+   "slots": {
+    "1": {
+     "covered": true,
+     "seen": 33,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "2": {
+     "covered": true,
+     "seen": 32,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 40,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    }
+   },
+   "surveyed": true
+  },
+  "E01-01": {
+   "slots": {
+    "1": {
+     "covered": false,
+     "seen": 0,
+     "blocked": 37,
+     "unchecked": 40,
+     "reason": "view unchecked: LiDAR face empty"
+    },
+    "2": {
+     "covered": true,
+     "seen": 20,
+     "blocked": 13,
+     "unchecked": 45,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 21,
+     "blocked": 0,
+     "unchecked": 27,
+     "reason": null
+    }
+   },
+   "surveyed": false
+  },
+  "E01-02": {
+   "slots": {
+    "1": {
+     "covered": false,
+     "seen": 0,
+     "blocked": 37,
+     "unchecked": 40,
+     "reason": "view unchecked: LiDAR face empty"
+    },
+    "2": {
+     "covered": true,
+     "seen": 20,
+     "blocked": 13,
+     "unchecked": 45,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 21,
+     "blocked": 0,
+     "unchecked": 26,
+     "reason": null
+    }
+   },
+   "surveyed": false
+  },
+  "E01-03": {
+   "slots": {
+    "1": {
+     "covered": false,
+     "seen": 0,
+     "blocked": 37,
+     "unchecked": 40,
+     "reason": "view unchecked: LiDAR face empty"
+    },
+    "2": {
+     "covered": true,
+     "seen": 20,
+     "blocked": 13,
+     "unchecked": 45,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 21,
+     "blocked": 0,
+     "unchecked": 26,
+     "reason": null
+    }
+   },
+   "surveyed": false
+  },
+  "E02-01": {
+   "slots": {
+    "1": {
+     "covered": true,
+     "seen": 19,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "2": {
+     "covered": true,
+     "seen": 15,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 41,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    }
+   },
+   "surveyed": true
+  },
+  "E02-02": {
+   "slots": {
+    "1": {
+     "covered": true,
+     "seen": 18,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "2": {
+     "covered": true,
+     "seen": 15,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 41,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    }
+   },
+   "surveyed": true
+  },
+  "E02-03": {
+   "slots": {
+    "1": {
+     "covered": true,
+     "seen": 18,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "2": {
+     "covered": true,
+     "seen": 15,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 41,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    }
+   },
+   "surveyed": true
+  },
+  "E03-01": {
+   "slots": {
+    "1": {
+     "covered": true,
+     "seen": 53,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "2": {
+     "covered": true,
+     "seen": 30,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 35,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    }
+   },
+   "surveyed": true
+  },
+  "E03-02": {
+   "slots": {
+    "1": {
+     "covered": true,
+     "seen": 53,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "2": {
+     "covered": true,
+     "seen": 30,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 35,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    }
+   },
+   "surveyed": true
+  },
+  "E03-03": {
+   "slots": {
+    "1": {
+     "covered": true,
+     "seen": 53,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "2": {
+     "covered": true,
+     "seen": 30,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 35,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    }
+   },
+   "surveyed": true
+  },
+  "E04-01": {
+   "slots": {
+    "1": {
+     "covered": true,
+     "seen": 40,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "2": {
+     "covered": true,
+     "seen": 31,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 31,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    }
+   },
+   "surveyed": true
+  },
+  "E04-02": {
+   "slots": {
+    "1": {
+     "covered": true,
+     "seen": 40,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "2": {
+     "covered": true,
+     "seen": 31,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 31,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    }
+   },
+   "surveyed": true
+  },
+  "E04-03": {
+   "slots": {
+    "1": {
+     "covered": true,
+     "seen": 40,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "2": {
+     "covered": true,
+     "seen": 31,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 31,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    }
+   },
+   "surveyed": true
+  },
+  "E05-01": {
+   "slots": {
+    "1": {
+     "covered": true,
+     "seen": 40,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "2": {
+     "covered": true,
+     "seen": 31,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 37,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    }
+   },
+   "surveyed": true
+  },
+  "E05-02": {
+   "slots": {
+    "1": {
+     "covered": true,
+     "seen": 40,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "2": {
+     "covered": true,
+     "seen": 31,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 37,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    }
+   },
+   "surveyed": true
+  },
+  "E05-03": {
+   "slots": {
+    "1": {
+     "covered": true,
+     "seen": 40,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "2": {
+     "covered": true,
+     "seen": 31,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 37,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    }
+   },
+   "surveyed": true
+  },
+  "F01-01": {
+   "slots": {
+    "1": {
+     "covered": true,
+     "seen": 30,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "2": {
+     "covered": true,
+     "seen": 15,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 27,
+     "blocked": 0,
+     "unchecked": 13,
+     "reason": null
+    }
+   },
+   "surveyed": true
+  },
+  "F01-02": {
+   "slots": {
+    "1": {
+     "covered": true,
+     "seen": 30,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "2": {
+     "covered": true,
+     "seen": 15,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 27,
+     "blocked": 0,
+     "unchecked": 13,
+     "reason": null
+    }
+   },
+   "surveyed": true
+  },
+  "F01-03": {
+   "slots": {
+    "1": {
+     "covered": true,
+     "seen": 30,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "2": {
+     "covered": true,
+     "seen": 15,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 27,
+     "blocked": 0,
+     "unchecked": 13,
+     "reason": null
+    }
+   },
+   "surveyed": true
+  },
+  "F02-01": {
+   "slots": {
+    "1": {
+     "covered": false,
+     "seen": 0,
+     "blocked": 55,
+     "unchecked": 18,
+     "reason": "view blocked"
+    },
+    "2": {
+     "covered": true,
+     "seen": 44,
+     "blocked": 15,
+     "unchecked": 10,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 45,
+     "blocked": 0,
+     "unchecked": 8,
+     "reason": null
+    }
+   },
+   "surveyed": false
+  },
+  "F02-02": {
+   "slots": {
+    "1": {
+     "covered": false,
+     "seen": 0,
+     "blocked": 55,
+     "unchecked": 18,
+     "reason": "view blocked"
+    },
+    "2": {
+     "covered": true,
+     "seen": 44,
+     "blocked": 15,
+     "unchecked": 10,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 45,
+     "blocked": 0,
+     "unchecked": 8,
+     "reason": null
+    }
+   },
+   "surveyed": false
+  },
+  "F02-03": {
+   "slots": {
+    "1": {
+     "covered": false,
+     "seen": 0,
+     "blocked": 55,
+     "unchecked": 18,
+     "reason": "view blocked"
+    },
+    "2": {
+     "covered": true,
+     "seen": 44,
+     "blocked": 15,
+     "unchecked": 10,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 45,
+     "blocked": 0,
+     "unchecked": 8,
+     "reason": null
+    }
+   },
+   "surveyed": false
+  },
+  "F03-01": {
+   "slots": {
+    "1": {
+     "covered": true,
+     "seen": 33,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "2": {
+     "covered": true,
+     "seen": 33,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 39,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    }
+   },
+   "surveyed": true
+  },
+  "F03-02": {
+   "slots": {
+    "1": {
+     "covered": true,
+     "seen": 33,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "2": {
+     "covered": true,
+     "seen": 33,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 39,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    }
+   },
+   "surveyed": true
+  },
+  "F03-03": {
+   "slots": {
+    "1": {
+     "covered": true,
+     "seen": 33,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "2": {
+     "covered": true,
+     "seen": 33,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 39,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    }
+   },
+   "surveyed": true
+  },
+  "F04-01": {
+   "slots": {
+    "1": {
+     "covered": true,
+     "seen": 29,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "2": {
+     "covered": true,
+     "seen": 34,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 40,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    }
+   },
+   "surveyed": true
+  },
+  "F04-02": {
+   "slots": {
+    "1": {
+     "covered": true,
+     "seen": 29,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "2": {
+     "covered": true,
+     "seen": 34,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 40,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    }
+   },
+   "surveyed": true
+  },
+  "F04-03": {
+   "slots": {
+    "1": {
+     "covered": true,
+     "seen": 29,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "2": {
+     "covered": true,
+     "seen": 34,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 40,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    }
+   },
+   "surveyed": true
+  },
+  "F05-01": {
+   "slots": {
+    "1": {
+     "covered": true,
+     "seen": 30,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "2": {
+     "covered": true,
+     "seen": 33,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 38,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    }
+   },
+   "surveyed": true
+  },
+  "F05-02": {
+   "slots": {
+    "1": {
+     "covered": true,
+     "seen": 30,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "2": {
+     "covered": true,
+     "seen": 33,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 38,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    }
+   },
+   "surveyed": true
+  },
+  "F05-03": {
+   "slots": {
+    "1": {
+     "covered": true,
+     "seen": 30,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "2": {
+     "covered": true,
+     "seen": 33,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    },
+    "3": {
+     "covered": true,
+     "seen": 38,
+     "blocked": 0,
+     "unchecked": 0,
+     "reason": null
+    }
+   },
+   "surveyed": true
+  }
+ },
+ "runs": [
+  {
+   "run": "aisle1_east",
+   "rack": "B",
+   "waypoints": 8,
+   "forward": {
+    "reached": 7,
+    "stopped": null
+   },
+   "recovery": []
+  },
+  {
+   "run": "aisle1_west",
+   "rack": "A",
+   "waypoints": 8,
+   "forward": {
+    "reached": 7,
+    "stopped": null
+   },
+   "recovery": []
+  },
+  {
+   "run": "aisle2_east",
+   "rack": "D",
+   "waypoints": 8,
+   "forward": {
+    "reached": 7,
+    "stopped": null
+   },
+   "recovery": []
+  },
+  {
+   "run": "aisle2_west",
+   "rack": "C",
+   "waypoints": 8,
+   "forward": {
+    "reached": 7,
+    "stopped": null
+   },
+   "recovery": []
+  },
+  {
+   "run": "aisle3_east",
+   "rack": "F",
+   "waypoints": 8,
+   "forward": {
+    "reached": 7,
+    "stopped": null
+   },
+   "recovery": []
+  },
+  {
+   "run": "aisle3_west",
+   "rack": "E",
+   "waypoints": 8,
+   "forward": {
+    "reached": 7,
+    "stopped": null
+   },
+   "recovery": []
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+10:01:01 phase5_night: commit 862a6ea; scenario generated/scenarios/s102; logs /home/eminayhan/nightcount/log/phase5/s102-20261231-100101
+10:01:01 scenario world.sdf sha256 81903735eaf219c8
+10:01:01 start: PL1 18 W, load 8.98 8.03 6.81
+10:01:14 /bt_navigator active
+10:01:18 /amcl active
+10:01:28 survey started
+10:27:31 survey exit status 0; 7881 sightings; detector: label_detector: 8924 frames, 7881 sightings, 0 without a transform
+coverage: 84/90 locations surveyed (93.3%), 264/270 slots, from 3245 scans (189 with no LiDAR return on the cameras' side, left unchecked); by rack {'A': '15/15', 'B': '15/15', 'C': '15/15', 'D': '15/15', 'E': '12/15', 'F': '12/15'}; not surveyed: E01-01 {1: 'view unchecked: LiDAR face empty'}, E01-02 {1: 'view unchecked: LiDAR face empty'}, E01-03 {1: 'view unchecked: LiDAR face empty'}, F02-01 {1: 'view blocked'}, F02-02 {1: 'view blocked'}, F02-03 {1: 'view blocked'}
+10:27:33 run_group: SIGINT to process group 128838
+10:27:33 run_group: group 128838 stopped, no nightcount Gazebo left
+10:27:33 foreign Gazebo samples during the run: 0
+10:27:33 end: PL1 24 W, load 6.91 7.57 7.72

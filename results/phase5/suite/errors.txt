@@ -1,0 +1,66 @@
+s101 (s101-20261231-093133): 0 FP, 0 FN
+s102 (s102-20261231-100101): 0 FP, 0 FN
+s103 (s103-20261231-102733): 0 FP, 0 FN
+s104 (s104-20261231-105704): 0 FP, 0 FN
+s105 (s105-20261231-112332): 0 FP, 0 FN
+s106 (s106-20261231-114940): 2 FP, 2 FN
+  FP misplaced C05-02 SKU-0033 found None target A03-02 confidence 1.0
+    A03-02: discrepancy; ERP {}; counted {'SKU-0033': 1}; unconfirmed 0
+      truth: 1:SKU-0033 (P0118)
+      coverage: 1:C seen 39 blocked 0 unchecked 0; 2:C seen 31 blocked 0 unchecked 0; 3:C seen 32 blocked 0 unchecked 0
+      finding: misplaced C05-02 SKU-0033 found None target A03-02 confidence 1.0; count slot 1, 39 sightings, closest 1.272 m, 0.22 px, centre [7.374, -6.159, 1.734]
+    C05-02: discrepancy; ERP {'SKU-0033': 2}; counted {'SKU-0033': 1}; unconfirmed 0
+      truth: 2:SKU-0033 (P0056)
+      coverage: 1:C seen 40 blocked 0 unchecked 0; 2:C seen 31 blocked 0 unchecked 0; 3:C seen 28 blocked 0 unchecked 0
+      finding: misplaced C05-02 SKU-0033 found None target A03-02 confidence 1.0; count slot 1, 39 sightings, closest 1.272 m, 0.22 px, centre [7.374, -6.159, 1.734]
+  FP extra D02-03 SKU-0033 found None target None confidence 1.0
+    D02-03: discrepancy; ERP {}; counted {'SKU-0033': 1}; unconfirmed 0
+      truth: 1:SKU-0033 (P0055)
+      coverage: 1:C seen 22 blocked 0 unchecked 17; 2:C seen 28 blocked 0 unchecked 15; 3:C seen 44 blocked 0 unchecked 0
+      finding: extra D02-03 SKU-0033 found None target None confidence 1.0; count slot 1, 40 sightings, closest 1.113 m, 0.21 px, centre [4.763, 1.288, 2.935]
+  FN extra A03-02 SKU-0033, pallet P0118 (P0118 is not in the ERP); covered True
+    A03-02: discrepancy; ERP {}; counted {'SKU-0033': 1}; unconfirmed 0
+      truth: 1:SKU-0033 (P0118)
+      coverage: 1:C seen 39 blocked 0 unchecked 0; 2:C seen 31 blocked 0 unchecked 0; 3:C seen 32 blocked 0 unchecked 0
+      finding: misplaced C05-02 SKU-0033 found None target A03-02 confidence 1.0; count slot 1, 39 sightings, closest 1.272 m, 0.22 px, centre [7.374, -6.159, 1.734]
+  FN misplaced C05-02 SKU-0033, pallet P0055 (P0055 stands in D02-03 instead); covered True
+    C05-02: discrepancy; ERP {'SKU-0033': 2}; counted {'SKU-0033': 1}; unconfirmed 0
+      truth: 2:SKU-0033 (P0056)
+      coverage: 1:C seen 40 blocked 0 unchecked 0; 2:C seen 31 blocked 0 unchecked 0; 3:C seen 28 blocked 0 unchecked 0
+      finding: misplaced C05-02 SKU-0033 found None target A03-02 confidence 1.0; count slot 1, 39 sightings, closest 1.272 m, 0.22 px, centre [7.374, -6.159, 1.734]
+    D02-03: discrepancy; ERP {}; counted {'SKU-0033': 1}; unconfirmed 0
+      truth: 1:SKU-0033 (P0055)
+      coverage: 1:C seen 22 blocked 0 unchecked 17; 2:C seen 28 blocked 0 unchecked 15; 3:C seen 44 blocked 0 unchecked 0
+      finding: extra D02-03 SKU-0033 found None target None confidence 1.0; count slot 1, 40 sightings, closest 1.113 m, 0.21 px, centre [4.763, 1.288, 2.935]
+s107 (s107-20261231-121709): 0 FP, 0 FN
+s108 (s108-20261231-124444): 0 FP, 0 FN
+s109 (s109-20261231-134037): 2 FP, 2 FN
+  FP missing C01-02 SKU-0007 found None target None confidence 1.0
+    C01-02: discrepancy; ERP {'SKU-0007': 3}; counted {'SKU-0007': 2}; unconfirmed 0
+      truth: 1:SKU-0007 (P0034), 3:SKU-0007 (P0036)
+      coverage: 1:C seen 37 blocked 0 unchecked 0; 2:C seen 31 blocked 0 unchecked 0; 3:C seen 47 blocked 0 unchecked 0
+      finding: missing C01-02 SKU-0007 found None target None confidence 1.0
+  FP misplaced D02-03 SKU-0007 found None target F02-01 confidence 1.0
+    D02-03: not_surveyed; ERP {'SKU-0007': 3}; counted {'SKU-0007': 2}; unconfirmed 0
+      truth: 1:SKU-0007 (P0058), 3:SKU-0007 (P0060)
+      coverage: 1:C seen 25 blocked 0 unchecked 8; 2:C seen 37 blocked 11 unchecked 17; 3:- seen 0 blocked 43 unchecked 9 (view blocked)
+      finding: misplaced D02-03 SKU-0007 found None target F02-01 confidence 1.0; count slot 2, 23 sightings, closest 1.284 m, 0.26 px, centre [5.624, 6.183, 0.535]
+    F02-01: discrepancy; ERP {}; counted {'SKU-0007': 1}; unconfirmed 0
+      truth: 2:SKU-0007 (P0035)
+      coverage: 1:C seen 29 blocked 0 unchecked 0; 2:C seen 33 blocked 0 unchecked 0; 3:C seen 38 blocked 0 unchecked 0
+      finding: misplaced D02-03 SKU-0007 found None target F02-01 confidence 1.0; count slot 2, 23 sightings, closest 1.284 m, 0.26 px, centre [5.624, 6.183, 0.535]
+  FN missing D02-03 SKU-0007, pallet P0059 (P0059 is not there); covered False
+    D02-03: not_surveyed; ERP {'SKU-0007': 3}; counted {'SKU-0007': 2}; unconfirmed 0
+      truth: 1:SKU-0007 (P0058), 3:SKU-0007 (P0060)
+      coverage: 1:C seen 25 blocked 0 unchecked 8; 2:C seen 37 blocked 11 unchecked 17; 3:- seen 0 blocked 43 unchecked 9 (view blocked)
+      finding: misplaced D02-03 SKU-0007 found None target F02-01 confidence 1.0; count slot 2, 23 sightings, closest 1.284 m, 0.26 px, centre [5.624, 6.183, 0.535]
+  FN misplaced C01-02 SKU-0007, pallet P0035 (P0035 stands in F02-01 instead); covered True
+    C01-02: discrepancy; ERP {'SKU-0007': 3}; counted {'SKU-0007': 2}; unconfirmed 0
+      truth: 1:SKU-0007 (P0034), 3:SKU-0007 (P0036)
+      coverage: 1:C seen 37 blocked 0 unchecked 0; 2:C seen 31 blocked 0 unchecked 0; 3:C seen 47 blocked 0 unchecked 0
+      finding: missing C01-02 SKU-0007 found None target None confidence 1.0
+    F02-01: discrepancy; ERP {}; counted {'SKU-0007': 1}; unconfirmed 0
+      truth: 2:SKU-0007 (P0035)
+      coverage: 1:C seen 29 blocked 0 unchecked 0; 2:C seen 33 blocked 0 unchecked 0; 3:C seen 38 blocked 0 unchecked 0
+      finding: misplaced D02-03 SKU-0007 found None target F02-01 confidence 1.0; count slot 2, 23 sightings, closest 1.284 m, 0.26 px, centre [5.624, 6.183, 0.535]
+s110 (s110-20261231-131501): 0 FP, 0 FN

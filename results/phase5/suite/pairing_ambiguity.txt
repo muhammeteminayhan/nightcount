@@ -1,0 +1,21 @@
+s101 misplaced B01-01 -> F03-03 SKU-0024: 1 shortages, 1 surpluses of the SKU; no choice; right
+s101 misplaced D02-01 -> B03-03 SKU-0004: 1 shortages, 1 surpluses of the SKU; no choice; right
+s102 misplaced C05-02 -> F04-02 SKU-0013: 1 shortages, 1 surpluses of the SKU; no choice; right
+s102 misplaced F04-01 -> D03-01 SKU-0018: 1 shortages, 1 surpluses of the SKU; no choice; right
+s103 misplaced C04-01 -> E01-01 SKU-0025: 1 shortages, 1 surpluses of the SKU; no choice; right
+s103 misplaced D03-03 -> F03-01 SKU-0021: 1 shortages, 1 surpluses of the SKU; no choice; right
+s104 misplaced A04-03 -> C02-03 SKU-0012: 1 shortages, 1 surpluses of the SKU; no choice; right
+s104 misplaced E03-02 -> E02-01 SKU-0019: 1 shortages, 1 surpluses of the SKU; no choice; right
+s105 misplaced B01-02 -> B03-01 SKU-0023: 1 shortages, 1 surpluses of the SKU; no choice; right
+s105 misplaced D01-01 -> B03-03 SKU-0029: 1 shortages, 1 surpluses of the SKU; no choice; right
+s106 misplaced C05-02 -> A03-02 SKU-0033: 1 shortages, 2 surpluses of the SKU; a choice; wrong
+s106 misplaced E05-02 -> B05-03 SKU-0008: 1 shortages, 1 surpluses of the SKU; no choice; right
+s107 misplaced A05-01 -> B01-03 SKU-0040: 1 shortages, 1 surpluses of the SKU; no choice; right
+s107 misplaced B02-03 -> D01-02 SKU-0036: 1 shortages, 1 surpluses of the SKU; no choice; right
+s108 misplaced B01-01 -> F02-01 SKU-0024: 1 shortages, 1 surpluses of the SKU; no choice; right
+s108 misplaced C05-03 -> B01-02 SKU-0027: 1 shortages, 1 surpluses of the SKU; no choice; right
+s109 misplaced A05-02 -> A02-02 SKU-0018: 1 shortages, 1 surpluses of the SKU; no choice; right
+s109 misplaced D02-03 -> F02-01 SKU-0007: 3 shortages, 1 surpluses of the SKU; a choice; wrong
+s110 misplaced A02-03 -> B05-02 SKU-0001: 1 shortages, 1 surpluses of the SKU; no choice; right
+s110 misplaced E02-01 -> E02-02 SKU-0034: 1 shortages, 1 surpluses of the SKU; no choice; right
+20 misplaced findings; 2 had a choice; 2 wrong; 2 wrong with a choice; 0 wrong without one

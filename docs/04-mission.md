@@ -312,3 +312,4 @@ scripts/shell.sh ros2 run nightcount_mission coverage_report results/phase4/<run
 - **Simulation artefacts.** The marker plates show their code on both faces (Phase 3); coverage
   does not depend on perception, so this does not change it, and the 2.5 m counting rule keeps
   reads from behind out of the counts. To be fixed in the scene generator before Phase 5.
+  (Fixed in Phase 5, `40c7329`.)

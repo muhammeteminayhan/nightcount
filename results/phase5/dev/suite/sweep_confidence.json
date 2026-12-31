@@ -1,0 +1,1598 @@
+{
+ "0.0": {
+  "nights": 2,
+  "per_kind": {
+   "missing": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "extra": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "wrong_sku": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "misplaced": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "overall": {
+   "tp": 16,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0
+  },
+  "spread_over_nights": {
+   "precision": [
+    1.0,
+    1.0
+   ],
+   "recall": [
+    1.0,
+    1.0
+   ],
+   "f1": [
+    1.0,
+    1.0
+   ]
+  },
+  "recall_where_covered": {
+   "found": 15,
+   "of": 15,
+   "recall": 1.0
+  },
+  "located": {
+   "located": 16,
+   "of": 16
+  },
+  "traps": {
+   "held": 4,
+   "sprung": 0
+  },
+  "low_confidence": {
+   "findings": 0,
+   "tp": 0
+  }
+ },
+ "0.05": {
+  "nights": 2,
+  "per_kind": {
+   "missing": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "extra": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "wrong_sku": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "misplaced": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "overall": {
+   "tp": 16,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0
+  },
+  "spread_over_nights": {
+   "precision": [
+    1.0,
+    1.0
+   ],
+   "recall": [
+    1.0,
+    1.0
+   ],
+   "f1": [
+    1.0,
+    1.0
+   ]
+  },
+  "recall_where_covered": {
+   "found": 15,
+   "of": 15,
+   "recall": 1.0
+  },
+  "located": {
+   "located": 16,
+   "of": 16
+  },
+  "traps": {
+   "held": 4,
+   "sprung": 0
+  },
+  "low_confidence": {
+   "findings": 0,
+   "tp": 0
+  }
+ },
+ "0.1": {
+  "nights": 2,
+  "per_kind": {
+   "missing": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "extra": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "wrong_sku": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "misplaced": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "overall": {
+   "tp": 16,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0
+  },
+  "spread_over_nights": {
+   "precision": [
+    1.0,
+    1.0
+   ],
+   "recall": [
+    1.0,
+    1.0
+   ],
+   "f1": [
+    1.0,
+    1.0
+   ]
+  },
+  "recall_where_covered": {
+   "found": 15,
+   "of": 15,
+   "recall": 1.0
+  },
+  "located": {
+   "located": 16,
+   "of": 16
+  },
+  "traps": {
+   "held": 4,
+   "sprung": 0
+  },
+  "low_confidence": {
+   "findings": 0,
+   "tp": 0
+  }
+ },
+ "0.15": {
+  "nights": 2,
+  "per_kind": {
+   "missing": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "extra": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "wrong_sku": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "misplaced": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "overall": {
+   "tp": 16,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0
+  },
+  "spread_over_nights": {
+   "precision": [
+    1.0,
+    1.0
+   ],
+   "recall": [
+    1.0,
+    1.0
+   ],
+   "f1": [
+    1.0,
+    1.0
+   ]
+  },
+  "recall_where_covered": {
+   "found": 15,
+   "of": 15,
+   "recall": 1.0
+  },
+  "located": {
+   "located": 16,
+   "of": 16
+  },
+  "traps": {
+   "held": 4,
+   "sprung": 0
+  },
+  "low_confidence": {
+   "findings": 0,
+   "tp": 0
+  }
+ },
+ "0.2": {
+  "nights": 2,
+  "per_kind": {
+   "missing": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "extra": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "wrong_sku": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "misplaced": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "overall": {
+   "tp": 16,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0
+  },
+  "spread_over_nights": {
+   "precision": [
+    1.0,
+    1.0
+   ],
+   "recall": [
+    1.0,
+    1.0
+   ],
+   "f1": [
+    1.0,
+    1.0
+   ]
+  },
+  "recall_where_covered": {
+   "found": 15,
+   "of": 15,
+   "recall": 1.0
+  },
+  "located": {
+   "located": 16,
+   "of": 16
+  },
+  "traps": {
+   "held": 4,
+   "sprung": 0
+  },
+  "low_confidence": {
+   "findings": 0,
+   "tp": 0
+  }
+ },
+ "0.25": {
+  "nights": 2,
+  "per_kind": {
+   "missing": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "extra": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "wrong_sku": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "misplaced": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "overall": {
+   "tp": 16,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0
+  },
+  "spread_over_nights": {
+   "precision": [
+    1.0,
+    1.0
+   ],
+   "recall": [
+    1.0,
+    1.0
+   ],
+   "f1": [
+    1.0,
+    1.0
+   ]
+  },
+  "recall_where_covered": {
+   "found": 15,
+   "of": 15,
+   "recall": 1.0
+  },
+  "located": {
+   "located": 16,
+   "of": 16
+  },
+  "traps": {
+   "held": 4,
+   "sprung": 0
+  },
+  "low_confidence": {
+   "findings": 0,
+   "tp": 0
+  }
+ },
+ "0.3": {
+  "nights": 2,
+  "per_kind": {
+   "missing": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "extra": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "wrong_sku": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "misplaced": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "overall": {
+   "tp": 16,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0
+  },
+  "spread_over_nights": {
+   "precision": [
+    1.0,
+    1.0
+   ],
+   "recall": [
+    1.0,
+    1.0
+   ],
+   "f1": [
+    1.0,
+    1.0
+   ]
+  },
+  "recall_where_covered": {
+   "found": 15,
+   "of": 15,
+   "recall": 1.0
+  },
+  "located": {
+   "located": 16,
+   "of": 16
+  },
+  "traps": {
+   "held": 4,
+   "sprung": 0
+  },
+  "low_confidence": {
+   "findings": 0,
+   "tp": 0
+  }
+ },
+ "0.35": {
+  "nights": 2,
+  "per_kind": {
+   "missing": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "extra": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "wrong_sku": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "misplaced": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "overall": {
+   "tp": 16,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0
+  },
+  "spread_over_nights": {
+   "precision": [
+    1.0,
+    1.0
+   ],
+   "recall": [
+    1.0,
+    1.0
+   ],
+   "f1": [
+    1.0,
+    1.0
+   ]
+  },
+  "recall_where_covered": {
+   "found": 15,
+   "of": 15,
+   "recall": 1.0
+  },
+  "located": {
+   "located": 16,
+   "of": 16
+  },
+  "traps": {
+   "held": 4,
+   "sprung": 0
+  },
+  "low_confidence": {
+   "findings": 0,
+   "tp": 0
+  }
+ },
+ "0.4": {
+  "nights": 2,
+  "per_kind": {
+   "missing": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "extra": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "wrong_sku": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "misplaced": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "overall": {
+   "tp": 16,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0
+  },
+  "spread_over_nights": {
+   "precision": [
+    1.0,
+    1.0
+   ],
+   "recall": [
+    1.0,
+    1.0
+   ],
+   "f1": [
+    1.0,
+    1.0
+   ]
+  },
+  "recall_where_covered": {
+   "found": 15,
+   "of": 15,
+   "recall": 1.0
+  },
+  "located": {
+   "located": 16,
+   "of": 16
+  },
+  "traps": {
+   "held": 4,
+   "sprung": 0
+  },
+  "low_confidence": {
+   "findings": 0,
+   "tp": 0
+  }
+ },
+ "0.45": {
+  "nights": 2,
+  "per_kind": {
+   "missing": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "extra": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "wrong_sku": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "misplaced": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "overall": {
+   "tp": 16,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0
+  },
+  "spread_over_nights": {
+   "precision": [
+    1.0,
+    1.0
+   ],
+   "recall": [
+    1.0,
+    1.0
+   ],
+   "f1": [
+    1.0,
+    1.0
+   ]
+  },
+  "recall_where_covered": {
+   "found": 15,
+   "of": 15,
+   "recall": 1.0
+  },
+  "located": {
+   "located": 16,
+   "of": 16
+  },
+  "traps": {
+   "held": 4,
+   "sprung": 0
+  },
+  "low_confidence": {
+   "findings": 0,
+   "tp": 0
+  }
+ },
+ "0.5": {
+  "nights": 2,
+  "per_kind": {
+   "missing": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "extra": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "wrong_sku": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "misplaced": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "overall": {
+   "tp": 16,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0
+  },
+  "spread_over_nights": {
+   "precision": [
+    1.0,
+    1.0
+   ],
+   "recall": [
+    1.0,
+    1.0
+   ],
+   "f1": [
+    1.0,
+    1.0
+   ]
+  },
+  "recall_where_covered": {
+   "found": 15,
+   "of": 15,
+   "recall": 1.0
+  },
+  "located": {
+   "located": 16,
+   "of": 16
+  },
+  "traps": {
+   "held": 4,
+   "sprung": 0
+  },
+  "low_confidence": {
+   "findings": 0,
+   "tp": 0
+  }
+ },
+ "0.55": {
+  "nights": 2,
+  "per_kind": {
+   "missing": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "extra": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "wrong_sku": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "misplaced": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "overall": {
+   "tp": 16,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0
+  },
+  "spread_over_nights": {
+   "precision": [
+    1.0,
+    1.0
+   ],
+   "recall": [
+    1.0,
+    1.0
+   ],
+   "f1": [
+    1.0,
+    1.0
+   ]
+  },
+  "recall_where_covered": {
+   "found": 15,
+   "of": 15,
+   "recall": 1.0
+  },
+  "located": {
+   "located": 16,
+   "of": 16
+  },
+  "traps": {
+   "held": 4,
+   "sprung": 0
+  },
+  "low_confidence": {
+   "findings": 0,
+   "tp": 0
+  }
+ },
+ "0.6": {
+  "nights": 2,
+  "per_kind": {
+   "missing": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "extra": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "wrong_sku": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "misplaced": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "overall": {
+   "tp": 16,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0
+  },
+  "spread_over_nights": {
+   "precision": [
+    1.0,
+    1.0
+   ],
+   "recall": [
+    1.0,
+    1.0
+   ],
+   "f1": [
+    1.0,
+    1.0
+   ]
+  },
+  "recall_where_covered": {
+   "found": 15,
+   "of": 15,
+   "recall": 1.0
+  },
+  "located": {
+   "located": 16,
+   "of": 16
+  },
+  "traps": {
+   "held": 4,
+   "sprung": 0
+  },
+  "low_confidence": {
+   "findings": 0,
+   "tp": 0
+  }
+ },
+ "0.65": {
+  "nights": 2,
+  "per_kind": {
+   "missing": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "extra": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "wrong_sku": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "misplaced": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "overall": {
+   "tp": 16,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0
+  },
+  "spread_over_nights": {
+   "precision": [
+    1.0,
+    1.0
+   ],
+   "recall": [
+    1.0,
+    1.0
+   ],
+   "f1": [
+    1.0,
+    1.0
+   ]
+  },
+  "recall_where_covered": {
+   "found": 15,
+   "of": 15,
+   "recall": 1.0
+  },
+  "located": {
+   "located": 16,
+   "of": 16
+  },
+  "traps": {
+   "held": 4,
+   "sprung": 0
+  },
+  "low_confidence": {
+   "findings": 0,
+   "tp": 0
+  }
+ },
+ "0.7": {
+  "nights": 2,
+  "per_kind": {
+   "missing": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "extra": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "wrong_sku": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "misplaced": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "overall": {
+   "tp": 16,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0
+  },
+  "spread_over_nights": {
+   "precision": [
+    1.0,
+    1.0
+   ],
+   "recall": [
+    1.0,
+    1.0
+   ],
+   "f1": [
+    1.0,
+    1.0
+   ]
+  },
+  "recall_where_covered": {
+   "found": 15,
+   "of": 15,
+   "recall": 1.0
+  },
+  "located": {
+   "located": 16,
+   "of": 16
+  },
+  "traps": {
+   "held": 4,
+   "sprung": 0
+  },
+  "low_confidence": {
+   "findings": 0,
+   "tp": 0
+  }
+ },
+ "0.75": {
+  "nights": 2,
+  "per_kind": {
+   "missing": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "extra": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "wrong_sku": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "misplaced": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "overall": {
+   "tp": 16,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0
+  },
+  "spread_over_nights": {
+   "precision": [
+    1.0,
+    1.0
+   ],
+   "recall": [
+    1.0,
+    1.0
+   ],
+   "f1": [
+    1.0,
+    1.0
+   ]
+  },
+  "recall_where_covered": {
+   "found": 15,
+   "of": 15,
+   "recall": 1.0
+  },
+  "located": {
+   "located": 16,
+   "of": 16
+  },
+  "traps": {
+   "held": 4,
+   "sprung": 0
+  },
+  "low_confidence": {
+   "findings": 0,
+   "tp": 0
+  }
+ },
+ "0.8": {
+  "nights": 2,
+  "per_kind": {
+   "missing": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "extra": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "wrong_sku": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "misplaced": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "overall": {
+   "tp": 16,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0
+  },
+  "spread_over_nights": {
+   "precision": [
+    1.0,
+    1.0
+   ],
+   "recall": [
+    1.0,
+    1.0
+   ],
+   "f1": [
+    1.0,
+    1.0
+   ]
+  },
+  "recall_where_covered": {
+   "found": 15,
+   "of": 15,
+   "recall": 1.0
+  },
+  "located": {
+   "located": 16,
+   "of": 16
+  },
+  "traps": {
+   "held": 4,
+   "sprung": 0
+  },
+  "low_confidence": {
+   "findings": 0,
+   "tp": 0
+  }
+ },
+ "0.85": {
+  "nights": 2,
+  "per_kind": {
+   "missing": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "extra": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "wrong_sku": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "misplaced": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "overall": {
+   "tp": 16,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0
+  },
+  "spread_over_nights": {
+   "precision": [
+    1.0,
+    1.0
+   ],
+   "recall": [
+    1.0,
+    1.0
+   ],
+   "f1": [
+    1.0,
+    1.0
+   ]
+  },
+  "recall_where_covered": {
+   "found": 15,
+   "of": 15,
+   "recall": 1.0
+  },
+  "located": {
+   "located": 16,
+   "of": 16
+  },
+  "traps": {
+   "held": 4,
+   "sprung": 0
+  },
+  "low_confidence": {
+   "findings": 0,
+   "tp": 0
+  }
+ },
+ "0.9": {
+  "nights": 2,
+  "per_kind": {
+   "missing": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "extra": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "wrong_sku": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "misplaced": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "overall": {
+   "tp": 16,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0
+  },
+  "spread_over_nights": {
+   "precision": [
+    1.0,
+    1.0
+   ],
+   "recall": [
+    1.0,
+    1.0
+   ],
+   "f1": [
+    1.0,
+    1.0
+   ]
+  },
+  "recall_where_covered": {
+   "found": 15,
+   "of": 15,
+   "recall": 1.0
+  },
+  "located": {
+   "located": 16,
+   "of": 16
+  },
+  "traps": {
+   "held": 4,
+   "sprung": 0
+  },
+  "low_confidence": {
+   "findings": 0,
+   "tp": 0
+  }
+ },
+ "0.95": {
+  "nights": 2,
+  "per_kind": {
+   "missing": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "extra": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "wrong_sku": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "misplaced": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "overall": {
+   "tp": 16,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0
+  },
+  "spread_over_nights": {
+   "precision": [
+    1.0,
+    1.0
+   ],
+   "recall": [
+    1.0,
+    1.0
+   ],
+   "f1": [
+    1.0,
+    1.0
+   ]
+  },
+  "recall_where_covered": {
+   "found": 15,
+   "of": 15,
+   "recall": 1.0
+  },
+  "located": {
+   "located": 16,
+   "of": 16
+  },
+  "traps": {
+   "held": 4,
+   "sprung": 0
+  },
+  "low_confidence": {
+   "findings": 0,
+   "tp": 0
+  }
+ },
+ "1.0": {
+  "nights": 2,
+  "per_kind": {
+   "missing": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "extra": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "wrong_sku": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "misplaced": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "overall": {
+   "tp": 16,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0
+  },
+  "spread_over_nights": {
+   "precision": [
+    1.0,
+    1.0
+   ],
+   "recall": [
+    1.0,
+    1.0
+   ],
+   "f1": [
+    1.0,
+    1.0
+   ]
+  },
+  "recall_where_covered": {
+   "found": 15,
+   "of": 15,
+   "recall": 1.0
+  },
+  "located": {
+   "located": 16,
+   "of": 16
+  },
+  "traps": {
+   "held": 4,
+   "sprung": 0
+  },
+  "low_confidence": {
+   "findings": 0,
+   "tp": 0
+  }
+ }
+}
