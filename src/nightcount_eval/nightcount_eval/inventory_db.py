@@ -6,7 +6,9 @@ location master data a counting robot may use (the marker id that labels each lo
 
 truth.db is the ground truth: every pallet as it stands in the simulated world, with its pose,
 whether it can be seen from the aisle, the occluders, the markers' poses and the answer key of
-injected discrepancies. Only the evaluation reads it; the robot never does.
+injected discrepancies. Only the evaluation reads it; the robot never does. Poses are in
+Gazebo's world frame, on which the robot's map frame starts (docs/01-navigation.md): a label's
+centre and the direction its face points (yaw, about z); an occluder's centre and its size.
 
 Rows are written in a fixed order, so the same inventory always gives the same files.
 """
@@ -27,10 +29,10 @@ TRUTH_SCHEMA = """
 CREATE TABLE meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);
 CREATE TABLE locations (address TEXT PRIMARY KEY, rack TEXT NOT NULL, bay INTEGER NOT NULL,
                         level INTEGER NOT NULL, marker_id INTEGER NOT NULL UNIQUE,
-                        marker_x REAL, marker_y REAL, marker_z REAL);
+                        marker_x REAL, marker_y REAL, marker_z REAL, marker_yaw REAL);
 CREATE TABLE pallets (pallet_id TEXT PRIMARY KEY, address TEXT NOT NULL, slot INTEGER NOT NULL,
                       sku TEXT NOT NULL, visible INTEGER NOT NULL,
-                      x REAL, y REAL, z REAL, yaw REAL,
+                      label_x REAL, label_y REAL, label_z REAL, label_yaw REAL,
                       UNIQUE (address, slot));
 CREATE TABLE occluders (occluder_id TEXT PRIMARY KEY, hides_address TEXT NOT NULL,
                         hides_slot INTEGER NOT NULL, x REAL, y REAL, z REAL,
@@ -66,13 +68,13 @@ def write_truth(path, inventory, meta, poses):
     Write the ground-truth database of an Inventory.
 
     meta: {key: value} about the scenario (name, seed, ...).
-    poses: from the scene writer: {'markers': {address: (x, y, z)},
+    poses: from the scene writer: {'markers': {address: (x, y, z, yaw)},
     'pallets': {pallet_id: (x, y, z, yaw)}, 'occluders': [(id, address, slot, x, y, z,
     size_x, size_y, size_z)]}.
     """
     db = _create(path, TRUTH_SCHEMA)
     db.executemany('INSERT INTO meta VALUES (?, ?)', sorted((k, str(v)) for k, v in meta.items()))
-    db.executemany('INSERT INTO locations VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+    db.executemany('INSERT INTO locations VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
                    [(loc.address, loc.rack, loc.bay, loc.level, loc.marker_id,
                      *poses['markers'][loc.address]) for loc in inventory.locations])
     hidden = set(inventory.hidden)

@@ -24,6 +24,7 @@ setup(
     },
     entry_points={
         'console_scripts': [
+            'generate_scenario = nightcount_eval.generate_scenario:main',
         ],
     },
 )

@@ -23,7 +23,7 @@ def inventory():
 
 
 def fake_poses(inventory):
-    return {'markers': {loc.address: (0.0, 0.0, float(loc.marker_id))
+    return {'markers': {loc.address: (0.0, 0.0, float(loc.marker_id), 0.0)
                         for loc in inventory.locations},
             'pallets': {p.pallet_id: (float(p.slot), 0.0, 0.0, 0.0) for p in inventory.pallets},
             'occluders': [(f'O{i}', a, s, 0.0, 0.0, 0.5, 1.2, 0.8, 1.0)

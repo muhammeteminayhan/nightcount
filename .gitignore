@@ -34,3 +34,6 @@ maps/*.pgm
 .DS_Store
 .claude/settings.local.json
 .env
+
+# Scenario worlds and databases: generate them from scenarios/*.yaml
+generated/
