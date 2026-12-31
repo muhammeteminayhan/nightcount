@@ -82,10 +82,20 @@ slam=false; [ "$MODE" = map ] && slam=true
 "$ROOT/scripts/run_group.sh" start "$PGID_FILE" \
   ros2 launch nightcount_nav nav.launch.py "slam:=$slam" "map:=$MAP" > "$LOGS/launch.log" 2>&1 &
 
+# Wait until a lifecycle node is active. Give up at once if a lifecycle manager has aborted
+# its bringup: the node will never be activated (seen in Humble when a get_state response is
+# lost at startup, "failed to send response ... (timeout)"). Otherwise give up after 5 min.
 wait_active() {
-  for _ in $(seq 60); do
+  local end=$((SECONDS + 300))
+  while [ "$SECONDS" -lt "$end" ]; do
     if [ "$(timeout 10 ros2 lifecycle get "$1" 2>/dev/null | cut -d' ' -f1)" = active ]; then
       log "$1 active"; return 0
+    fi
+    if grep -q 'Aborting bringup' "$LOGS/launch.log" 2>/dev/null; then
+      log "bringup aborted, $1 will not become active; from $LOGS/launch.log:"
+      grep -E 'failed to send response|Failed to change state|Aborting bringup' "$LOGS/launch.log" \
+        | cut -c1-220 | tee -a "$OUT/run.txt"
+      return 1
     fi
     sleep 5
   done

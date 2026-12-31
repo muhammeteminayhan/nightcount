@@ -1,0 +1,12 @@
+04:07:09 phase1_gate blocked: commit 34552a4; route phase1_tour.yaml, 1 lap(s); logs /home/eminayhan/nightcount/log/phase1/blocked-20261231-040709
+04:07:09 start: PL1 140 W, load 0.34 2.54 6.13
+04:14:28 /bt_navigator not active after 5 min; see /home/eminayhan/nightcount/log/phase1/blocked-20261231-040709/launch.log
+04:14:28 run_group: SIGINT to process group 37916
+04:14:28 run_group: group 37916 stopped, no nightcount Gazebo left
+04:14:28 foreign Gazebo samples during the run: 0
+04:14:28 end: PL1 16 W, load 3.99 3.88 5.43
+04:16:31 note: the stack never came up. Nav2's navigation lifecycle manager aborted its bringup 3 s after start (raw lines from log/phase1/blocked-20261231-040709/launch.log):
+[planner_server-13] [WARN] [1798679230.513346223] [planner_server.rclcpp]: failed to send response to /planner_server/get_state (timeout): client will not receive response, at ./src/rmw_response.cpp:154, at ./src/rcl/ser
+[lifecycle_manager-18] [ERROR] [1798679232.413321773] [lifecycle_manager_navigation]: Failed to change state for node: planner_server. Exception: planner_server/get_state service client: async_send_request failed.
+[lifecycle_manager-18] [ERROR] [1798679232.413379468] [lifecycle_manager_navigation]: Failed to bring up all requested nodes. Aborting bringup.
+The machine was idle at the start (load 0.34). Gate script now stops at once on an aborted bringup; the blocked run is repeated from scratch.
