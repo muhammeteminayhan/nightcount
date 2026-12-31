@@ -149,3 +149,82 @@ Both are computed from the recorded nights, with everything else frozen.
   the suite stops, the reason is written down, and the suite runs again from the start
   (CLAUDE.md §6).
 - **A scenario that fails twice** stops the work until it is explained.
+
+## 2. The reconciliation as built, frozen before the suite is scored
+
+The code is `nightcount_reconcile`: `diff.py` holds the rules, `night.py` reads a night,
+`confidence.py` holds the formula and `reconcile_night.py` is the `reconcile` command. It is
+scored by `nightcount_eval`'s `discrepancy_eval.py` (`score_reconcile`) and `suite_eval.py`
+(`score_suite`).
+
+**Frozen.** `nightcount_reconcile` is frozen as committed in `c9e4f6f`. The suite is scored
+only after this section is committed. Each findings file records the revision that made it,
+and the results check that `src/nightcount_reconcile` did not change in between.
+
+### 2.1 One correction to §1.3, made before scoring
+
+§1.3 says a location with an unclaimed shortage is `not_surveyed`, and one with no finding and
+nothing unclaimed is `match`. That would call `match` a location the ERP lists as empty whose
+slots nobody saw. The status now follows coverage, as in Phase 4:
+- `not_surveyed` when any slot of the location is not covered;
+- otherwise `match` or `discrepancy`.
+
+The findings and their scoring do not change: the status is reported, not scored, and the
+units left unclaimed are still reported per location (`unconfirmed`).
+
+### 2.2 Confidence
+
+Chosen on the development nights
+([`results/phase5/dev/confidence_inputs.txt`](../results/phase5/dev/confidence_inputs.txt)).
+
+- **That a counted pallet is there:**
+  min(1, sightings / 5) × min(1, 1 px / median reprojection error).
+  - In the development nights every count rested on at least 6 sightings (s001: 16), with a
+    median reprojection error of at most 0.35 px, and every count had a pallet there.
+  - So 5 sightings and 1 px sit just outside what real counts gave.
+  - The one false detection known, a marker in Phase 4's run 2, rested on 1 sighting at
+    4.09 px. It would get 0.2 × 0.24 = 0.05.
+- **That a pallet would have been counted had it been there:**
+  min(1, the fewest views over the location's covered slots / 14). In both development nights
+  every visible pallet in a covered slot was counted. The fewest views of such a slot were 14
+  (s001_blocked; s001: 17).
+- **A finding** takes the lower value of what it rests on:
+  - `missing`: the second value;
+  - `extra`: the first;
+  - `wrong_sku` and `misplaced`: the lower of the two.
+
+  Below 0.5 a finding is marked low confidence.
+
+**The development nights cannot test the formula.** Every finding there was right and had
+confidence 1.0. Whether the formula separates right findings from wrong ones is a question for
+the suite: §1.4 reports the low-confidence findings and how many were TPs, and §1.5 gives the
+curve.
+
+### 2.3 On the development nights
+
+From [`results/phase5/dev/suite`](../results/phase5/dev/suite), made by the tool the suite is
+scored with:
+
+| | s001 | s001_blocked |
+|---|---|---|
+| Findings | 8, two of each kind | 8, two of each kind |
+| TP / FP / FN | 8 / 0 / 0 | 8 / 0 / 0 |
+| Occluded traps held | 2 of 2 | 2 of 2 |
+| Locations match / discrepancy / not surveyed | 74 / 10 / 6 | 69 / 9 / 12 |
+
+Two cases in s001_blocked show the rules at work:
+- *P0064* was not read: it stands in a slot that O2 and the forklift hide. It is not claimed
+  missing, because its slot was not covered, so the shortage stays unconfirmed.
+- *The pallet moved into C03-01* was read in a covered slot. The location itself is not
+  surveyed (its slot 2 is behind the forklift), and the move was still found.
+
+**Dedup tolerance on the two nights pooled** (`sweep_tolerance.json`):
+
+| Tolerance | TP / FP / FN | What went wrong |
+|---|---|---|
+| 0.05 m | 15 / 9 / 1 | pallets split into two counts: 8 false `extra` and one false `misplaced` |
+| 0.1 to 0.8 m | 16 / 0 / 0 | nothing |
+| 1.0 m | 12 / 53 / 4 | neighbours of one SKU, 0.87 m apart, merged: 49 false `missing`, both traps sprung |
+
+The frozen 0.3 m sits inside the plateau. This is one curve from two nights, chosen on
+before; the suite's curve is the one that counts.
