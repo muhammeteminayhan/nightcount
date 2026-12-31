@@ -17,10 +17,23 @@
 amcl:
   ros__parameters:
     use_sim_time: True
-    alpha1: 0.2
-    alpha2: 0.2
-    alpha3: 0.2
-    alpha4: 0.2
+    # Motion noise per filter update (every 0.25 m or 0.2 rad), sized to the odometry: wheels +
+    # gyro (nightcount_sim/config/ekf.yaml), 0.018 m and 0.0001 rad off the truth after about
+    # 45 m (results/phase1/map-20261231-023748/observations.txt). nav2_amcl's
+    # DifferentialMotionModel draws each update's two heading changes with sigma
+    # sqrt(alpha1 * turn^2 + alpha2 * distance^2) and its distance with sigma
+    # sqrt(alpha3 * distance^2 + alpha4 * turn^2). The default 0.2 gives 0.11 rad of heading
+    # noise, twice, per 0.25 m driven, and an empty aisle's ~27 returns cannot pull that back:
+    # in the first tour run the y of AMCL's map -> odom swung between -0.89 and +0.33 m
+    # (results/phase1/tour-20261231-031806/amcl_correction_trace.txt).
+    # Here, per update: alpha1 = 0.001, 3 % of the turn; alpha2 = 0.0004, 0.005 rad per 0.25 m;
+    # alpha3 = 0.0004, 2 % of the distance; alpha4 = 0.0025, 0.05 m per radian turned (in a
+    # half turn in place the robot's centre moves about 0.04 m, which the wheels do not see:
+    # results/phase1/odometry-20261231-023449).
+    alpha1: 0.001
+    alpha2: 0.0004
+    alpha3: 0.0004
+    alpha4: 0.0025
     alpha5: 0.2
     base_frame_id: "base_footprint"
     beam_skip_distance: 0.5
@@ -33,7 +46,8 @@ amcl:
     laser_max_range: 3.5        # LDS-01 range; beams without a return come as inf
     laser_min_range: 0.12
     laser_model_type: "likelihood_field"
-    max_beams: 120              # default 60; in a cross-aisle ~60 % of beams see nothing
+    max_beams: 360              # default 60: all of them; AMCL skips beams without a return,
+                                # and an aisle gives only about 27 that have one
     max_particles: 2000
     min_particles: 500
     odom_frame_id: "odom"

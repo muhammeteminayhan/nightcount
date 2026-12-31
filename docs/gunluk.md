@@ -441,3 +441,52 @@ CAN ölçümü bitince sırayla:
 3. Engelli waypoint koşusu (`blocked`).
 
 Sonra kapı kanıtı ve senin onayın.
+
+## 2026-12-31 — Faz 1, blok 4: Kayan harita, IMU'lu odometri ve bilinen pozlarla haritalama
+
+### Ne yaptım
+**İlk haritalama koşusu.** Robot 7 hedefin 7'sine kendi gözünde ulaştı, ama iki sorun çıktı (`results/phase1/map-20261231-020617`):
+- Harita kaydedilemedi, çünkü `maps/` klasörü yoktu. Kapı script'i artık klasörü kendisi açıyor.
+- slam_toolbox'ın pozu tur sonunda ground truth'tan 1.81 m uzaktaydı; robot gerçekte bazı hedeflerden 1.92 m uzakta durmuştu. Raflar zeminden 1.08 m'ye kadar açık, yani robot yanlış bir pozla bir rafın altından geçebiliyor ve Nav2 bunu fark etmiyor.
+
+**Hatayı katmanlara ayırma.** `scripts/check_odometry.py` robotu açık çevrimde sabit bir desenle sürüyor. Her parçadan sonra odometriyi ve LiDAR'ı ground truth'la karşılaştırıyor:
+- **LiDAR ve dünya doğru.** Noktalar gerçek pozla yerleştirilince layout'a medyan birkaç mm mesafede.
+- **Düz gidişte odometri doğru.** 4.4 m'de 2 mm hata.
+- **Dönüşte yanlış.** Yerinde sola 180° dönüşü 0.035 rad fazla sayıyor; sağa dönüşte hata çok daha küçük.
+
+**Modeldeki iki şüpheli.**
+- Sürtünmesiz arka bilyeler: etkisi yok, geri aldım.
+- `base_footprint`'in SDF varsayılanıyla aldığı 1 kg ve 1 kg m² eylemsizlik: hatayı biraz azalttı. Fiziksel olarak doğru olduğu için tuttum.
+
+**IMU'lu odometri.** Gerçek TurtleBot3'ün sürücüsü yönü IMU'dan alıyor (`turtlebot3_bringup/param/waffle_pi.yaml`: `use_imu: true`). Aynısını robot_localization'ın EKF'siyle yaptım: tekerlek hızı + jiroskopun dönüş hızı → `odom → base_footprint`. Aynı desende yön hatası 0.083 rad'dan 0.0001 rad'a, konum hatası 0.134 m'den 8.5 mm'ye indi (`results/phase1/odometry-*`).
+
+**SLAM'in kendisi.** EKF'li ikinci haritalama da 1.80 m saptı. Koşu sırasında salt okuyan bir gözlemci node'la baktım: 45 m sonra odometri 1.8 cm doğruydu, ama slam'in `map → odom` düzeltmesi 0.10 rad'dı. Yani slam iyi bir odometriyi "düzeltirken" bozuyordu.
+- Üçüncü koşuda eşleştiricinin penceresini daralttım ve odometriden sapmayı cezalandırdım. Sonuç yine 1.90 m.
+- Dördüncü koşuda scan matching'i kapattım: harita odometrinin pozlarından çıkıyor. Dolu hücrelerin %99.1'i bir dikmenin ya da duvarın 0.1 m yakınında, 72 dikmenin 72'si görünüyor. Konum hatası en fazla 0.043 m (`results/phase1/map-20261231-030550`).
+
+**Ölçüm araçları.**
+- Tur kaydı commit'i artık koşunun başında alıyor.
+- `scripts/summarize_tour.py` her hedefte robotun gerçekte hedeften ne kadar uzak durduğunu veriyor.
+- EKF'nin zaman damgası yüzünden atlanan doğruluk örnekleri düzeldi: 421 sim saniyesinde 48 örnek yerine saniyede bir.
+
+### Neden böyle
+- **Ground truth'la katman katman.** "Konum hatası 1.8 m" tek başına sebebi söylemiyor: sensör mü, dünya mı, odometri mi, SLAM mi? Simülasyonun gerçek bir depoya üstünlüğü her katmanı gerçeğe karşı ayrı ölçebilmek. Sırasıyla ölçtüm: önce sensör ve dünya, sonra odometri, en son SLAM. Her adım bir şüpheliyi eledi. Modelde iki tahmin yanlış çıktı; ölçmeseydim ikisini de "düzeltme" diye bırakacaktım.
+- **IMU, kalibrasyon değil.** Tekerlek açıklığını kalibre etmek tek bir oranı düzeltir. Buradaki hata asimetrik: sola dönüşte %1.1, sağa dönüşte %0.2. Asıl gerekçe ise şu: gerçek robot da yönü IMU'dan alıyor. Simülasyon gerçek robotun mimarisini taklit etmeli; fizik motorunun temas detayını kovalamamalı.
+- **Scan matching neden kapalı.** Üç seçeneği ölçtüm:
+  - varsayılan slam: 1.81 m ve 1.80 m;
+  - odometriye göre daraltılmış ve cezalandırılmış eşleştirici: 1.90 m;
+  - kapalı: 0.043 m.
+
+  Karto'da ardışık eşleştirmenin arama merkezi bir önceki *düzeltilmiş* poz artı odometri farkı. Ceza her adımı frenliyor ama adımların toplamını değil. Koridorda 27 noktalık bir tarama, 0.1–0.5°'lik dönüşleri skorun ~%1'i içinde ayırt edemiyor. Bedeli şu: bu artık SLAM değil, bilinen pozlarla haritalama, ve README'de böyle yazılacak. Gerçek bir robotun odometrisi daha çok kayar; orada bu ortam ya daha fazla yapı (zemin seviyesinde paletler, reflektörler) ya da daha uzun menzilli bir LiDAR ister.
+- **Gerçek mesafe kriteri.** İlk koşu kendi gözünde 7/7 başarılıydı, gerçekte hedeflerden 1.92 m uzaktaydı. CLAUDE.md'deki "kapsama boşluğu sessizce gizlenmez" ilkesinin navigasyondaki karşılığı bu. Bir tur ancak robot gerçekte her hedefin 0.3 m yakınında durduysa sayılıyor: sarmalayıcının kendi pozu için 0.2 m toleransı, artı o pozun hatası için 0.1 m. Kriteri tur koşularından önce sabitleyip commit'ledim (`51c6012`) ki sonuca göre esnetilmesin.
+- **Başarısız denemeler de commit'te.** Her deneme `results/phase1/` altında kendi klasöründe ve notuyla duruyor. Kararlar o dosyalardaki sayılara dayanıyor; silersem kararların kanıtı da gider. Başlangıçta takılan bir koşu da var (`map-20261231-025058`). Yığın açılırken aynı makinede `colcon test` çalıştırdım ve lifecycle manager bir servis cevabını kaçırdı. Sebep bendim; notu öyle yazdım.
+
+### Yeni kavram
+**Sensor fusion ve EKF.** Extended Kalman Filter robotun durumunu (konum, yön, hızlar) bir tahmin ve o tahminin belirsizliği (kovaryans) olarak taşır. Her ölçüm geldiğinde tahmin, iki belirsizliğin oranına göre ölçüme doğru çekilir. robot_localization'da hangi sensörün hangi durum değişkenini beslediğini `*_config` dizisi seçiyor. Burada tekerlekler yalnızca ileri ve yana hızı, jiroskop yalnızca dönüş hızını veriyor. Böylece tekerlek kaymasından gelen yön hatası filtreye hiç girmiyor.
+
+**Odometri hatası mesafeyle büyür.** Diferansiyel sürüşte yön, iki tekerleğin aldığı yol farkının tekerlekler arası mesafeye bölümü. Yerinde dönüşte tekerlekler zemine yanal sürtünür, temas noktası tekerlek genişliği içinde kayar ve etkin açıklık değişir. Yöndeki küçük bir hata ise mesafeyle çarpılır: 0.035 rad, 16.6 m'lik bir koridorda 0.6 m yanal kayma demek.
+
+**Scan matching ve aliasing.** SLAM yeni taramayı önceki taramalara en iyi oturduğu poza kaydırır. Ortam tekrar eden yapılardan oluşuyorsa (her 2.7 m'de bir dikme), birden fazla poz neredeyse aynı skoru alır; buna aliasing deniyor. Az nokta ve düzenli bir ızgara düz bir skor yüzeyi demek. O zaman eşleştiricinin seçimi gürültüye dönüşüyor ve küçük hatalar birikiyor.
+
+### Sırada ne var
+AMCL ile 10 waypoint'lik turun 3 kez arka arkaya koşusu (`tour`). İlk denemeyi 3 hedeften sonra durdurdum: AMCL'in düzeltmesi koridorda 0.9 m'ye kadar salınıyordu. Hareket gürültüsünü odometriye göre ayarlayıp baştan koşuyorum (gerekçe bir sonraki blokta). Ardından engelli waypoint koşusu (`blocked`), sonra kapı kanıtı.
