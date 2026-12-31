@@ -1,0 +1,96 @@
+Phase 3 gate, 2026-12-31 05:47-06:04: what ran, what it showed
+
+WHAT RAN
+- scripts/phase3_gate.sh at commit 92f88e7. Two of its files were then untracked; they are committed
+  together with these results, unchanged: scripts/phase3_gate.sh and
+  src/nightcount_mission/config/phase3_aisle1.yaml.
+- Scenario generated/scenarios/s001 (world.sdf sha256 169a3b47dc8f618d, as run.txt logs). Gazebo with
+  the mast, AMCL on the Phase 1 map, Nav2, label_detector. Route: aisle 1 west end -> east end ->
+  west end, driven twice (pass 1, pass 2), with one detector run per pass.
+- tour_pass2.json records "tracked_changes": true. At pass 2's start the working tree held uncommitted
+  edits to docs/gunluk.md and to the evaluator (perception_eval.py and its test; committed later as
+  ee1feb0). Nothing the robot or the detector runs had changed. label_detector.py was edited at 06:03
+  (crop names, below), after pass 2's detector had started; a running Python process keeps the
+  modules it loaded.
+- The evaluation at the end of the gate ran the evaluator of commit ee1feb0 (committed 06:00:56, before
+  that step, and unchanged since). perception.json is its output.
+
+GATE CRITERION 1: RECALL IN ONE AISLE, AGAINST THE GROUND TRUTH (racks A and B)
+- 37 visible pallet labels: read 37 and counted right 37, in pass 1, pass 2 and both together
+  (perception.json: qr.read, qr.matched). The hidden pallet P0022 (B01-01 slot 1, behind occluder O1)
+  was never read (qr.hidden_read is empty in all three).
+- 30 location markers: read 30 and counted right 30 in all three.
+
+GATE CRITERION 2: DEDUP, THE SAME AISLE TWICE
+- Pallet counts: pass 1 39, both passes 39 (qr.counted). Over racks A and B: 37, 37, 37
+  (qr.counted_in_racks). With both passes' sightings together, each of the 37 pallets is matched once.
+  s001 has 14 locations in racks A and B with two or three pallets of one SKU side by side; none was
+  merged.
+- The 2 counts outside racks A and B (pass 1 only): SKU-0003 and SKU-0002 over rack D (qr.extra),
+  centres (2.032, 1.285, 2.942) and (2.046, 1.303, 1.744), read 2.45-2.49 m away. Those are the
+  positions of rack D bay 1 slot 1's labels at levels 3 and 2, so these are correct reads of real
+  pallets. The robot passed there leaving the dock, at the west end of aisle 2; pass 2 does not start
+  at the dock.
+
+PRECISION
+- As defined before the run (every count): pallets 0.9487 / 1.0 / 0.9487 (pass 1 / pass 2 / both),
+  markers 0.297 / 0.3448 / 0.2632.
+- Over racks A and B (precision_in_racks, added after looking at pass 1, ee1feb0): pallets 1.0 in all
+  three; markers 0.7317 / 0.7692 / 0.6667. Racks are told apart seen from above, because markers sit
+  on beam faces, between two levels' spaces.
+- The marker extras are far sightings: aruco.extra lists their racks and distances. The nearest extra
+  cluster was seen from 2.82 m on average (pass 1), 4.17 m (pass 2).
+- far_sightings.txt (script far_sightings.py): sightings from beyond 2.5 m by rack, level and facing.
+  Rack D markers, 7.2-7.4 m away, were seen from the front, across racks B and C. Rack C's level-1
+  markers (283 and 284 sightings), about 4.3 m away, have normals pointing south. Rack C faces north,
+  so the robot in aisle 1 saw those plates from behind. The plate is a box whose texture covers every
+  face, so its back shows the code too; a printed plate is blank there. That is a flaw of the scene
+  model: to be fixed in the scene generator before Phase 5. Pass 1 also has a few far sightings of
+  racks A, B, E and F, from leaving the dock.
+
+POST-HOC: A RANGE LIMIT OF 2.5 M (perception_max2.5m.json)
+- Chosen after looking at this run's data. The value is the layout's aisle width: from the aisle, a
+  label on either of its two faces is nearer than that whenever it is in view (about 1.5 m at the edge
+  of the view from the aisle centre). Farther labels belong to another aisle.
+- With it, 1236 of 5668 sightings are left out. Markers: 30 counts in pass 1, pass 2 and both, all
+  matched (precision 1.0). Pallets: unchanged, since no QR label was read from beyond 2.5 m.
+- error_by_distance.txt (script error_by_distance.py, beside it): within 2.5 m, no sighting is more
+  than 0.15 m from its truth position (largest 0.107 m); beyond 2.5 m, 71-100 % are, depending on the
+  distance band. The marker's size in the image explains it (same file): median pixels per cell 10.6
+  within 1.5 m, 3.3 at 2.5-4 m, 1.8 at 4-8 m. With so few pixels, a corner error of a fraction of a
+  pixel moves the PnP depth by decimetres.
+- Not yet tested on data it was not chosen on: Phase 5's scenario suite will be the first such test.
+
+ASSOCIATION
+- By volume: 37/37 in every pass. By nearest marker: 23/37. All 14 errors give a level-2 label the
+  level-3 address of the same bay (association.wrong), as docs/03-perception.md §6.3 predicts from the
+  geometry (a level-2 label is 0.604 m above its marker and 0.596 m below the level-3 marker).
+
+POSITION AND PLACEMENT
+- Position error of counted pallets, mean / max: 0.0511 / 0.0832 m (pass 1), 0.0615 / 0.1007 m
+  (pass 2), 0.0553 / 0.0868 m (both).
+- Sightings: 2927 + 2741 = 5668, none left without a transform (unplaced 0).
+
+NAVIGATION
+- Both tours: 3 of 3 goals reached, no failure, no recovery. Localization error while driving (AMCL
+  against the simulator's pose), mean / max: 0.0397 / 0.0868 m (pass 1), 0.0553 / 0.0948 m (pass 2).
+
+SIMULATION SPEED
+- Tour RTF (sim time / wall time over the whole tour): 0.348 (pass 1), 0.339 (pass 2).
+- Gazebo's /stats over 60 s during pass 1's east leg: 0.071, with 15 stalls of >= 50 ms, the worst
+  1055 ms (rtf.txt). The whole leg ran at 0.336 (81.5 s sim in 242.8 s wall), so the rest of it ran
+  faster than that minute. The cause is not established.
+- Power limit PL1: 35 W at the start; at the goals 23.9, 18.5, 17.3 W (pass 1) and 24.3, 21.4, 16.5 W
+  (pass 2); 18 W at the end (run.txt, tour JSONs). Read once by hand at 10 W (06:02:44, from
+  /sys/class/powercap).
+- No other simulation ran (0 foreign Gazebo samples). My own analysis scripts (pinned to cores 0-3)
+  and other desktop programs did.
+
+FOUND DURING THE RUN: CROP NAMES COLLIDE
+- A crop's file name was made of stamp, camera, kind and value. When one frame held two labels of one
+  SKU (same-SKU pallets side by side), the second crop overwrote the first: 148 files shared by 296
+  records in pass 1, 146 files by 292 records in pass 2, all QR labels. The metrics do not use crops,
+  but the photo evidence of one of the two pallets showed its neighbour. Fixed after the run: the name
+  now ends with the code's pixel centre (label_detector.crop_name, test_label_detector.py).
+- crops_sample/: one crop per camera and code kind from pass 1, near (<= 1.5 m) and not overwritten.
+  The full crops (16 MB per pass) stay in log/, which git ignores.

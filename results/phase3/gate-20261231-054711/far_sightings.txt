@@ -1,0 +1,19 @@
+pass 1: 696 sightings from beyond 2.5 m
+  marker, rack A, level 1     1   normal pointing south: 1.00   distance median 3.68 m
+  marker, rack A, level 2     9   normal pointing south: 0.22   distance median 3.43 m
+  marker, rack A, level 3    11   normal pointing south: 0.73   distance median 3.77 m
+  marker, rack B, level 2     8   normal pointing south: 1.00   distance median 3.03 m
+  marker, rack B, level 3    25   normal pointing south: 0.96   distance median 3.09 m
+  marker, rack C, level 1   283   normal pointing south: 1.00   distance median 4.31 m
+  marker, rack C, level 2     3   normal pointing south: 0.33   distance median 3.07 m
+  marker, rack C, level 3     7   normal pointing south: 0.43   distance median 2.93 m
+  marker, rack D, level 1    78   normal pointing south: 0.96   distance median 7.27 m
+  marker, rack D, level 2   141   normal pointing south: 0.94   distance median 7.32 m
+  marker, rack D, level 3   126   normal pointing south: 0.99   distance median 7.37 m
+  marker, rack E, level 1     2   normal pointing south: 1.00   distance median 11.67 m
+  marker, rack F, level 3     2   normal pointing south: 1.00   distance median 7.89 m
+pass 2: 540 sightings from beyond 2.5 m
+  marker, rack C, level 1   284   normal pointing south: 1.00   distance median 4.27 m
+  marker, rack D, level 1    57   normal pointing south: 1.00   distance median 7.20 m
+  marker, rack D, level 2   115   normal pointing south: 1.00   distance median 7.35 m
+  marker, rack D, level 3    84   normal pointing south: 1.00   distance median 7.29 m

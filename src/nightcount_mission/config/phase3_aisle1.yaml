@@ -1,0 +1,8 @@
+# Phase 3 gate pass: aisle 1 east-bound, then back west-bound. The mast cameras look to the
+# robot's left: east-bound they face rack B, west-bound rack A. The pass starts and ends at the
+# aisle's west end, so a second pass starts where the first ended. World/map frame (the robot
+# spawns at the origin), metres and radians; aisle 1's centre line is y = -4.9.
+waypoints:
+  - {name: west_aisle1, x: 0.0, y: -4.9, yaw: 0.0}
+  - {name: east_aisle1, x: 16.6, y: -4.9, yaw: 3.1416}
+  - {name: west_aisle1_back, x: 0.0, y: -4.9, yaw: 0.0}

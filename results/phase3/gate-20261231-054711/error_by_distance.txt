@@ -1,0 +1,9 @@
+5668 sightings, 0 without a map position
+kind   distance [m]   sightings   error median   error p95   error max   share > 0.15 m   px per cell/module median
+aruco   0.0 - 1.5          1534          0.058       0.082       0.098            0.000                        10.6
+aruco   1.5 - 2.5           413          0.052       0.074       0.083            0.000                         7.9
+aruco   2.5 - 4.0           171          0.189       0.435       0.553            0.713                         3.3
+aruco   4.0 - 8.0          1002          0.547       1.111       1.575            0.902                         1.8
+aruco   8.0 - inf            63          1.431       1.981       3.121            1.000                         1.6
+qr      0.0 - 1.5          1946          0.061       0.096       0.107            0.000                         4.4
+qr      1.5 - 2.5           539          0.034       0.065       0.079            0.000                         3.2
