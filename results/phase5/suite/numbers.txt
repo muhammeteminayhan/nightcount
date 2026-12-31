@@ -9,3 +9,4 @@ lost goal responses: 0
 PL1 at night start and end [W]: 15 to 131; foreign Gazebo samples: 0
 pallets (perception diagnostic, all nights): 1023 visible, 1023 counted right of 1023 counted; 20 hidden; per night recall 1.0 to 1.0, precision 1.0 to 1.0
 markers per night: read 86 to 90 of 90, counts 87 to 92, precision 0.9773 to 1.0
+location statuses over the nights: {'discrepancy': 96, 'match': 740, 'not_surveyed': 64}

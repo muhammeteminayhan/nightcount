@@ -54,3 +54,9 @@ print(f"pallets (perception diagnostic, all nights): {total['visible']} visible,
 print(f"markers per night: read {span([a['matched'] for a in aruco])} of 90, "
       f"counts {span([a['counted'] for a in aruco])}, precision "
       f"{span([a['precision'] for a in aruco])}")
+statuses = {}
+for s in sorted(nights):
+    with open(os.path.join(suite, f'{s}-findings.json')) as f:
+        for loc in json.load(f)['locations'].values():
+            statuses[loc['status']] = statuses.get(loc['status'], 0) + 1
+print(f'location statuses over the nights: {dict(sorted(statuses.items()))}')
