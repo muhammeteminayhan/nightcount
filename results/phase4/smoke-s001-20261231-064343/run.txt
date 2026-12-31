@@ -1,0 +1,12 @@
+06:43:43 phase4_gate: commit b37139d + uncommitted changes; scenario generated/scenarios/s001; survey --runs aisle2_east --no-dock; logs /home/eminayhan/nightcount/log/phase4/smoke-s001-20261231-064343
+06:43:43 scenario world.sdf sha256 169a3b47dc8f618d
+06:43:43 start: PL1 140 W, load 0.36 0.35 0.60
+06:43:56 /bt_navigator active
+06:44:00 /amcl active
+06:44:10 survey started
+06:48:13 survey exit status 0; 2158 sightings; detector: label_detector: 1428 frames, 2158 sightings, 0 without a transform
+perception: pallets 17/110 counted right (recall 0.1545; 17 counts in racks A B C D E F, precision 1.0; 0 in other racks); markers 15/90 (15 counts in racks, 0 in others); address right by volume 1.0, by nearest marker 0.6471
+06:48:14 run_group: SIGINT to process group 72925
+06:48:15 run_group: group 72925 stopped, no nightcount Gazebo left
+06:48:15 foreign Gazebo samples during the run: 0
+06:48:15 end: PL1 24 W, load 6.21 4.18 2.16

@@ -808,3 +808,173 @@ all: pallets 37/37 counted right (recall 1.0; 37 counts in racks A B, precision 
 3. **Geometri, bir yöntemin hatasını önceden söyleyebilir.** "En yakın işaretçi" yöntemi bu raf düzeninde 2. seviye etiketleri 3. seviyeye atar: etiket kendi işaretçisinden 0.604 m, üst seviyeninkinden 0.596 m uzakta. Bunu kod yazmadan, truth.db'den hesaplayıp `docs/03`'e yazmıştım. Ölçüm tam olarak bunu gösterdi: 14'te 14. Ölçmeden önce beklentiyi yazmak, sonucun "şans mı, yapı mı" olduğunu ayırt etmeyi sağlıyor.
 
 **Birini daha derin anlatayım mı?** Sabah cevabını bekliyorum. Gece kuralı gereği Faz 4'e beklemeden geçiyorum; main'e merge yok.
+
+## 2026-12-31 — Faz 4, blok 1: Kapsama planı, görev yürütücü, engel ve kapsama raporu
+
+### Ne yaptım
+Raf düzeninden kapsama planını üreten `coverage.py` (`b37139d`) ile gece turunu süren `survey` node'unu (`fdce71a`) yazdım. Üç koridor var, her koridorda iki koşu yapılıyor: doğuya giderken kameralar kuzey rafa, batıya giderken güney rafa bakıyor. Waypoint'ler bay sınırlarında. `survey` her adımdan önce planner'a yol soruyor. Yol yoksa, ya da yol düz çizginin 1.5 katından 1 m fazlaysa koridor o noktada "blocked" sayılıyor. Yarım kalan koşular turun sonunda öbür uçtan tamamlanıyor. Bu sırada her LiDAR taraması, robotun o anki pozuyla birlikte loglanıyor.
+
+Senaryo üretecine forklift (blocker) desteği ekledim (`47b73c4`). `s001` hâlâ byte byte aynı üretiliyor. `s001_blocked`, aisle 2'nin 3. bay'ine bir forklift park ediyor. Kapsama raporu (`a40f7ef`) loglanan pozlardan kameraların nereye baktığını hesaplıyor. LiDAR ile görüş hattının açık olup olmadığını kontrol ediyor ve hangi gözlerin görüldüğünü çıkarıyor. Kapı script'i `scripts/phase4_gate.sh` (`936d295`).
+
+### Neden böyle
+- **"Ulaşıldı" ile "görüldü" aynı şey değil.** Nav2'nin varsayılan davranışı engelli koridoru sessizce yutar: koridor kapalıysa hedefe başka koridordan dolaşarak ulaşır ve `reached` der. Robot o koridordan hiç geçmemiştir, o gözler görülmemiştir. Bu yüzden her adımdan önce `ComputePathToPose` ile planner'a soruyorum (Faz 1'deki `plan_length`). Robot hiç hareket etmeden "bu yol bir dolaşma mı?" kararı çıkıyor. Diğer seçenek her adımı sürüp yolun uzunluğunu sonradan ölçmekti. Bu, dolaşmayı gerçekten sürmek demek: yaklaşık 40 m. Ayrıca sürdükten sonra "aslında dolaştım" demek kapsamayı geri getirmiyor.
+- **Eşik neden 1.5 kat artı 1 m?** Başka bir koridordan dolaşmak yola en az iki koridor aralığı (2 × 4.9 m) ekliyor. Temiz bir koridorda yol santimetrelerle bükülüyor. Arada geniş bir boşluk olduğu için eşiğin tam değeri sonucu değiştirmiyor; değeri veriye uydurmadım.
+- **Yarım koşuyu sonda tamamlamak.** Engele takılınca hemen öbür uca gitmek her engel için bir tam dolaşma demek. Sona bırakınca robot zaten öbür uçtan geçen sonraki koşuları sürmüş oluyor. Aisle 2'de doğu koşusu engelde durunca batı koşusu zaten doğu uçtan başlıyor.
+- **Kapsama algıdan bağımsız.** "Kameralar baktı mı?" sorusunu pozdan ve LiDAR'dan cevaplıyorum, algının okuduklarından değil. Algıya dayansaydı boş bir göz hep "bakılmamış" görünürdü, çünkü orada okunacak etiket yok. O zaman `missing` ile `not_surveyed` ayrımı çökerdi.
+- **Görüş hattı için 2D LiDAR muhafazakâr.** LiDAR tek düzlem tarıyor, yerden 0.13 m yukarıda. Bu düzlemi kesen her şeyi arkasındaki üç katı da kapatıyor sayıyorum. Forklift için bu doğru; 1 m'lik boş palet istifinin üstündeki katlar için fazla temkinli. Yanlış yönde hata yapmak daha pahalı: görülmemiş bir gözü "görüldü" saymak, gizli bir paleti `missing`'e çevirir. Smoke testte bunun bedeli göründü: `D02-02` slot 3'teki `P0063` okundu, ama kapsama hesabı o slotu "blocked" sayıyor. Faz 5 için not: okunan palet her zaman sayılır; kapsama yalnızca "yok" demenin ön koşulu.
+- **LiDAR dropout'u "unchecked".** Aşağıdaki kavrama bak. Dropout taramasını "temiz" saymak önceki haldi: tuzak slotu `D02-01`/3, yalnızca dropout taramalarından gelen 7 sahte görüşle "covered" çıkıyordu (`results/phase4/smoke-s001-20261231-064343/without_dropout_rule.txt`). "Engelli" saymak ise gereksiz kapsama kaybı demek. Bilgi yoksa "bilgi yok" diyorum ve raporda kaç taramanın böyle olduğunu gösteriyorum.
+- **Kural ihlali, açıkça:** `survey.py`'yi (202 satır) ilk çalıştırmadan önce tek seferde yazdım. CLAUDE.md §6'nın 150 satır sınırını aştım. İlk çalıştırma smoke test oldu ve geçti. Doğru sıra şuydu: önce yürütücü çekirdeği, sonra koşturmak, sonra `main()`. Bundan sonra parçalara bölüyorum.
+
+### Yeni kavram
+**GPU LiDAR ve cube map.** Gazebo'nun `gpu_lidar` sensörü ışınları tek tek izlemiyor. Sahneyi birkaç sanal kameradan derinlik görüntüsü olarak render ediyor ve ışın mesafelerini bu görüntülerden okuyor. 360° bir tarama için bunlar 90°'lik dört yüz: önde, solda, arkada ve sağda. Bir yüz render edilmezse o 90°'nin tamamı "dönüş yok" diye geliyor. Smoke testte aisle 2'deki 350 taramadan 20'sinde iki yan yüz birden boş geldi. Bu 20 tarama tek parça halinde, 4 saniyelik sim zamanına sığıyor. Oysa raf cephesi orada en fazla 1.8 m ötede (`lidar_dropouts.txt`). Bu fizik değil, bir render artefaktı.
+
+Önemli bir yan etkisi var. Nav2'nin obstacle layer'ında `inf_is_valid: True` ayarlı (Faz 1, `docs/01-navigation.md`). Bu ayarla dönüşü olmayan bir ışın, boyu boyunca hücreleri "boş" diye temizliyor (raytrace clearing). Yani bir dropout, o sektördeki gece engellerini costmap'ten bir an silebilir. Raflar statik `layout_map` katmanında olduğu için etkilenmiyor.
+
+### Sırada ne var
+Engelli senaryonun smoke testi koşuyor: aisle 2'nin iki koşusu. Ardından aynı commit'te iki kapı koşusu yapılacak, `s001` tam tur ve `s001_blocked`. Sonra `docs/04-mission.md` ve kapı özeti.
+
+## 2026-12-31 — Faz 4, blok 2: Engelli smoke testi ve koşarken değişen script
+
+### Ne yaptım
+`s001_blocked` üzerinde aisle 2'nin iki koşusunu smoke test olarak sürdürdüm. Survey tasarlandığı gibi çalıştı. İki koşu da forkliftin önünde, 4. waypoint'ten önce "blocked" ile durdu: "the planner goes round: 37.7 m for 2.8 m". Recovery ikisini de öbür uçtan sonuna kadar tamamladı. 16 hedefe ulaşıldı (`results/phase4/smoke-s001_blocked-20261231-065541/survey.json`).
+
+Ama bu koşunun kapsama hesabı yok, ve sebebi benim hatam. Survey sürerken kapı script'ini düzenleyip commit'ledim. Survey bitince bash, değişmiş dosyayı eski byte offset'inden okumaya devam etti. Bir yorum satırının ortasına düştü ("moves: command not found") ve survey'i aynı çıktı yollarıyla ikinci kez başlattı. İkinci survey, tarama logunu açarken ilkininkini sildi. Script'i durdurdum; exit trap'i dedektörü ve stack'i temiz kapattı. İlk survey'in kaydını üzerine yazılmadan kurtardım. Sonra kök nedeni kapattım (`383fcac`): kapı script'inin gövdesi artık tek bir `{ ...; exit; }` bloğu.
+
+### Neden böyle
+- **Smoke testi tekrarlamadım.** Bu testin asıl sorusu survey mantığıydı: sapma tespiti ve öbür uçtan tamamlama. Bunun cevabı kurtarılan kayıtta duruyor. Kapsama ise her zaman tarama logundan offline hesaplanıyor. Kapı koşusunda `view.py`'de bir hata çıkarsa sim'i yeniden koşmadan düzeltip yeniden hesaplayabilirim. Bunu da açıkça belgelerim. Tekrar 24 dakikaya mal olurdu.
+- **Neden `{ ...; exit; }`?** Bash bir bileşik komutu çalıştırmadan önce tamamını okumak zorunda. Script'in tamamı tek bloksa çalışan kopya diskteki değişiklikten etkilenmez. Sondaki `exit`, bash'in bloğun ötesini okumasını da engelliyor. Değerlendirdiğim diğer seçenekler:
+  - "Koşarken düzenleme": insan disiplinine dayanıyor, bu gece bir kez tuttu bir kez tutmadı.
+  - Script'i çalıştırmadan önce geçici bir kopyaya almak: her çağırana ek bir adım yüklüyor.
+  
+  Blok, korumayı dosyanın kendisine koyuyor.
+- **Kaybı gizlemedim.** Smoke testin klasörüne neyin kanıtlandığını ve neyin kaybolduğunu yazan bir README koydum. "Kapsama yok" diye açıkça yazıyor.
+
+### Yeni kavram
+**Bash script'leri satır satır okur.** ROS kavramı değil, ama bu gece bir koşuya mal oldu. Bash bir script'i önce derleyip sonra çalıştırmaz. Bir komutu okur, çalıştırır, sonra dosyanın kaldığı yerinden bir sonrakini okur. Uzun bir komut (burada 20 dakikalık survey) çalışırken dosya değişirse, bash sıradaki komutu yeni dosyanın aynı byte konumundan okur. Bu konum artık bir satırın ortası olabilir. Python bunu yapmaz, çünkü modülü çalıştırmadan önce tamamen derler. Uzun süren kapı script'leri için `{ ...; exit; }` bu yüzden ucuz bir sigorta.
+
+### Sırada ne var
+Kapı koşusu 1 (`s001`, tam tur) koşuyor. Ardından kapı koşusu 2 (`s001_blocked`). İkisi aynı kodla (`7bf247d`) koşacak.
+
+## 2026-12-31 — Faz 4, blok 3: Kapı koşusu 1, bir DDS yarışı ve üzerine yazılan test dosyası
+
+### Ne yaptım
+**Kapı koşusu 1 (`s001`, tam gece) geçti** (`results/phase4/s001-20261231-072209/`, kod `7bf247d`).
+- Altı koşunun hepsi engelsiz sonuna kadar sürüldü ve robot dock'a döndü: 49 hedefin 49'u.
+- Kapsama 84/90 çıktı, koşudan önce commit'lediğim beklentinin birebir aynısı. Kapsanmayan 6 lokasyon, iki occluder'ın arkasındaki bay'ler (`expected.txt`).
+- Algı, bütün raflarda: 110/110 palet ve 90/90 marker doğru sayıldı. Raf dışında sayım yok, iki gizli paletten hiçbiri okunmadı.
+- 2.5 m kuralı, seçildiği veri dışında ilk kez burada sınandı ve tuttu. Tek senaryo olduğu için bu bir metrik değil.
+
+**Kapı koşusu 2'nin ilk denemesi ilk hedefte düştü** (`results/phase4/s001_blocked-20261231-075457/`, README'siyle). Survey planner'a ilk yolu sordu, ama 60 s wall içinde goal yanıtı gelmedi. Planner isteği almış, yanıtı gönderememişti:
+```
+[planner_server-14] [WARN] [1798692927.048254237] [planner_server.rclcpp_action]: Failed to send goal response b10459545bd4dfba5ef52f5f9ca9a57 (timeout): client will not receive response, at ./src/rmw_response.cpp:154
+```
+Navigator'a "yanıt kaybolursa goal'u yeniden gönder" mantığını ekledim (`f23f62c`) ve koşuyu tekrarlıyorum.
+
+**Bunu yaparken bir hata daha yaptım.** Yeni testleri `test_navigator.py`'ye yazdım, ama o dosya Faz 1'den beri vardı. Sahte Nav2 sunucularına karşı yedi test içeriyordu. Dosyanın var olup olmadığına bakmadan üzerine yazdım. Diff'te 193 satırlık silmeyi görünce fark ettim, eski testleri geri getirdim (`1f85ee0`). Yeni testler artık ayrı dosyada. Eski yedi test yeni kodla da geçiyor.
+
+### Neden böyle
+- **Retry'ı neden Navigator'a koydum?** Seçenekler şunlardı:
+  1. Başlangıçta `wait_for_servers`'tan sonra birkaç saniye beklemek. Yarışı ortadan kaldırmıyor, sadece bir süre tahmin edip üstünü örtüyor; makine yükünde o süre yetmeyebilir.
+  2. DDS implementasyonunu değiştirmek (Cyclone DDS). Bu ortam izolasyonuna dokunmak demek, kullanıcı onayı olmadan yapılmaz.
+  3. Kaybolan yanıtı yakalayıp goal'u yeniden göndermek (seçilen). Sorunun olduğu yerde, her goal için çalışıyor.
+  
+  Sınırlar korunuyor: 4 gönderim, her biri 15 s wall. Sunucu gerçekten cevap vermiyorsa yine yüksek sesle hata veriyor. Survey JSON'u yeniden gönderim sayısını (`lost_goal_responses`) raporluyor, sessiz retry yok.
+- **Yalnızca goal yanıtı yeniden deneniyor.** Sonuç yanıtı saniyeler sonra geliyor; o zamana kadar discovery çoktan bitmiş oluyor. Gereksiz bir mekanizma eklemedim.
+- **Koşu 1'i tekrarlamıyorum.** İki kapı koşusu arasındaki tek kod farkı yeniden gönderim yolu. Koşu 1'de goal yanıtı hiç kaybolmadı; kaybolsaydı eski kod 60 s sonra hata verirdi. Yani koşu 1 yeni kodla da aynı davranırdı. Bu farkı kapı özetinde açıkça yazıyorum.
+- **Başarısız denemeyi saklıyorum.** Kapı script'i zaten "başarısızlar dahil" sonuç yazıyor. README, `0/90` ve `0/110` sayılarının neden anlamsız olduğunu söylüyor.
+
+### Yeni kavram
+**DDS discovery iki yönlüdür ve asenkrondur.** ROS 2'de bir service ya da action aslında topic çiftlerinden oluşur: istemcinin istek yazdığı ve sunucunun yanıt yazdığı topic'ler. DDS'te her yazıcı ile okuyucu birbirini ayrı ayrı keşfediyor. İstemcinin "sunucu hazır" demesi (`wait_for_server`), istemcinin sunucunun istek okuyucusunu ve yanıt yazıcısını gördüğü anlamına geliyor. Sunucunun istemcinin yanıt okuyucusunu görmüş olduğunu garanti etmiyor. İstemci hemen istek atarsa, istek ulaşıyor ama yanıtın gideceği okuyucu sunucu tarafında henüz eşleşmemiş olabiliyor. Fast DDS'in rmw katmanı bu durumda kısa bir süre bekleyip yanıtı bırakıyor; logdaki `rmw_response.cpp:154` mesajı bu. Yük altında discovery yavaşladığı için bu yarış ancak arada bir görülüyor. Bu projede ilk kez bu gece, bu koşuda görüldü.
+
+### Sırada ne var
+Kapı koşusu 2'nin ikinci denemesi koşuyor (kod `1f85ee0`). Bitince sonuç, beklentiyle karşılaştırma, `docs/04` ve kapı özeti.
+
+## 2026-12-31 — Faz 4 kapısı: görev yöneticisi ve kapsama
+
+### Kapı kriteri ve kanıt
+CLAUDE.md §4'teki kriter: "Tam bir gece turu uçtan uca çalışıyor. Bir koridoru engelle, kapsama raporunun bunu `not_surveyed` olarak doğru gösterdiğini kanıtla." Geçme koşullarını ve beklenen kapsamayı koşulardan önce `docs/04-mission.md` §6'ya yazıp commit'ledim (`e574f36`).
+
+| # | Koşul (önceden yazılı) | Sonuç | Kanıt |
+|---|---|---|---|
+| 1 | s001: survey tamamlanıyor; 6 koşunun hepsi blocked adım olmadan son waypoint'e sürülüyor; robot dock'a dönüyor; kapsama raporu ve algı skoru yazılıyor | geçti: 49/49 hedef | `results/phase4/s001-20261231-072209` |
+| 2 | s001_blocked: aisle 2'nin iki koşusu forklift önünde blocked adımla duruyor, recovery ikisini de karşı uçtan bitiriyor | geçti | `survey.log`, `survey.json` |
+| 3 | Forkliftin gizlediği lokasyonlar `not_surveyed`; her lokasyon ya surveyed ya gerekçesiyle listede | geçti: 78 surveyed + 12 gerekçeli = 90 | `coverage.json`, `expected.txt` |
+| 4 | Beklenen kapsama: s001'de 84/90, s001_blocked'da 78/90, lokasyon lokasyon | ikisi de birebir tuttu | `expected.txt` (iki koşu) |
+
+Koşu 1'in ham çıktısı (`results/phase4/s001-20261231-072209/run.txt`, satır kısaltıldı):
+```
+coverage: 84/90 locations surveyed (93.3%), 264/270 slots, from 3265 scans (173 with no LiDAR return on the cameras' side, left unchecked); by rack {'A': '15/15', 'B': '12/15', 'C': '15/15', 'D': '12/15', 'E': '15/15', 'F': '15/15'}; ...
+surveyed 84/90; expected 84/90
+07:52:10 foreign Gazebo samples during the run: 0
+```
+Koşu 2'nin ham çıktısı (`survey.log` ve `results/phase4/s001_blocked-20261231-080859/run.txt`):
+```
+forward   aisle2_east[3]   reached       stopped 0.15 m and 0.12 rad from the goal [15.5 s sim, 28.7 s wall]
+forward   aisle2_east[4]  blocked       the planner goes round: 37.7 m for 2.8 m
+forward   aisle2_west[3]   reached       stopped 0.15 m and 0.02 rad from the goal [13.8 s sim, 22.0 s wall]
+forward   aisle2_west[4]  blocked       the planner goes round: 37.7 m for 2.8 m
+recovery  aisle2_east[4]   reached       stopped 0.14 m and 0.08 rad from the goal [129.1 s sim, 368.0 s wall]
+recovery  aisle2_east[7]   reached       stopped 0.14 m and 0.02 rad from the goal [8.7 s sim, 14.7 s wall]
+recovery  aisle2_west[4]   reached       stopped 0.15 m and 0.08 rad from the goal [148.5 s sim, 404.5 s wall]
+recovery  aisle2_west[7]   reached       stopped 0.15 m and 0.07 rad from the goal [8.8 s sim, 22.3 s wall]
+dock      dock             reached       stopped 0.15 m and 0.08 rad from the goal [11.8 s sim, 49.3 s wall]
+survey: 51 goals, 5654 scans logged, 5 dropped; completed
+surveyed 78/90; expected 78/90
+  B01-01: {'1': 'view blocked'}  as expected
+  B01-02: {'1': 'view blocked'}  as expected
+  B01-03: {'1': 'view blocked'}  as expected
+  C03-01: {'2': 'view unchecked: LiDAR face empty'}  as expected
+  C03-02: {'2': 'view unchecked: LiDAR face empty'}  as expected
+  C03-03: {'2': 'view unchecked: LiDAR face empty'}  as expected
+  D02-01: {'3': 'view blocked'}  as expected
+  D02-02: {'3': 'view blocked'}  as expected
+  D02-03: {'3': 'view blocked'}  as expected
+  D03-01: {'1': 'view blocked', '2': 'view unchecked: LiDAR face empty'}  as expected
+  D03-02: {'1': 'view blocked', '2': 'view unchecked: LiDAR face empty'}  as expected
+  D03-03: {'1': 'view blocked', '2': 'view unchecked: LiDAR face empty'}  as expected
+09:01:12 foreign Gazebo samples during the run: 0
+```
+Özet satırındaki "51 goals" sayısı, 49 ulaşılan hedef ile 2 blocked adım kaydının toplamı. `survey.py` özet satırında her kaydı sayıyor.
+
+Planlandığı gibi gitmeyen iki şey var; ikisi de `docs/04` Results'ta açıkça yazılı:
+- **Koşular aynı commit'te değil.** §6 ikisini aynı commit'te planlamıştı, ama aralarına goal resend düzeltmesi (`f23f62c`) girdi. O kod yolu koşu 2'de hiç çalışmadı (`lost_goal_responses: 0`). Bu yüzden koşu 1'i tekrarlamadım: 30 dakika sürecek ve yeni bilgi vermeyecekti.
+- **Forkliftin arkasındaki 2. slotlar için gerekçe tahminim yanlıştı.** "Asla görüş alanına girmez (`not in view`)" demiştim. Oysa robot forkliftin iki yanındaki duraklarda yerinde dönerken bu slotlar 20 ve 16 taramada geometrik olarak görüş alanına girdi. LiDAR yüzünün veri döndürdüğü her taramada forklift görüşü kesiyordu (5 ve 3 tarama). Geri kalanında yüz boştu (15 ve 13 tarama), bu yüzden gerekçe `view unchecked` çıktı. Slotlar yine `not_surveyed`; yalnızca gerekçe metni beklenenden az şey söylüyor.
+
+### Ne yaptım
+Faz 4'ün tamamı:
+- `coverage.py` layout'tan 6 koşuluk bir plan çıkarıyor.
+- `survey.py` bu planı Nav2'ye sürdürüyor. Her adımdan önce planner'a soruyor; yol düz çizginin 1.5 katı + 1 m'den uzunsa adım "blocked". Bitmeyen koşuları sonda karşı uçtan bir kez daha deniyor, sonra robot dock'a dönüyor. Her LiDAR taramasını TF pozuyla logluyor.
+- `view.py` (`coverage_report`) kapsamayı kameraların fiilen nereye baktığından ve LiDAR'ın görüş hattından hesaplıyor.
+- Sahneye forklift blocker'ı ekledim, kapı script'ini ve beklenti script'ini yazdım.
+
+İki kapı koşusu geçti. Gece içinde bir DDS discovery yarışını yakalayıp düzelttim. Kendi iki hatamı da kaydettim: çalışan bir script'i düzenledim ve bir test dosyasının üzerine yazdım.
+
+### Neden böyle
+- **§6'yı koşudan sonra düzeltmedim.** Slot 2'nin gerekçe tahmini yanlış çıktı; bunu tahminin altına değil, Results'a yazdım. Önceden commit'lenmiş bir beklenti, sonradan "zaten bunu bekliyordum" demeyi imkânsız kılıyor. Değeri de ancak tutmadığında görünüyor.
+- **Gerekçe kuralını kapıdan sonra değiştirmedim.** "Hiç açık görüşü olmayan, ama en az bir blocked görüşü olan slot `view blocked` olsun" daha bilgilendirici olurdu. Ama bu bir tasarım değişikliği, ve kapı sonucunu gördükten sonra yapılırsa sonuca göre ayar yapmış olurum. Limitations'a yazdım; karar sabah sizin.
+- **False marker'ı şimdi düzeltmedim.** Koşu 2 rack E'de olmayan bir "marker 85" saydı. Algıyı Faz 4 kapısının ortasında değiştirmek yerine bunu Faz 5'in güven değerine girdi olarak bıraktım: tek görülme, kötü köşe uyumu.
+- **Dropout ile dönme ilişkisini karıştırıcıya karşı sınadım.** Cross aisle'da dönerken kameranın baktığı taraf gerçekten boş olabilir. Bu yüzden sayımı yalnızca koridor içindeki taramalarla tekrarladım. İlişki yine çıktı: dönmüyorken %0.1, dönerken %13.6–39.4. Nedenini bilmiyorum; ölçtüm, açıklamadım.
+
+### Yeni kavram
+**ArUco false positive.** ArUco detector'ı önce görüntüde dört köşeli dışbükey konturlar arıyor. Her birinin perspektifini düzeltip iç hücreleri bit olarak okuyor ve sözlükteki en yakın koda eşliyor. Birkaç hatalı biti de düzeltip kabul ediyor: yüklü OpenCV 4.5.4'te varsayılan `errorCorrectionRate` 0.6. Biz `DICT_4X4_100` kullanıyoruz, yani bir marker yalnızca 16 bit. Küçük bir sözlük ile hata düzeltme bir araya gelince, marker olmayan bir desenin geçerli bir koda düşme şansı büyük sözlüklere göre daha yüksek. Ayırt edici işaret geometri: gerçek bir marker'ın dört köşesi bilinen boyutta bir kareye tutarlı oturuyor (aynı karede marker 73: 0.10 px reprojection hatası). Rastgele bir dörtgen oturmuyor (marker 85: 4.09 px). Bu yüzden reprojection hatası ile görülme sayısı, Faz 5'in güven değerinde doğal iki girdi.
+
+### Faz 4'ün en önemli 3 öğrenimi
+1. **Ulaşıldı, görüldü demek değil.** Nav2 kapalı koridorda hata vermiyor: 2.8 m'lik adım için 37.7 m'lik bir yol bulup etrafından dolaşıyor ve "reached" diyor. Bu yüzden her adımdan önce planner'a soruyoruz (`ComputePathToPose`). Kapsamayı da ulaşılan waypoint'lerden değil, kameraların fiilen nereye baktığından hesaplıyoruz.
+2. **"Veri yok", "boş" demek değil.** Bu fazda üç kez karşıma çıktı:
+   - LiDAR'ın boş yüzü "önü açık" demek değil, "bilmiyorum" demek. Dropout kuralı olmasa occluded tuzak slotu "covered" çıkıyordu.
+   - Okunmayan palet de "yok" demek değil. P0064'ün slotu kapsanmamıştı, bu yüzden doğru cevap `not_surveyed`.
+   - Tersi de geçerli: okunan palet, kapsama ne derse desin vardır. P0026 ve P0063, `view blocked` slotlarda okundu.
+
+   Faz 5'in diff motoru bu asimetri üzerine kurulacak: varlık için bir okuma yeter, yokluk iddiası için kapsama gerekir.
+3. **Beklentiyi ölçmeden önce yazmak.** §6 koşulardan önce commit'lendi. İki koşu lokasyon düzeyinde birebir tuttu, ama bir alt tahmin yanlış çıktı: dönerken kameraların forkliftin arkasına "bakacağını" öngörmemiştim. Beklenti önceden yazılmış olmasaydı bu farkı görmez, sonucu "beklendiği gibi" diye okurdum.
+
+**Birini daha derin anlatayım mı?** (Bu soru sabaha kalıyor; gece talimatı gereği Faz 5'e geçiyorum.)
+
+### Sırada ne var
+Faz 5 (mutabakat ve ölçüm) için `phase-4-mission`'dan açılan `phase-5-reconcile` dalı. İlk işler sırasıyla:
+1. Marker plakalarının arka yüzündeki dokuyu sahne üretecinde düzeltmek.
+2. Deney tasarımını koşulardan önce `docs/05`'e yazmak.
+3. 10+ seed'lik senaryo süitini üretmek.
+4. Diff motoru, güven değeri, fark tipine göre P/R/F1 ve dedup tolerans taraması.
+
+Açık kalan takip işleri `docs/04` Limitations'ta: gerekçe kuralı, dropout'ların nedeni, `inf_is_valid` temizlemesi, survey'de lokalizasyon hatasının ölçülmemesi.

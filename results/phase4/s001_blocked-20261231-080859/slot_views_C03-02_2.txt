@@ -1,0 +1,21 @@
+t    287.4  pose [6.8494, -0.1188, -1.8569]  yaw rate 1.00 rad/s  blocked
+t    287.6  pose [6.8518, -0.1346, -2.0266]  yaw rate 0.85 rad/s  unchecked
+t    287.8  pose [6.8315, -0.1713, -2.1195]  yaw rate 0.46 rad/s  unchecked
+t    288.0  pose [6.8077, -0.2094, -2.2023]  yaw rate 0.41 rad/s  unchecked
+t    288.2  pose [6.7803, -0.2439, -2.2812]  yaw rate 0.39 rad/s  unchecked
+t    288.4  pose [6.7489, -0.276, -2.3594]  yaw rate 0.39 rad/s  unchecked
+t    288.6  pose [6.7165, -0.3058, -2.4322]  yaw rate 0.36 rad/s  unchecked
+t    288.8  pose [6.6771, -0.33, -2.5011]  yaw rate 0.34 rad/s  unchecked
+t    289.0  pose [6.641, -0.3552, -2.5647]  yaw rate 0.32 rad/s  unchecked
+t    469.4  pose [9.7946, -0.0027, 2.7622]  yaw rate 0.98 rad/s  blocked
+t    469.6  pose [9.7946, -0.0027, 2.5629]  yaw rate 1.00 rad/s  unchecked
+t    469.8  pose [9.7945, -0.0027, 2.3636]  yaw rate 1.00 rad/s  unchecked
+t    470.0  pose [9.7945, -0.0027, 2.1643]  yaw rate 1.00 rad/s  unchecked
+t    470.2  pose [9.7945, -0.0027, 1.965]  yaw rate 1.00 rad/s  blocked
+t    470.4  pose [9.796, 0.0005, 1.765]  yaw rate 1.00 rad/s  blocked
+t    914.0  pose [9.7916, -0.0251, 2.6838]  yaw rate 0.95 rad/s  unchecked
+t    914.2  pose [9.7916, -0.0251, 2.4845]  yaw rate 1.00 rad/s  unchecked
+t    914.4  pose [9.7916, -0.0251, 2.2852]  yaw rate 1.00 rad/s  unchecked
+t    914.6  pose [9.7916, -0.0252, 2.0859]  yaw rate 1.00 rad/s  unchecked
+t    914.8  pose [9.7916, -0.0252, 1.8866]  yaw rate 1.00 rad/s  blocked
+C03-02 slot 2: in view in 20 scans: {'seen': 0, 'blocked': 5, 'unchecked': 15}

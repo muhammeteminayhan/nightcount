@@ -1,0 +1,4 @@
+scans: 435, inside an aisle: 350
+left face: 20 scans with no return; fewest returns in the others: [21, 21, 23, 23, 24]
+right face: 20 scans with no return; fewest returns in the others: [6, 7, 7, 7, 8]
+both side faces empty: 20 scans, at sim time 50.8 .. 54.6 s

@@ -28,6 +28,8 @@ setup(
     entry_points={
         'console_scripts': [
             'tour = nightcount_mission.tour:main',
+            'survey = nightcount_mission.survey:main',
+            'coverage_report = nightcount_mission.view:main',
         ],
     },
 )

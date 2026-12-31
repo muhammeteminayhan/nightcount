@@ -1,0 +1,15 @@
+06:55:41 phase4_gate: commit 936d295; scenario generated/scenarios/s001_blocked; survey --runs aisle2_east aisle2_west --no-dock; logs /home/eminayhan/nightcount/log/phase4/smoke-s001_blocked-20261231-065541
+06:55:41 scenario world.sdf sha256 f6124c8fb2fadf98
+06:55:41 start: PL1 140 W, load 0.87 1.36 1.52
+06:55:54 /bt_navigator active
+06:55:56 /amcl active
+06:56:06 survey started
+07:17:13 survey started
+07:20:53 run_group: SIGINT to process group 76438
+07:20:53 run_group: nightcount Gazebo still running:
+07:20:53 75944 /bin/sh -c ruby /usr/bin/ign gazebo -r -v 2 /home/eminayhan/nightcount/generated/scenarios/s001_blocked/world.sdf -s --headless-rendering --force-version 6
+07:20:53 75947 ign gazebo -r -v 2 /home/eminayhan/nightcount/generated/scenarios/s001_blocked/world.sdf -s --headless-rendering
+07:20:53 run_group: SIGINT to process group 75928
+07:20:54 run_group: group 75928 stopped, no nightcount Gazebo left
+07:20:54 foreign Gazebo samples during the run: 0
+07:20:54 end: PL1 25 W, load 5.16 6.09 5.42

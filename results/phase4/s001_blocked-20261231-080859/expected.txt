@@ -1,0 +1,14 @@
+surveyed 78/90; expected 78/90
+  B01-01: {'1': 'view blocked'}  as expected
+  B01-02: {'1': 'view blocked'}  as expected
+  B01-03: {'1': 'view blocked'}  as expected
+  C03-01: {'2': 'view unchecked: LiDAR face empty'}  as expected
+  C03-02: {'2': 'view unchecked: LiDAR face empty'}  as expected
+  C03-03: {'2': 'view unchecked: LiDAR face empty'}  as expected
+  D02-01: {'3': 'view blocked'}  as expected
+  D02-02: {'3': 'view blocked'}  as expected
+  D02-03: {'3': 'view blocked'}  as expected
+  D03-01: {'1': 'view blocked', '2': 'view unchecked: LiDAR face empty'}  as expected
+  D03-02: {'1': 'view blocked', '2': 'view unchecked: LiDAR face empty'}  as expected
+  D03-03: {'1': 'view blocked', '2': 'view unchecked: LiDAR face empty'}  as expected
+scans unchecked (LiDAR face empty): 451 in 50 stretches

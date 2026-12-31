@@ -1,0 +1,19 @@
+{
+ "git": {
+  "commit": "273b1d2ea7da6ff8290ac962c06489f45bbfa2f1",
+  "tracked_changes": false
+ },
+ "layout": "install/nightcount_sim/share/nightcount_sim/config/warehouse_layout.yaml",
+ "started": "2026-12-31T07:55:25.613915+03:00",
+ "finished": "2026-12-31T07:56:26.996991+03:00",
+ "completed": false,
+ "error": "RuntimeError during the runs: no answer within 60 s of wall time",
+ "sim_time_s": 38.6,
+ "wall_time_s": 61.38,
+ "rtf": 0.629,
+ "scan_log": "log/phase4/s001_blocked-20261231-075457/scans.jsonl",
+ "scans_logged": 194,
+ "scans_dropped": 5,
+ "runs": [],
+ "goals": []
+}

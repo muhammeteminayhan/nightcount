@@ -24,7 +24,11 @@ QR_SIZE = 0.15               # pallet label plate, quiet zone included
 PLATE = 0.002                # label plate thickness
 OCCLUDER = (1.2, 0.8, 1.0)   # x, y, z [m]: seven empty 1.2 x 0.8 m pallets, stacked
 OCCLUDER_GAP = 0.05          # between the rack front and the occluder
-COLORS = {'base': '0.55 0.4 0.25 1', 'load': '0.75 0.62 0.45 1', 'occluder': '0.5 0.36 0.22 1'}
+COLORS = {'base': '0.55 0.4 0.25 1', 'load': '0.75 0.62 0.45 1', 'occluder': '0.5 0.36 0.22 1',
+          'blocker': '0.85 0.6 0.1 1'}
+# A forklift with its load parked across an aisle, in front of a bay: length along the aisle,
+# the gap it leaves to each rack front (less than the robot's 0.24 m radius), and its height.
+BLOCKER = {'length': 1.2, 'gap': 0.1, 'height': 2.2}   # [m]
 # Labels must render brighter than what surrounds them, or ArUco's adaptive threshold splits
 # the white quiet zone and rejects the marker. Lit by the sun alone, a white label facing the
 # aisle rendered at 170 of 255 against a 218 background and was rejected; with this ambient
@@ -113,13 +117,16 @@ class Geometry:
                 OCCLUDER[2] / 2, 0.0)
 
 
-def scene_sdf(warehouse, locations, pallets, hidden):
+def scene_sdf(warehouse, locations, pallets, hidden, blockers=()):
     """
     Return (models SDF, poses for the ground truth, textures {path: ('aruco', id) | ('qr', sku)}).
 
     locations: objects with address, rack, bay, level, marker_id; pallets: objects with
     pallet_id, address, slot, sku; hidden: (address, slot) pairs to stand an occluder in front
-    of. Poses are label centres (x, y, z) and the direction a label faces (yaw).
+    of; blockers: dicts with name, aisle (1-based, from the south) and bay, each a forklift
+    parked across that aisle in front of that bay. Poses are label centres (x, y, z) and the
+    direction a label faces (yaw). Without blockers the output is what it was before blockers
+    existed, so that earlier scenarios regenerate byte for byte.
     """
     g = Geometry(warehouse)
     by_address = {loc.address: loc for loc in locations}
@@ -152,4 +159,17 @@ def scene_sdf(warehouse, locations, pallets, hidden):
         models.append(_model(f'occluder_O{i}', [stack]))
         poses['occluders'].append((f'O{i}', address, slot,
                                    *(round(v, 4) for v in pose[:3]), *OCCLUDER))
+    if blockers:
+        poses['blockers'] = []
+    for b in blockers:
+        aisle = warehouse.aisles[b['aisle'] - 1]
+        x = g.slot_x(warehouse.racks[0].name, b['bay'], (g.rack['slots'] + 1) / 2)
+        size = (BLOCKER['length'], aisle.y_max - aisle.y_min - 2 * BLOCKER['gap'],
+                BLOCKER['height'])
+        pose = (x, (aisle.y_min + aisle.y_max) / 2, size[2] / 2, 0.0)
+        models.append(_model(f"blocker_{b['name']}",
+                             [_box('body', pose, size, color=COLORS['blocker'])]))
+        poses['blockers'].append({'name': b['name'], 'aisle': b['aisle'], 'bay': b['bay'],
+                                  'centre': [round(v, 4) for v in pose[:3]],
+                                  'size': [round(v, 4) for v in size]})
     return ''.join(models), poses, dict(sorted(textures.items()))

@@ -6,7 +6,8 @@ import xml.etree.ElementTree as ET
 
 import pytest
 
-from nightcount_sim.scene import Geometry, MARKER_SIZE, OCCLUDER, OCCLUDER_GAP, PALLET, scene_sdf
+from nightcount_sim.scene import (BLOCKER, Geometry, MARKER_SIZE, OCCLUDER, OCCLUDER_GAP,
+                                  PALLET, scene_sdf)
 from nightcount_sim.warehouse import build, load_layout
 
 PACKAGE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -80,3 +81,17 @@ def test_scene_sdf_is_well_formed_and_repeatable(warehouse, locations):
     assert sorted(poses['pallets']) == ['P0001', 'P0002'] and len(poses['occluders']) == 1
     assert sum(kind == 'aruco' for kind, _ in textures.values()) == len(locations)
     assert {v for kind, v in textures.values() if kind == 'qr'} == {'SKU-0001', 'SKU-0002'}
+
+
+def test_blocker_closes_its_aisle_and_changes_nothing_else(warehouse, locations):
+    pallets = [Pallet('P0001', 'C03-01', 2, 'SKU-0001')]
+    plain = scene_sdf(warehouse, locations, pallets, [])
+    models, poses, _ = scene_sdf(warehouse, locations, pallets, [],
+                                 [{'name': 'forklift', 'aisle': 2, 'bay': 3}])
+    assert models.startswith(plain[0]) and 'blocker_forklift' in models[len(plain[0]):]
+    assert 'blockers' not in plain[1]
+    (b,) = poses['blockers']
+    aisle = warehouse.aisles[1]
+    gap = (aisle.size[1] - b['size'][1]) / 2
+    assert gap == pytest.approx(BLOCKER['gap']) and gap < 0.24   # robot radius in Nav2
+    assert b['centre'][:2] == pytest.approx([Geometry(warehouse).slot_x('C', 3, 2), 0.0])

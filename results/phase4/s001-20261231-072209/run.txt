@@ -1,0 +1,21 @@
+07:22:09 phase4_gate: commit 7bf247d; scenario generated/scenarios/s001; survey ; logs /home/eminayhan/nightcount/log/phase4/s001-20261231-072209
+07:22:09 scenario world.sdf sha256 169a3b47dc8f618d
+07:22:09 start: PL1 43 W, load 1.65 4.79 5.01
+07:22:21 /bt_navigator active
+07:22:22 /amcl active
+07:22:32 survey started
+07:52:06 survey exit status 0; 9183 sightings; detector: label_detector: 8933 frames, 9183 sightings, 0 without a transform
+coverage: 84/90 locations surveyed (93.3%), 264/270 slots, from 3265 scans (173 with no LiDAR return on the cameras' side, left unchecked); by rack {'A': '15/15', 'B': '12/15', 'C': '15/15', 'D': '12/15', 'E': '15/15', 'F': '15/15'}; not surveyed: B01-01 {1: 'view blocked'}, B01-02 {1: 'view blocked'}, B01-03 {1: 'view blocked'}, D02-01 {3: 'view blocked'}, D02-02 {3: 'view blocked'}, D02-03 {3: 'view blocked'}
+surveyed 84/90; expected 84/90
+  B01-01: {'1': 'view blocked'}  as expected
+  B01-02: {'1': 'view blocked'}  as expected
+  B01-03: {'1': 'view blocked'}  as expected
+  D02-01: {'3': 'view blocked'}  as expected
+  D02-02: {'3': 'view blocked'}  as expected
+  D02-03: {'3': 'view blocked'}  as expected
+scans unchecked (LiDAR face empty): 173 in 30 stretches
+perception: pallets 110/110 counted right (recall 1.0; 110 counts in racks A B C D E F, precision 1.0; 0 in other racks); markers 90/90 (90 counts in racks, 0 in others); address right by volume 1.0, by nearest marker 0.6455
+07:52:09 run_group: SIGINT to process group 84706
+07:52:10 run_group: group 84706 stopped, no nightcount Gazebo left
+07:52:10 foreign Gazebo samples during the run: 0
+07:52:10 end: PL1 16 W, load 7.59 7.08 6.56

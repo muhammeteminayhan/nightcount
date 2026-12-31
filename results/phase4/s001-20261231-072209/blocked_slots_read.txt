@@ -1,0 +1,5 @@
+slots reported view blocked: 6
+  B01-01 slot 1: P0022, hidden (behind an occluder in truth), not read
+  B01-03 slot 1: P0026, read and counted
+  D02-01 slot 3: P0061, hidden (behind an occluder in truth), not read
+  D02-02 slot 3: P0063, read and counted

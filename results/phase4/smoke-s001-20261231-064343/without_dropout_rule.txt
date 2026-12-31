@@ -1,0 +1,2 @@
+with the dropout rule: 20 scans unchecked; D02-01 slot 3 (behind O2): {'covered': False, 'seen': 0, 'blocked': 42, 'unchecked': 7, 'reason': 'view blocked'}
+without the dropout rule: 0 scans unchecked; D02-01 slot 3 (behind O2): {'covered': True, 'seen': 7, 'blocked': 42, 'unchecked': 0, 'reason': None}

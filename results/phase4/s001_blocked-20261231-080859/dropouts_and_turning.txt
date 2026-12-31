@@ -1,0 +1,11 @@
+all scans
+  yaw rate 0.00- 0.05 rad/s:  4217 scans,    9 dropouts (0.2%)
+  yaw rate 0.05- 0.20 rad/s:   937 scans,  190 dropouts (20.3%)
+  yaw rate 0.20- 0.50 rad/s:   212 scans,  114 dropouts (53.8%)
+  yaw rate 0.50-10.00 rad/s:   287 scans,  138 dropouts (48.1%)
+inside an aisle
+  yaw rate 0.00- 0.05 rad/s:  3312 scans,    4 dropouts (0.1%)
+  yaw rate 0.05- 0.20 rad/s:   324 scans,   44 dropouts (13.6%)
+  yaw rate 0.20- 0.50 rad/s:    54 scans,   18 dropouts (33.3%)
+  yaw rate 0.50-10.00 rad/s:    66 scans,   26 dropouts (39.4%)
+extra marker 85: seen at t 715.200 by mast_camera_2 at 1.37 m, 47.4 deg, reprojection 4.09 px, placed at [14.1055, 3.5295, 1.2035]; robot at t 715.2: pose [14.0867, 4.8963, -3.1196], yaw rate 0.01 rad/s

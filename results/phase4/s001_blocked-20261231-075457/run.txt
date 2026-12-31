@@ -1,0 +1,105 @@
+07:54:57 phase4_gate: commit 273b1d2; scenario generated/scenarios/s001_blocked; survey ; logs /home/eminayhan/nightcount/log/phase4/s001_blocked-20261231-075457
+07:54:57 scenario world.sdf sha256 f6124c8fb2fadf98
+07:54:57 start: PL1 82 W, load 0.77 4.24 5.55
+07:55:13 /bt_navigator active
+07:55:15 /amcl active
+07:55:25 survey started
+07:56:29 survey exit status 1; 0 sightings; detector: label_detector: 705 frames, 0 sightings, 0 without a transform
+coverage: 0/90 locations surveyed (0.0%), 0/270 slots, from 194 scans (0 with no LiDAR return on the cameras' side, left unchecked); by rack {'A': '0/15', 'B': '0/15', 'C': '0/15', 'D': '0/15', 'E': '0/15', 'F': '0/15'}; not surveyed: A01-01 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, A01-02 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, A01-03 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, A02-01 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, A02-02 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, A02-03 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, A03-01 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, A03-02 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, A03-03 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, A04-01 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, A04-02 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, A04-03 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, A05-01 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, A05-02 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, A05-03 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, B01-01 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, B01-02 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, B01-03 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, B02-01 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, B02-02 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, B02-03 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, B03-01 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, B03-02 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, B03-03 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, B04-01 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, B04-02 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, B04-03 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, B05-01 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, B05-02 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, B05-03 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, C01-01 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, C01-02 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, C01-03 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, C02-01 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, C02-02 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, C02-03 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, C03-01 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, C03-02 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, C03-03 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, C04-01 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, C04-02 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, C04-03 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, C05-01 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, C05-02 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, C05-03 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, D01-01 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, D01-02 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, D01-03 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, D02-01 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, D02-02 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, D02-03 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, D03-01 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, D03-02 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, D03-03 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, D04-01 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, D04-02 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, D04-03 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, D05-01 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, D05-02 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, D05-03 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, E01-01 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, E01-02 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, E01-03 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, E02-01 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, E02-02 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, E02-03 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, E03-01 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, E03-02 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, E03-03 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, E04-01 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, E04-02 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, E04-03 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, E05-01 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, E05-02 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, E05-03 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, F01-01 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, F01-02 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, F01-03 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, F02-01 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, F02-02 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, F02-03 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, F03-01 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, F03-02 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, F03-03 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, F04-01 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, F04-02 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, F04-03 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, F05-01 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, F05-02 {1: 'not in view', 2: 'not in view', 3: 'not in view'}, F05-03 {1: 'not in view', 2: 'not in view', 3: 'not in view'}
+surveyed 0/90; expected 78/90
+  A01-01: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  NOT EXPECTED
+  A01-02: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  NOT EXPECTED
+  A01-03: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  NOT EXPECTED
+  A02-01: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  NOT EXPECTED
+  A02-02: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  NOT EXPECTED
+  A02-03: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  NOT EXPECTED
+  A03-01: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  NOT EXPECTED
+  A03-02: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  NOT EXPECTED
+  A03-03: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  NOT EXPECTED
+  A04-01: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  NOT EXPECTED
+  A04-02: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  NOT EXPECTED
+  A04-03: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  NOT EXPECTED
+  A05-01: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  NOT EXPECTED
+  A05-02: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  NOT EXPECTED
+  A05-03: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  NOT EXPECTED
+  B01-01: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  as expected
+  B01-02: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  as expected
+  B01-03: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  as expected
+  B02-01: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  NOT EXPECTED
+  B02-02: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  NOT EXPECTED
+  B02-03: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  NOT EXPECTED
+  B03-01: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  NOT EXPECTED
+  B03-02: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  NOT EXPECTED
+  B03-03: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  NOT EXPECTED
+  B04-01: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  NOT EXPECTED
+  B04-02: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  NOT EXPECTED
+  B04-03: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  NOT EXPECTED
+  B05-01: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  NOT EXPECTED
+  B05-02: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  NOT EXPECTED
+  B05-03: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  NOT EXPECTED
+  C01-01: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  NOT EXPECTED
+  C01-02: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  NOT EXPECTED
+  C01-03: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  NOT EXPECTED
+  C02-01: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  NOT EXPECTED
+  C02-02: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  NOT EXPECTED
+  C02-03: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  NOT EXPECTED
+  C03-01: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  as expected
+  C03-02: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  as expected
+  C03-03: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  as expected
+  C04-01: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  NOT EXPECTED
+  C04-02: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  NOT EXPECTED
+  C04-03: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  NOT EXPECTED
+  C05-01: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  NOT EXPECTED
+  C05-02: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  NOT EXPECTED
+  C05-03: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  NOT EXPECTED
+  D01-01: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  NOT EXPECTED
+  D01-02: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  NOT EXPECTED
+  D01-03: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  NOT EXPECTED
+  D02-01: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  as expected
+  D02-02: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  as expected
+  D02-03: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  as expected
+  D03-01: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  as expected
+  D03-02: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  as expected
+  D03-03: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  as expected
+  D04-01: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  NOT EXPECTED
+  D04-02: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  NOT EXPECTED
+  D04-03: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  NOT EXPECTED
+  D05-01: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  NOT EXPECTED
+  D05-02: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  NOT EXPECTED
+  D05-03: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  NOT EXPECTED
+  E01-01: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  NOT EXPECTED
+  E01-02: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  NOT EXPECTED
+  E01-03: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  NOT EXPECTED
+  E02-01: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  NOT EXPECTED
+  E02-02: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  NOT EXPECTED
+  E02-03: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  NOT EXPECTED
+  E03-01: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  NOT EXPECTED
+  E03-02: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  NOT EXPECTED
+  E03-03: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  NOT EXPECTED
+  E04-01: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  NOT EXPECTED
+  E04-02: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  NOT EXPECTED
+  E04-03: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  NOT EXPECTED
+  E05-01: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  NOT EXPECTED
+  E05-02: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  NOT EXPECTED
+  E05-03: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  NOT EXPECTED
+  F01-01: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  NOT EXPECTED
+  F01-02: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  NOT EXPECTED
+  F01-03: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  NOT EXPECTED
+  F02-01: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  NOT EXPECTED
+  F02-02: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  NOT EXPECTED
+  F02-03: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  NOT EXPECTED
+  F03-01: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  NOT EXPECTED
+  F03-02: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  NOT EXPECTED
+  F03-03: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  NOT EXPECTED
+  F04-01: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  NOT EXPECTED
+  F04-02: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  NOT EXPECTED
+  F04-03: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  NOT EXPECTED
+  F05-01: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  NOT EXPECTED
+  F05-02: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  NOT EXPECTED
+  F05-03: {'1': 'not in view', '2': 'not in view', '3': 'not in view'}  NOT EXPECTED
+scans unchecked (LiDAR face empty): 0 in 0 stretches
+perception: pallets 0/110 counted right (recall 0.0; 0 counts in racks A B C D E F, precision None; 0 in other racks); markers 0/90 (0 counts in racks, 0 in others); address right by volume None, by nearest marker None
+07:56:36 run_group: SIGINT to process group 95742
+07:56:38 run_group: group 95742 stopped, no nightcount Gazebo left
+07:56:38 foreign Gazebo samples during the run: 0
+07:56:38 end: PL1 10 W, load 3.53 4.25 5.41
