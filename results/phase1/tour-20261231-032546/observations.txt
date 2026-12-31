@@ -1,0 +1,44 @@
+Notes on this run, written after it ended (04:10).
+
+1. The one recovery (lap 1, wp10_dock). Raw launch log, controller_server:
+[controller_server-11] [ERROR] [1798677439.689493754] [controller_server]: Failed to make progress
+[controller_server-11] [WARN] [1798677439.689891796] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-11] [INFO] [1798677439.707548237] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+
+   The progress checker (SimpleProgressChecker: 0.5 m within 10 s) aborted FollowPath while
+   the robot turned in place at the dock; the behavior tree cleared the local costmap, retried,
+   and the goal was reached (outcome reached, recoveries 1). The robot's true pose from
+   amcl_correction_trace.txt (sim s, x, y, yaw) shows the heading turning towards the goal's
+   yaw 0 three times, and twice back towards the path:
+      418.5   0.187 -0.025  -3.132
+      419.5   0.158 -0.024  -2.885
+      420.5   0.164 -0.018  -1.903
+      421.5   0.163 -0.010  -0.886
+      422.5   0.199 -0.027  -0.577
+      423.5   0.203 -0.035  -1.591
+      424.5   0.185 -0.057  -2.441
+      425.5   0.184 -0.060  -2.443
+      426.5   0.187 -0.053  -1.482
+      427.5   0.187 -0.051  -0.993
+      428.5   0.188 -0.059  -1.864
+      429.5   0.168 -0.072  -2.732
+      430.5   0.153 -0.077  -2.631
+      431.5   0.158 -0.070  -1.616
+      432.5   0.154 -0.062  -0.634
+      433.5   0.185 -0.053   0.156
+
+   Regulated Pure Pursuit (navigation2, humble branch, src/regulated_pure_pursuit_controller.cpp)
+   turns to the goal's heading while its carrot, at the path's end the goal itself, is closer
+   than the goal checker's xy tolerance (0.15 m) to the robot's estimated pose; otherwise, if
+   the carrot lies more than 0.785 rad off the robot's heading, it turns towards the carrot.
+   The choice is made anew every control cycle; nothing latches it. Every goal in this run
+   ended 0.141-0.150 m from the robot's own estimate (final error column), right at that
+   tolerance, so the estimate's small changes during the turn can switch the controller
+   between the two. The dock needs the longest turn, half a turn; it is the only goal where
+   this happened. Not changed for the gate; noted for Phase 4.
+
+2. 'foreign Gazebo samples during the run: 16' in run.txt is a false positive. All 16 samples
+   (foreign_gazebo.log, copied here) are PID 36779, a shell started at 03:58:23 by the session
+   that ran this gate: a loop waiting for run.txt's end line, whose command line ended with
+   "pgrep -af 'ign gazebo'". The gate matched that text. No other simulator ran. The RTF
+   window was measured at 03:27-03:28. The gate script now matches simulators by executable.

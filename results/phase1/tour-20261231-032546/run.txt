@@ -1,0 +1,12 @@
+03:25:46 phase1_gate tour: commit a911018; route phase1_tour.yaml, 3 lap(s); logs /home/eminayhan/nightcount/log/phase1/tour-20261231-032546
+03:25:46 start: PL1 122 W, load 0.66 4.27 5.80
+03:25:58 /bt_navigator active
+03:25:59 /amcl active
+03:26:01 layout map in the global costmap, check: ok (ends 100, 100; minimum 8)
+03:26:01 tour started
+03:59:45 tour exit status 0
+03:59:45 RTF while driving: window RTF  : 0.307
+03:59:45 run_group: SIGINT to process group 28967
+03:59:46 run_group: group 28967 stopped, no nightcount Gazebo left
+03:59:46 foreign Gazebo samples during the run: 16
+03:59:46 end: PL1 20 W, load 8.68 10.18 9.71
