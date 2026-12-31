@@ -324,9 +324,9 @@ passes; error = distance to the true position of the label or marker with that v
 
 Within 2.5 m, no sighting is more than 0.15 m from its truth (the largest error is 0.107 m).
 Beyond 2.5 m, most are. The cause is the code's size in the image. A marker seen from 4–8 m
-spans about two pixels per cell, and at that size a corner error of a fraction of a pixel moves the
-PnP depth by decimetres. That depth error grows with the square of the distance. No QR label was
-read from beyond 2.5 m.
+spans a median of 1.8 pixels per cell. At that size, a corner error of a fraction of a pixel
+moves the PnP depth by decimetres, and that depth error grows with the square of the distance.
+No QR label was read from beyond 2.5 m.
 
 The limit is the aisle width from the layout, not a value fitted to these errors. Seen from the
 aisle, a label on either of its two faces is closer than that whenever it is in view: about
