@@ -44,6 +44,7 @@ for t in "/clock rosgraph_msgs/msg/Clock clock" "/odom nav_msgs/msg/Odometry hea
          "/mast_camera_3/image_raw $image header.stamp"; do
   # shellcheck disable=SC2086
   first $t || failed=1
+  if [ $failed -ne 0 ] && [ "${t%% *}" = /clock ]; then break; fi   # no clock: nothing runs
 done
 clock() {
   # echo may print 'A message was lost!!!' before the message: keep the first plain number
@@ -56,5 +57,11 @@ if [ -n "$a" ] && [ -n "$b" ] && [ "$b" -gt "$a" ]; then
 else
   echo "FAIL simulated time did not advance ($a, $b)"; failed=1
 fi
-if [ $failed -ne 0 ]; then echo "--- last lines of $WORK/sim.log"; tail -40 "$WORK/sim.log"; fi
+if [ $failed -ne 0 ]; then
+  echo "--- Gazebo topics (ign topic -l):"; timeout 20 ign topic -l 2>&1 | head -20
+  echo "--- ROS topics:"; timeout 20 ros2 topic list 2>&1 | head -30
+  echo "--- errors in $WORK/sim.log:"; grep -inE 'error|fail|exception|abort|died' "$WORK/sim.log" |
+    grep -v SetVisibilityMask | head -30
+  echo "--- last lines of $WORK/sim.log"; tail -40 "$WORK/sim.log"
+fi
 exit $failed

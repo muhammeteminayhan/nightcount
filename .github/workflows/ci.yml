@@ -24,8 +24,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - uses: docker/setup-buildx-action@v3
+
+      # The rosdep layer is the slow one; the GitHub Actions cache keeps it between runs.
       - name: Build the image (rosdep install, colcon build)
-        run: docker compose build
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          load: true
+          tags: nightcount:humble
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
 
       - name: Unit tests and linters
         run: >
@@ -36,8 +45,8 @@ jobs:
         run: docker compose run --rm -T nightcount scripts/reproduce_findings.sh out/reproduce
 
       - name: Headless simulation smoke test
-        timeout-minutes: 20
-        run: docker compose run --rm -T nightcount scripts/sim_smoke.sh s107 out/smoke
+        timeout-minutes: 15
+        run: docker compose run --rm -T nightcount scripts/sim_smoke.sh s107 out/smoke 120
 
       - name: docker compose up brings Gazebo and Nav2 to active
         timeout-minutes: 20
