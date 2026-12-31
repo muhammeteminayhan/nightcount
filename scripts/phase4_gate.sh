@@ -10,7 +10,9 @@
 # runs from the far end) and returns to the dock, logging every LiDAR scan with its pose. Then
 # coverage_report works out from that log which locations were seen, and evaluate_perception
 # scores the counts for all racks, using sightings within 2.5 m only (the counting rule from
-# Phase 4 on, docs/03-perception.md §7.2).
+# Phase 4 on, docs/03-perception.md §7.2). A gate run also compares the coverage with the
+# expectation written before the runs (scripts/phase4_expected.py; informational: a difference
+# is to be explained, it does not change the exit status).
 # Writes results/phase4/<scenario>-<time>/ (committed, failures included); with extra survey
 # arguments it is a smoke test and writes to log/phase4/smoke-<scenario>-<time>/ instead.
 # Crops and launch logs go to log/phase4/<same name>/ (not committed).
@@ -76,6 +78,10 @@ if ros2 pkg executables nightcount_mission | grep -q coverage_report; then
   ros2 run nightcount_mission coverage_report "$LOGS/scans.jsonl" --survey "$OUT/survey.json" \
     --out "$OUT/coverage.json" 2>&1 | tee -a "$OUT/run.txt"
   [ "${PIPESTATUS[0]}" = 0 ] || status=1
+  if [ $# -eq 0 ] && [ -f "$OUT/coverage.json" ]; then   # gate runs: against docs/04 §6
+    python3 scripts/phase4_expected.py "$OUT/coverage.json" "$(basename "$SCEN")" 2>&1 \
+      | tee "$OUT/expected.txt" | tee -a "$OUT/run.txt"
+  fi
 fi
 ros2 run nightcount_eval evaluate_perception "$LOGS/perception" --scenario "$SCEN" \
   --racks A B C D E F --max-distance 2.5 --out "$OUT/perception.json" 2>&1 | tee -a "$OUT/run.txt"
