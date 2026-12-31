@@ -1,0 +1,27 @@
+08:08:59 phase4_gate: commit 1f85ee0; scenario generated/scenarios/s001_blocked; survey ; logs /home/eminayhan/nightcount/log/phase4/s001_blocked-20261231-080859
+08:08:59 scenario world.sdf sha256 f6124c8fb2fadf98
+08:08:59 start: PL1 140 W, load 0.22 0.64 2.59
+08:09:13 /bt_navigator active
+08:09:16 /amcl active
+08:09:26 survey started
+09:01:08 survey exit status 0; 15733 sightings; detector: label_detector: 14929 frames, 15733 sightings, 0 without a transform
+coverage: 78/90 locations surveyed (86.7%), 255/270 slots, from 5654 scans (451 with no LiDAR return on the cameras' side, left unchecked); by rack {'A': '15/15', 'B': '12/15', 'C': '12/15', 'D': '9/15', 'E': '15/15', 'F': '15/15'}; not surveyed: B01-01 {1: 'view blocked'}, B01-02 {1: 'view blocked'}, B01-03 {1: 'view blocked'}, C03-01 {2: 'view unchecked: LiDAR face empty'}, C03-02 {2: 'view unchecked: LiDAR face empty'}, C03-03 {2: 'view unchecked: LiDAR face empty'}, D02-01 {3: 'view blocked'}, D02-02 {3: 'view blocked'}, D02-03 {3: 'view blocked'}, D03-01 {1: 'view blocked', 2: 'view unchecked: LiDAR face empty'}, D03-02 {1: 'view blocked', 2: 'view unchecked: LiDAR face empty'}, D03-03 {1: 'view blocked', 2: 'view unchecked: LiDAR face empty'}
+surveyed 78/90; expected 78/90
+  B01-01: {'1': 'view blocked'}  as expected
+  B01-02: {'1': 'view blocked'}  as expected
+  B01-03: {'1': 'view blocked'}  as expected
+  C03-01: {'2': 'view unchecked: LiDAR face empty'}  as expected
+  C03-02: {'2': 'view unchecked: LiDAR face empty'}  as expected
+  C03-03: {'2': 'view unchecked: LiDAR face empty'}  as expected
+  D02-01: {'3': 'view blocked'}  as expected
+  D02-02: {'3': 'view blocked'}  as expected
+  D02-03: {'3': 'view blocked'}  as expected
+  D03-01: {'1': 'view blocked', '2': 'view unchecked: LiDAR face empty'}  as expected
+  D03-02: {'1': 'view blocked', '2': 'view unchecked: LiDAR face empty'}  as expected
+  D03-03: {'1': 'view blocked', '2': 'view unchecked: LiDAR face empty'}  as expected
+scans unchecked (LiDAR face empty): 451 in 50 stretches
+perception: pallets 109/110 counted right (recall 0.9909; 109 counts in racks A B C D E F, precision 1.0; 0 in other racks); markers 86/90 (87 counts in racks, 0 in others); address right by volume 1.0, by nearest marker 0.5963
+09:01:11 run_group: SIGINT to process group 98135
+09:01:12 run_group: group 98135 stopped, no nightcount Gazebo left
+09:01:12 foreign Gazebo samples during the run: 0
+09:01:12 end: PL1 24 W, load 7.73 7.70 7.19

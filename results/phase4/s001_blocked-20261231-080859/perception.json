@@ -1,0 +1,363 @@
+{
+ "scenario": "generated/scenarios/s001_blocked",
+ "racks": [
+  "A",
+  "B",
+  "C",
+  "D",
+  "E",
+  "F"
+ ],
+ "tolerance_m": 0.3,
+ "max_distance_m": 2.5,
+ "match_m": 0.4,
+ "passes": {
+  "perception": {
+   "sightings": 15733,
+   "unplaced": 0,
+   "beyond_max_distance": 4329,
+   "qr": {
+    "sightings": 6590,
+    "visible": 110,
+    "read": 109,
+    "read_recall": 0.9909,
+    "hidden": 2,
+    "hidden_read": [],
+    "counted": 109,
+    "matched": 109,
+    "recall": 0.9909,
+    "precision": 1.0,
+    "counted_in_racks": 109,
+    "precision_in_racks": 1.0,
+    "other_racks": 0,
+    "position_error_m": {
+     "mean": 0.0426,
+     "max": 0.1069
+    },
+    "missed": [
+     "P0064"
+    ],
+    "extra": []
+   },
+   "aruco": {
+    "sightings": 4814,
+    "visible": 90,
+    "read": 86,
+    "read_recall": 0.9556,
+    "hidden": 0,
+    "hidden_read": [],
+    "counted": 87,
+    "matched": 86,
+    "recall": 0.9556,
+    "precision": 0.9885,
+    "counted_in_racks": 87,
+    "precision_in_racks": 0.9885,
+    "other_racks": 0,
+    "position_error_m": {
+     "mean": 0.0428,
+     "max": 0.0805
+    },
+    "missed": [
+     "C03-01",
+     "C03-02",
+     "D03-01",
+     "D03-02"
+    ],
+    "extra": [
+     {
+      "value": "85",
+      "centre": [
+       14.105,
+       3.53,
+       1.204
+      ],
+      "rack": "E",
+      "sightings": 1,
+      "distance_m": {
+       "mean": 1.37,
+       "max": 1.37
+      }
+     }
+    ]
+   },
+   "association": {
+    "by_volume": {
+     "right": 109,
+     "of": 109,
+     "accuracy": 1.0
+    },
+    "by_nearest_marker": {
+     "right": 65,
+     "of": 109,
+     "accuracy": 0.5963
+    },
+    "wrong": [
+     {
+      "pallet": "P0024",
+      "truth": "B01-02",
+      "method": "by_nearest_marker",
+      "got": "B01-03"
+     },
+     {
+      "pallet": "P0107",
+      "truth": "F05-02",
+      "method": "by_nearest_marker",
+      "got": "F05-03"
+     },
+     {
+      "pallet": "P0038",
+      "truth": "B05-02",
+      "method": "by_nearest_marker",
+      "got": "B05-03"
+     },
+     {
+      "pallet": "P0103",
+      "truth": "F04-02",
+      "method": "by_nearest_marker",
+      "got": "F04-03"
+     },
+     {
+      "pallet": "P0068",
+      "truth": "D04-02",
+      "method": "by_nearest_marker",
+      "got": "D04-03"
+     },
+     {
+      "pallet": "P0025",
+      "truth": "B01-02",
+      "method": "by_nearest_marker",
+      "got": "B01-03"
+     },
+     {
+      "pallet": "P0037",
+      "truth": "B05-02",
+      "method": "by_nearest_marker",
+      "got": "B05-03"
+     },
+     {
+      "pallet": "P0108",
+      "truth": "F05-02",
+      "method": "by_nearest_marker",
+      "got": "F05-03"
+     },
+     {
+      "pallet": "P0099",
+      "truth": "F02-02",
+      "method": "by_nearest_marker",
+      "got": "F02-03"
+     },
+     {
+      "pallet": "P0092",
+      "truth": "F01-02",
+      "method": "by_nearest_marker",
+      "got": "F01-03"
+     },
+     {
+      "pallet": "P0055",
+      "truth": "D01-02",
+      "method": "by_nearest_marker",
+      "got": "D01-03"
+     },
+     {
+      "pallet": "P0029",
+      "truth": "B02-02",
+      "method": "by_nearest_marker",
+      "got": "B02-03"
+     },
+     {
+      "pallet": "P0093",
+      "truth": "F01-02",
+      "method": "by_nearest_marker",
+      "got": "F01-03"
+     },
+     {
+      "pallet": "P0109",
+      "truth": "F05-02",
+      "method": "by_nearest_marker",
+      "got": "F05-03"
+     },
+     {
+      "pallet": "P0069",
+      "truth": "D04-02",
+      "method": "by_nearest_marker",
+      "got": "D04-03"
+     },
+     {
+      "pallet": "P0084",
+      "truth": "E04-02",
+      "method": "by_nearest_marker",
+      "got": "E04-03"
+     },
+     {
+      "pallet": "P0082",
+      "truth": "E03-02",
+      "method": "by_nearest_marker",
+      "got": "E03-03"
+     },
+     {
+      "pallet": "P0083",
+      "truth": "E03-02",
+      "method": "by_nearest_marker",
+      "got": "E03-03"
+     },
+     {
+      "pallet": "P0070",
+      "truth": "D04-02",
+      "method": "by_nearest_marker",
+      "got": "D04-03"
+     },
+     {
+      "pallet": "P0085",
+      "truth": "E05-01",
+      "method": "by_nearest_marker",
+      "got": "F04-02"
+     },
+     {
+      "pallet": "P0062",
+      "truth": "D02-02",
+      "method": "by_nearest_marker",
+      "got": "D02-03"
+     },
+     {
+      "pallet": "P0030",
+      "truth": "B02-02",
+      "method": "by_nearest_marker",
+      "got": "B02-03"
+     },
+     {
+      "pallet": "P0063",
+      "truth": "D02-02",
+      "method": "by_nearest_marker",
+      "got": "D02-03"
+     },
+     {
+      "pallet": "P0075",
+      "truth": "E01-02",
+      "method": "by_nearest_marker",
+      "got": "E01-03"
+     },
+     {
+      "pallet": "P0097",
+      "truth": "C03-01",
+      "method": "by_nearest_marker",
+      "got": "C02-01"
+     },
+     {
+      "pallet": "P0074",
+      "truth": "E01-02",
+      "method": "by_nearest_marker",
+      "got": "E01-03"
+     },
+     {
+      "pallet": "P0073",
+      "truth": "E01-02",
+      "method": "by_nearest_marker",
+      "got": "E01-03"
+     },
+     {
+      "pallet": "P0031",
+      "truth": "B02-02",
+      "method": "by_nearest_marker",
+      "got": "B02-03"
+     },
+     {
+      "pallet": "P0087",
+      "truth": "E05-02",
+      "method": "by_nearest_marker",
+      "got": "E05-03"
+     },
+     {
+      "pallet": "P0088",
+      "truth": "E05-02",
+      "method": "by_nearest_marker",
+      "got": "F04-02"
+     },
+     {
+      "pallet": "P0086",
+      "truth": "E05-02",
+      "method": "by_nearest_marker",
+      "got": "E05-03"
+     },
+     {
+      "pallet": "P0045",
+      "truth": "C03-02",
+      "method": "by_nearest_marker",
+      "got": "C03-03"
+     },
+     {
+      "pallet": "P0048",
+      "truth": "C04-02",
+      "method": "by_nearest_marker",
+      "got": "C04-03"
+     },
+     {
+      "pallet": "P0035",
+      "truth": "B03-02",
+      "method": "by_nearest_marker",
+      "got": "B03-03"
+     },
+     {
+      "pallet": "P0044",
+      "truth": "C02-02",
+      "method": "by_nearest_marker",
+      "got": "C02-03"
+     },
+     {
+      "pallet": "P0034",
+      "truth": "B03-02",
+      "method": "by_nearest_marker",
+      "got": "B03-03"
+     },
+     {
+      "pallet": "P0052",
+      "truth": "C05-02",
+      "method": "by_nearest_marker",
+      "got": "C05-03"
+     },
+     {
+      "pallet": "P0042",
+      "truth": "C01-02",
+      "method": "by_nearest_marker",
+      "got": "C01-03"
+     },
+     {
+      "pallet": "P0010",
+      "truth": "A04-02",
+      "method": "by_nearest_marker",
+      "got": "A04-03"
+     },
+     {
+      "pallet": "P0043",
+      "truth": "C01-02",
+      "method": "by_nearest_marker",
+      "got": "C01-03"
+     },
+     {
+      "pallet": "P0017",
+      "truth": "A05-02",
+      "method": "by_nearest_marker",
+      "got": "A05-03"
+     },
+     {
+      "pallet": "P0018",
+      "truth": "A05-02",
+      "method": "by_nearest_marker",
+      "got": "A05-03"
+     },
+     {
+      "pallet": "P0011",
+      "truth": "A04-02",
+      "method": "by_nearest_marker",
+      "got": "A04-03"
+     },
+     {
+      "pallet": "P0019",
+      "truth": "A05-02",
+      "method": "by_nearest_marker",
+      "got": "A05-03"
+     }
+    ]
+   }
+  }
+ }
+}
