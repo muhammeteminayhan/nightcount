@@ -25,6 +25,7 @@ rack front is never farther than 1.8 m). A scan whose face on the cameras' side 
 nothing about the view, so it counts neither as seen nor as blocked, but as unchecked.
 """
 import argparse
+import gzip
 import json
 import math
 import os
@@ -145,9 +146,9 @@ def coverage(records, header, layout):
 
 
 def read_log(path):
-    """Return (header, records) of a survey scan log (JSONL; the first line is the header)."""
+    """Return (header, records) of a survey scan log (JSONL, or gzipped JSONL if .gz)."""
     header, records = None, []
-    with open(path) as f:
+    with (gzip.open(path, 'rt') if path.endswith('.gz') else open(path)) as f:
         for line in f:
             item = json.loads(line)
             if 'header' in item:
