@@ -152,7 +152,7 @@ scripts/shell.sh scripts/phase5_night.sh generated/scenarios/s101   # one whole 
 - **Perfect counts in the suite.** Perception counted every visible pallet right, so the reconciliation and the confidence values were never tested against a wrong count.
 - **Ambiguous moves.** When an SKU has more than one shortage or surplus in a night, the nearest-first pairing can pick the wrong partner; both errors in the suite are this case, and confidence does not flag it.
 - **Traps depend on coverage.** Every trap held because coverage marked the hidden slot unseen; they are only as safe as that check.
-- **Slow simulation.** With three 1280×960 cameras the suite ran at RTF 0.374 to 0.44 on the development machine.
+- **Slow simulation.** With three 1280×960 cameras the suite ran at RTF 0.374 to 0.44 on the development machine's GPU. Without a GPU (the Docker image, CI) the sensors render on the CPU and the simulation is far slower still; CI checks that the stack comes up and every sensor publishes, but whole nights were only run natively, with the GPU.
 
 ## Roadmap
 
