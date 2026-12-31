@@ -1,0 +1,28 @@
+Label spike, before writing the scene generator: can Gazebo Fortress (ogre2, headless
+rendering) show a texture on a thin box so that OpenCV's ArUco detector and zbar read it?
+
+Setup (spike*.sdf; made with make_labels.py, run with run.sh, frame grabbed with grab.py):
+- an ArUco marker (DICT_4X4_100, id 7) and a QR code ("SKU-0042"), each the albedo_map of a
+  0.005 x 0.2 x 0.2 m box, 0.5 m up;
+- a camera 1.0 m away looking at their +x faces: 640 x 480, 1.085595 rad wide (the robot
+  camera's lens), 5 Hz; one frame through ros_gz_bridge.
+The scripts' paths point into the session's scratchpad where the spike ran; they are kept as a
+record of what was run, not as tools.
+
+Frames and what reads them (measure.py, output in measurements.txt):
+- spike.png: sun only. The marker plate's white quiet zone renders at a median of 167, darker
+  than the 218 background around it. ArUco reads nothing (the adaptive threshold splits the
+  quiet zone, so no candidate has a clean border); zbar reads the QR code.
+- spike_amb.png: the same world with <scene><ambient>0.7 0.7 0.7 1</ambient>
+  <background>0.3 0.3 0.3 1</background></scene>. Quiet zone 184, background 149: ArUco reads
+  id 7, zbar reads the QR code.
+- spike_rel.png: as spike_amb, with the texture paths relative ("textures/..."): the same
+  frame. A relative albedo_map path resolves against the world file's directory.
+- The texture shows unmirrored on the box's +x face: mirrored left to right, spike_amb.png
+  shows no marker (ArUco codes are not mirror-symmetric, so a mirrored texture would read as
+  nothing or as another id).
+
+Consequences, in the scene generator (nightcount_sim/scene.py):
+- scenario worlds carry the ambient light above;
+- each label is a thin box whose +x axis points into the aisle;
+- textures are referenced by relative paths, next to world.sdf.
