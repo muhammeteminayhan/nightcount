@@ -35,13 +35,21 @@ from nightcount_sim.labels import aruco_dictionary
 DISTANCE = 1.25              # m in front of the rack: the middle of a 2.5 m aisle
 WIDTH, HEIGHT, HFOV = 1920, 1080, 1.6
 TOLERANCE_PX = 25            # about 3 cm at 1.25 m
+SETTLE = 2                   # frames the renderer takes to settle; the frames after them count
+FIXTURE = (f'<camera><horizontal_fov>{HFOV}</horizontal_fov><image><width>{WIDTH}</width>'
+           f'<height>{HEIGHT}</height><format>R8G8B8</format></image>'
+           '<clip><near>0.03</near><far>30</far></clip></camera>')
 CAMERA = """    <model name="check_camera_{i}"><static>true</static><pose>{pose}</pose>
       <link name="link"><sensor name="camera" type="camera"><always_on>true</always_on>
-        <update_rate>2</update_rate><topic>check_camera_{i}</topic><camera>
-          <horizontal_fov>{HFOV}</horizontal_fov><image><width>{WIDTH}</width>
-          <height>{HEIGHT}</height><format>R8G8B8</format></image>
-          <clip><near>0.03</near><far>30</far></clip></camera></sensor></link></model>
+        <update_rate>{rate}</update_rate><topic>check_camera_{i}</topic>
+        {camera}</sensor></link></model>
 """
+
+
+def camera_model(i, pose, camera=FIXTURE, rate=2):
+    """SDF of a static camera at pose (x, y, z, yaw), publishing on /check_camera_<i>."""
+    return CAMERA.format(i=i, rate=rate, camera=camera,
+                         pose=' '.join(f'{v:.4f}' for v in (*pose[:3], 0, 0, pose[3])))
 
 
 def labels(db):
@@ -64,15 +72,15 @@ def camera_for(db, address):
             (z + max(tops, default=z + 0.5)) / 2, yaw + math.pi)
 
 
-def project(camera, point):
-    """Pixel (u, v) of a point, or None when it is behind the camera."""
+def project(camera, point, width=WIDTH, height=HEIGHT, hfov=HFOV):
+    """Pixel (u, v) of a point in a level camera at (x, y, z, yaw); None behind the camera."""
     x, y, z, yaw = camera
     rx, ry, rz = point[0] - x, point[1] - y, point[2] - z
     depth = rx * math.cos(yaw) + ry * math.sin(yaw)
     if depth <= 0.05:
         return None
-    left, f = -rx * math.sin(yaw) + ry * math.cos(yaw), WIDTH / 2 / math.tan(HFOV / 2)
-    return np.array([WIDTH / 2 - f * left / depth, HEIGHT / 2 - f * rz / depth])
+    left, f = -rx * math.sin(yaw) + ry * math.cos(yaw), width / 2 / math.tan(hfov / 2)
+    return np.array([width / 2 - f * left / depth, height / 2 - f * rz / depth])
 
 
 def occluded(camera, point, boxes):
@@ -102,26 +110,36 @@ def read(rgb):
                     for c in decode(gray)]
 
 
-def grab(topics, timeout_s):
-    """Return the third frame (rendering settles over the first two) of each image topic."""
+def grab(topics, frames, on_frame, timeout_s):
+    """Call on_frame(index, rgb) with `frames` frames of each image topic, after SETTLE frames."""
     rclpy.init()
     node = rclpy.create_node('check_scene_labels')
-    latest, count = {}, dict.fromkeys(topics, 0)
+    count = dict.fromkeys(range(len(topics)), 0)
 
-    def keep(topic):
+    def keep(i):
         def callback(msg):
-            latest[topic], count[topic] = msg, count[topic] + 1
+            count[i] += 1
+            if SETTLE < count[i] <= SETTLE + frames:
+                on_frame(i, np.frombuffer(msg.data, np.uint8).reshape(msg.height, msg.width, 3))
         return callback
-    subs = [node.create_subscription(Image, t, keep(t), 1) for t in topics]  # noqa: F841
+    subs = [node.create_subscription(Image, t, keep(i), 1)  # noqa: F841
+            for i, t in enumerate(topics)]
     end = time.monotonic() + timeout_s
-    while min(count.values()) < 3 and time.monotonic() < end:
+    while min(count.values()) < SETTLE + frames and time.monotonic() < end:
         rclpy.spin_once(node, timeout_sec=0.5)
     node.destroy_node()
     rclpy.shutdown()
-    if min(count.values()) < 3:
+    if min(count.values()) < SETTLE + frames:
         raise SystemExit(f'frames within {timeout_s} s wall: {count}')
-    return [np.frombuffer(latest[t].data, np.uint8).reshape(latest[t].height, latest[t].width, 3)
-            for t in topics]
+
+
+def refuse_if_simulating():
+    """Stop when a simulator runs already: its own or another project's, by executable."""
+    ps = subprocess.run(['ps', '-eo', 'pid,comm,args'], capture_output=True, text=True)
+    sims = [line for line in ps.stdout.splitlines()[1:] if line.split()[1] == 'gzserver' or (
+        line.split()[1].startswith('ruby') and ('ign gazebo' in line or 'gz sim' in line))]
+    if sims:
+        raise SystemExit('a simulator is running; not starting another:\n' + '\n'.join(sims))
 
 
 def stop(proc):
@@ -135,20 +153,17 @@ def stop(proc):
         pass
 
 
-def render(scenario_dir, cameras, log_path, timeout_s=240):
-    """Run the scenario's world, plus the cameras, headless; return one RGB frame per camera."""
+def render(scenario_dir, models, log_path, frames, on_frame, timeout_s=240):
+    """Run the scenario's world with camera models added, headless; pass their frames on."""
     with open(os.path.join(scenario_dir, 'world.sdf')) as f:
         head, tail = f.read().rsplit('</world>', 1)
-    head += ''.join(CAMERA.format(i=i, HFOV=HFOV, WIDTH=WIDTH, HEIGHT=HEIGHT,
-                                  pose=' '.join(f'{v:.4f}' for v in (*c[:3], 0, 0, c[3])))
-                    for i, c in enumerate(cameras))
-    topics = [f'/check_camera_{i}' for i in range(len(cameras))]
+    topics = [f'/check_camera_{i}' for i in range(len(models))]
     with tempfile.TemporaryDirectory() as tmp, open(log_path, 'w') as log:
         # Texture paths are relative to the world file's directory.
         os.symlink(os.path.abspath(os.path.join(scenario_dir, 'textures')),
                    os.path.join(tmp, 'textures'))
         with open(os.path.join(tmp, 'check.sdf'), 'w') as f:
-            f.write(head + '</world>' + tail)
+            f.write(head + ''.join(models) + '</world>' + tail)
         procs = [subprocess.Popen(command, stdout=log, stderr=subprocess.STDOUT,
                                   start_new_session=True) for command in (
             ['ign', 'gazebo', '-s', '-r', '--headless-rendering', '-v', '2',
@@ -156,7 +171,7 @@ def render(scenario_dir, cameras, log_path, timeout_s=240):
             ['ros2', 'run', 'ros_gz_bridge', 'parameter_bridge',
              *(f'{t}@sensor_msgs/msg/Image[ignition.msgs.Image' for t in topics)])]
         try:
-            return grab(topics, timeout_s)
+            grab(topics, frames, on_frame, timeout_s)
         finally:
             for proc in procs:
                 stop(proc)
@@ -216,11 +231,7 @@ def main():
     args = parser.parse_args()
     if os.environ.get('NIGHTCOUNT_ENV') != '1':
         raise SystemExit('run inside scripts/shell.sh')
-    ps = subprocess.run(['ps', '-eo', 'pid,comm,args'], capture_output=True, text=True)
-    sims = [line for line in ps.stdout.splitlines()[1:] if line.split()[1] == 'gzserver' or (
-        line.split()[1].startswith('ruby') and ('ign gazebo' in line or 'gz sim' in line))]
-    if sims:
-        raise SystemExit('a simulator is running; not starting another:\n' + '\n'.join(sims))
+    refuse_if_simulating()
     db = sqlite3.connect(os.path.join(args.scenario_dir, 'truth.db'))
     everything = labels(db)
     boxes = [((x, y, z), (sx, sy, sz)) for x, y, z, sx, sy, sz in db.execute(
@@ -228,7 +239,10 @@ def main():
     cameras = [camera_for(db, a) for a in args.addresses]
     os.makedirs(args.out, exist_ok=True)
     started = time.monotonic()
-    frames = render(args.scenario_dir, cameras, os.path.join(args.out, 'gazebo.log'))
+    latest = {}
+    render(args.scenario_dir, [camera_model(i, c) for i, c in enumerate(cameras)],
+           os.path.join(args.out, 'gazebo.log'), 1, latest.__setitem__)
+    frames = [latest[i] for i in range(len(cameras))]
     print(f'{len(frames)} frames in {time.monotonic() - started:.1f} s wall')
     failures = [f for a, c, rgb in zip(args.addresses, cameras, frames)
                 for f in check(a, c, rgb, everything, boxes, os.path.join(args.out, f'{a}.jpg'))]
