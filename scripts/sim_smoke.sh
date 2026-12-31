@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+# Headless simulation smoke test: generate a scenario's warehouse world, start Gazebo with the
+# robot and the bridge (no GUI, sensors rendered offscreen), and check that every sensor the
+# night depends on publishes and that simulated time advances. Used by CI; runs anywhere.
+#
+#   scripts/shell.sh scripts/sim_smoke.sh [SCENARIO] [WORK_DIR]     # default: s107
+set -uo pipefail
+ROOT="${NIGHTCOUNT_ROOT:?source scripts/env.sh first, or run through scripts/shell.sh}"
+SCENARIO="${1:-s107}"
+WORK="${2:-$(mktemp -d)}"
+WAIT=${SMOKE_WAIT:-240}   # s to wait for the first message of each topic
+cd "$ROOT"
+mkdir -p "$WORK"
+[ -f "$WORK/$SCENARIO/world.sdf" ] || ros2 run nightcount_eval generate_scenario \
+  "scenarios/$SCENARIO.yaml" --out "$WORK/$SCENARIO" > /dev/null || exit 1
+
+setsid ros2 launch nightcount_sim sim.launch.py headless:=true \
+  world:="$WORK/$SCENARIO/world.sdf" > "$WORK/sim.log" 2>&1 &
+launch=$!
+stop() {
+  kill -INT -- "-$launch" 2> /dev/null
+  for _ in $(seq 20); do kill -0 "$launch" 2> /dev/null || return 0; timeout 1 tail -f /dev/null; done
+  kill -KILL -- "-$launch" 2> /dev/null
+}
+trap stop EXIT
+
+first() {   # first message's field on a topic, or a failure line
+  local topic=$1 field=$2 out
+  if out=$(timeout "$WAIT" ros2 topic echo --once --qos-reliability best_effort \
+      --field "$field" "$topic" 2> /dev/null); then
+    echo "ok   $topic (first $field: $(echo "$out" | grep -m1 -o 'sec: [0-9]*'))"
+  else
+    echo "FAIL $topic: no message in $WAIT s"; return 1
+  fi
+}
+failed=0
+for t in "/clock clock" "/odom header.stamp" "/scan header.stamp" \
+         "/camera/image_raw header.stamp" "/mast_camera_1/image_raw header.stamp" \
+         "/mast_camera_2/image_raw header.stamp" "/mast_camera_3/image_raw header.stamp"; do
+  # shellcheck disable=SC2086
+  first $t || failed=1
+done
+clock() { timeout 30 ros2 topic echo --once --field clock.sec /clock 2> /dev/null | head -1; }
+a=$(clock); timeout 20 tail -f /dev/null; b=$(clock)
+if [ -n "$a" ] && [ -n "$b" ] && [ "$b" -gt "$a" ]; then
+  echo "ok   simulated time advanced from $a s to $b s over 20 s of wall time"
+else
+  echo "FAIL simulated time did not advance ($a, $b)"; failed=1
+fi
+if [ $failed -ne 0 ]; then echo "--- last lines of $WORK/sim.log"; tail -40 "$WORK/sim.log"; fi
+exit $failed

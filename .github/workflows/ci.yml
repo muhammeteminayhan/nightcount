@@ -1,0 +1,63 @@
+# Build, unit tests, the Phase 5 reconciliation rebuilt from the committed records, and a
+# headless simulation smoke test, in the official ROS 2 Humble image (Ubuntu 22.04).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-test-smoke:
+    runs-on: ubuntu-latest
+    container: ros:humble-ros-base-jammy
+    timeout-minutes: 60
+    env:
+      DEBIAN_FRONTEND: noninteractive
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install dependencies (rosdep, Mesa for offscreen rendering)
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends python3-colcon-common-extensions \
+            libegl1 libegl-mesa0 libgl1-mesa-dri
+          rosdep update --rosdistro humble
+          rosdep install --from-paths src --ignore-src -y --rosdistro humble
+
+      # scripts/shell.sh starts from an empty environment (the image's ROS_DISTRO included)
+      # and sources scripts/env.sh, as every terminal in this project does.
+      - name: Build
+        run: scripts/shell.sh colcon build --event-handlers console_direct-
+
+      - name: Unit tests and linters
+        run: |
+          scripts/shell.sh colcon test --event-handlers console_direct-
+          scripts/shell.sh colcon test-result --verbose
+
+      - name: Rebuild the Phase 5 findings from the committed records
+        run: scripts/shell.sh scripts/reproduce_findings.sh "$RUNNER_TEMP/reproduce"
+
+      - name: Headless simulation smoke test
+        timeout-minutes: 20
+        run: scripts/shell.sh scripts/sim_smoke.sh s107 "$RUNNER_TEMP/smoke"
+
+      - name: Keep the sample report and the logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-output
+          path: |
+            ${{ runner.temp }}/reproduce/s107-report.html
+            ${{ runner.temp }}/smoke/sim.log
+            log/latest_test
+          if-no-files-found: ignore
+          retention-days: 7
