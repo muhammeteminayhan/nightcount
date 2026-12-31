@@ -24,6 +24,7 @@ setup(
     },
     entry_points={
         'console_scripts': [
+            'night_report = nightcount_report.night_report:main',
         ],
     },
 )
