@@ -228,3 +228,187 @@ Two cases in s001_blocked show the rules at work:
 
 The frozen 0.3 m sits inside the plateau. This curve comes from the two development nights;
 the suite's curve is the one that counts.
+
+## 3. Results on the suite
+
+Every number in this section comes from [`results/phase5/suite`](../results/phase5/suite):
+`summary.md` (made from `summary.json`), `numbers.txt`, `errors.txt`, `perception.txt` and
+`pairing_ambiguity.txt`; or from the nights' own folders, where named. All of it was made at
+`a58238b` from a clean checkout. `git diff --stat c9e4f6f a58238b -- src/nightcount_reconcile`
+is empty: the reconciliation scored is the one frozen in §2.
+
+### 3.1 How the suite ran
+
+`scripts/phase5_suite.sh` ran the nights on 2026-12-31 from 09:31 to 14:06. Ten nights count,
+one per scenario; s109 counts at its second attempt.
+- **Every night that counts:**
+  - the survey completed, with 49 of 49 goals reached;
+  - coverage was written;
+  - no goal response was lost;
+  - no foreign Gazebo was seen.
+- **Tour:** 635.47 to 666.37 s of sim time and 1481.62 to 1741.03 s of wall time, at RTF 0.374
+  to 0.44.
+- **PL1** was 15 to 26 W at every night's start and end, except at s101's start: 131 W, after
+  the machine had been idle (`s101-.../run.txt`).
+- **Coverage** was 84 of 90 locations in eight nights and 82 of 90 in s105 and s108 (0.9111 to
+  0.9333). Over the 900 location-nights, the reconciliation called 740 locations `match`, 96
+  `discrepancy` and 64 `not_surveyed`.
+
+**Deviations and incidents, none of which touches what a night records or how it is scored.**
+1. **Not one commit.** §1.2 said all nights would run at one commit. Commits made during the
+   suite (the reconciliation, the scoring, documents, results) put the ten nights that count
+   at ten commits, from `e8d8d10` (s101) to `52cdb6b` (s109's second attempt); each night's
+   `run.txt` and `survey.json` name theirs.
+   - `git diff --stat e8d8d10 af43827` over everything a night runs is empty: the night script
+     and its helpers, `scripts/shell.sh` and `env.sh`, and `nightcount_sim`, `_nav`,
+     `_perception`, `_mission` and `_bringup`.
+   - The code under the nights is therefore the same throughout.
+2. **s109's first attempt does not count**
+   ([`s109-20261231-130950`](../results/phase5/s109-20261231-130950)).
+   - planner_server configured, but its answer to the lifecycle manager was lost: "failed to send
+     response to /planner_server/change_state (timeout)" (`launch_excerpt.txt`).
+   - bt_navigator was never activated, and the night script gave up after 5 min.
+   - This is the same kind of lost DDS response as Phase 4's lost goal responses. The suite
+     reran s109 after s110, as §1.2 says.
+3. **s103's detector exited 1 when stopped.** rclpy's executor raised a RuntimeError from a take
+   during shutdown. This came after `main`'s `finally` block had written and closed the
+   sightings log. The 8315 sightings recorded are the 8315 it counted (`detector_exit.txt`).
+4. **The suite loop's own lines** ("suite: <scenario> exit N") failed with "OUT: unbound
+   variable". The loop went on, and the exit status still reached the retry. Fixed after the
+   suite (`90e02a0`).
+5. **The machine shut down cleanly at 14:07,** one minute after the last night ended. That
+   night's files were checked after the reboot (`af43827`).
+
+**An occluder costs views across the aisle too.** In s105 the robot passed the occluder in
+front of D02 0.23 to 0.46 m south of the aisle's centre, against 0.00 to 0.23 m in s101. That
+took it 0.2 to 0.3 m closer to rack C. From there, the upper two levels of C02's slot 2,
+straight across, never came into view; their bottom level was seen 15 times
+([`s105-.../c02_not_in_view.txt`](../results/phase5/s105-20261231-112332/c02_not_in_view.txt)).
+s108 shows the same at E01, across from the occluder in front of F01. Coverage reported these
+slots "not in view", and the locations were `not_surveyed`.
+
+### 3.2 Discrepancies found
+
+80 discrepancies were injected over the ten nights, 20 of each kind.
+
+| | TP | FP | FN | Precision | Recall | F1 |
+|---|---|---|---|---|---|---|
+| missing | 19 | 1 | 1 | 0.95 | 0.95 | 0.95 |
+| extra | 19 | 1 | 1 | 0.95 | 0.95 | 0.95 |
+| wrong_sku | 20 | 0 | 0 | 1.0 | 1.0 | 1.0 |
+| misplaced | 18 | 2 | 2 | 0.9 | 0.9 | 0.9 |
+| all | 76 | 4 | 4 | 0.95 | 0.95 | 0.95 |
+
+- **Spread over the nights:** precision, recall and F1 each 0.75 to 1.0. Eight nights scored
+  8 of 8 with no false positive; s106 and s109 scored 6 TP, 2 FP and 2 FN each.
+- **Occluded traps:** 20 held, 0 sprung. No hidden pallet was claimed absent.
+- **Recall where covered:** 73 of 76 discrepancies whose locations were wholly covered
+  (0.9605). The three missed are errors of §3.3, not of coverage.
+- **Located:** 80 of 80. Every discrepancy had a finding naming one of its addresses.
+- **Low confidence:** 1 finding, and it was a TP (§3.4).
+
+**Perception, the diagnostic.** Scored against the truth as at the Phase 4 gate:
+- **Pallets:** all 1023 visible pallets of the ten nights were counted, each right, with no
+  false count; recall and precision were 1.0 every night. The addresses by volume were right
+  every night.
+- **Markers:** 86 to 90 of 90 were read per night. The reconciliation does not use them.
+
+So no error below comes from a missed or false read.
+
+### 3.3 The four errors: two pairings that had a choice
+
+All four errors are two wrong `misplaced` pairings (`errors.txt`). Each one costs two FPs and
+two FNs. In both, the counts and the shortages and surpluses per location were right; the
+pairing across locations was not.
+
+- **s106, SKU-0033.**
+  - *Injected:* an `extra` at A03-02 (P0118, not in the ERP); P0055 `misplaced` from C05-02 to
+    D02-03.
+  - *Found:* one shortage at C05-02 and two surpluses, at A03-02 and at D02-03, all three
+    right. Nearest first paired C05-02 with A03-02 and left D02-03 as an `extra`.
+  - *Scored:* FP `misplaced` C05-02 → A03-02 and FP `extra` D02-03; FN `extra` A03-02 and
+    FN `misplaced` C05-02 → D02-03.
+- **s109, SKU-0007.**
+  - *Injected:* P0059 `missing` from D02-03; P0035 `misplaced` from C01-02 to F02-01.
+  - *Found:* three shortages, at C01-02, D02-03 and D05-03 (the last a true `missing`), and
+    one surplus, at F02-01. Nearest first paired D02-03 with F02-01.
+  - *Scored:* FP `missing` C01-02 and FP `misplaced` D02-03 → F02-01; FN `missing` D02-03 and
+    FN `misplaced` C01-02 → F02-01.
+  - D02-03's shortage was claimed even though coverage judged its slot 3 view blocked. Slot
+    3's pallet was read anyway, from 54 sightings, so no uncovered slot without a count was left
+    to hold the missing unit (§1.3). The 2D line-of-sight check is cautious, as in Phase 4.
+
+A QR label holds only its SKU (§1.3). When one SKU has two shortages or two surpluses on a
+night, nothing in the counts tells which pallet moved. The rule's nearest-first guess was wrong
+both times it had a choice. The four findings had confidence 1.0, because the formula weighs
+the counts and the coverage behind a finding, not the pairing.
+
+**Post-hoc, written after scoring** (`pairing_ambiguity.py`):
+- Of the 20 `misplaced` findings, 2 had a choice: more than one shortage or surplus of their
+  SKU. Both were wrong.
+- The 18 without a choice were all right.
+
+A pairing with a choice could be marked ambiguous, and its confidence lowered. That idea comes
+from this suite, so measuring it needs a new held-out one; the frozen reconciliation does not
+do it.
+
+### 3.4 Tradeoff curves
+
+**Dedup tolerance** ([`sweep_tolerance.json`](../results/phase5/suite/sweep_tolerance.json)),
+everything else frozen:
+
+![Precision and recall against dedup tolerance](../results/phase5/suite/sweep_tolerance.png)
+
+| Tolerance | TP / FP / FN | Precision | Recall | What went wrong |
+|---|---|---|---|---|
+| 0.05 m | 74 / 16 / 6 | 0.8222 | 0.925 | pallets split into two counts: 11 false `extra`, 4 false `misplaced`, 1 false `missing` |
+| 0.1 to 0.8 m | 76 / 4 / 4 | 0.95 | 0.95 | only the two pairings of §3.3 |
+| 1.0 m | 63 / 263 / 17 | 0.1933 | 0.7875 | neighbours of one SKU, 0.87 m apart, merged: 247 false `missing`, 16 false `misplaced`, 10 of 20 traps sprung |
+| 1.2 m | 63 / 271 / 17 | 0.1886 | 0.7875 | the same, more |
+
+The plateau runs from 0.1 to 0.8 m, as on the development nights. The frozen 0.3 m sits in it.
+- At 0.05 m some pallets' sightings split into two counts; at 0.1 m none did.
+- Merging starts above 0.8 m, just under the 0.87 m between neighbours of one SKU.
+
+**Confidence threshold**
+([`sweep_confidence.json`](../results/phase5/suite/sweep_confidence.json)):
+
+![Precision and recall against confidence threshold](../results/phase5/suite/sweep_confidence.png)
+
+Only two findings had confidence below 1.0, and both were TPs:
+- **At t = 0.45** it drops s107's `missing` at C02-02: confidence 0.429, because slot 2 was
+  seen 6 times and 6/14 = 0.43. Recall falls to 0.9375.
+- **At t = 0.95** it drops s103's `misplaced` from C04-01: 0.929, because 13 views out of 14.
+  Recall falls to 0.925.
+
+The four false positives all had confidence 1.0, so no threshold removes them. On this suite
+the threshold costs recall and buys no precision.
+- The factory's question, false alarms or missed differences, has no tradeoff to answer here:
+  what made the false alarms was the pairing.
+- A confidence that saw the pairing's choice (§3.3) would be the thing to sweep.
+
+### 3.5 What these numbers do not say
+
+- **One world.** It is a simulation with one layout and ten seeds of one spec: 40 SKUs, 2
+  discrepancies of each kind per night, every aisle open.
+- **Perfect counts.** Perception was perfect here (1023 of 1023), so the reconciliation was
+  tested on right counts only. A missed read in a covered slot would become a false `missing`.
+  The confidence formula was never tested against a wrong count, because there was none.
+- **Traps depend on coverage.** All 20 traps held because coverage marked the hidden slots
+  uncovered. They are only as safe as that check.
+- **Labels and light.** Labels were never damaged, dirty or badly lit (CLAUDE.md's limitations
+  for the README).
+- **Ranges are not intervals.** The spread over ten nights is a range, not a confidence
+  interval.
+
+## 4. Gate
+
+| Criterion (CLAUDE.md §4, Phase 5) | Evidence | |
+|---|---|---|
+| Results of 10 or more scenarios under `results/` | ten nights that count, `results/phase5/s101-...` to `s110-...`, each scored in `results/phase5/suite/<scenario>-score.json` | passed |
+| P/R/F1 table by discrepancy type | `results/phase5/suite/summary.md` (§3.2) | passed |
+| At least one tradeoff curve | `sweep_tolerance.png` and `sweep_confidence.png`, with their JSON (§3.4) | passed |
+| Every number traceable to a results file | §3 names its files; totals and ranges are in `numbers.txt`, made by `numbers.py` | passed |
+
+**Gate passed.** The deviations of §3.1 are recorded there, and none changes the experiment:
+the code under the nights was unchanged, and the reconciliation was frozen before scoring.
