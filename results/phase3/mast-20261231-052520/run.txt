@@ -1,0 +1,6 @@
+[05:25:20] check_mast: commit 79ab4c9 + uncommitted changes; scenario generated/scenarios/s001
+[05:25:20] before mast:=false: PL1 140 W, load 0.23 0.54 0.82
+Could not determine the type for the passed topic
+[05:25:20] no /clock within 120 s; see log/phase3/mast-20261231-052520/launch_mast_false.log
+run_group: SIGINT to process group 58611
+run_group: group 58611 stopped, no nightcount Gazebo left

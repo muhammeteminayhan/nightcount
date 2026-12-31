@@ -6,6 +6,8 @@
 #   scripts/shell.sh scripts/phase1_gate.sh tour      # AMCL on that map: gate tour, 3 laps
 #   scripts/shell.sh scripts/phase1_gate.sh blocked   # AMCL, a box across aisle 1 at
 #                                                     #   wp07_aisle1_mid: gate tour, 1 lap
+#   scripts/shell.sh scripts/phase1_gate.sh tour mast # any mode with the robot's camera mast
+#                                                     #   (Phase 3); without it by default
 #
 # Each run refuses to start next to another Gazebo or a leftover nightcount stack, logs PL1
 # and load before and after, checks that the layout map is in the global costmap, measures
@@ -14,15 +16,18 @@
 # launch logs go to log/phase1/ (not committed).
 set -uo pipefail
 
-usage() { sed -n 2,14p "$0"; exit 2; }
+usage() { sed -n 2,16p "$0"; exit 2; }
 [ "${NIGHTCOUNT_ENV:-}" = 1 ] || { echo "run inside scripts/shell.sh" >&2; usage; }
 MODE="${1:-}"
 case "$MODE" in map|tour|blocked) ;; *) usage ;; esac
+MAST=false
+case "${2:-}" in '') ;; mast) MAST=true ;; *) usage ;; esac
 
 ROOT="$NIGHTCOUNT_ROOT"
 STAMP="$(date +%Y%m%d-%H%M%S)"
-OUT="$ROOT/results/phase1/$MODE-$STAMP"
-LOGS="$ROOT/log/phase1/$MODE-$STAMP"
+RUN="$MODE$([ "$MAST" = true ] && echo -mast)-$STAMP"
+OUT="$ROOT/results/phase1/$RUN"
+LOGS="$ROOT/log/phase1/$RUN"
 mkdir -p "$OUT" "$LOGS"
 PGID_FILE="$LOGS/stack.pgid"
 CONFIG="$ROOT/src/nightcount_mission/config"
@@ -59,7 +64,7 @@ our_stack() { ps -eo pid,args | grep -E '[i]gn gazebo.*nightcount_sim|[r]os2 lau
 
 commit="$(git -C "$ROOT" rev-parse --short HEAD)"
 git -C "$ROOT" diff --quiet HEAD -- || commit="$commit + uncommitted changes"
-log "phase1_gate $MODE: commit $commit; route $(basename "$ROUTE"), $LAPS lap(s); logs $LOGS"
+log "phase1_gate $MODE: commit $commit; mast $MAST; route $(basename "$ROUTE"), $LAPS lap(s); logs $LOGS"
 if [ -n "$(foreign_gazebo)" ]; then log "refusing: another Gazebo runs"; foreign_gazebo | tee -a "$OUT/run.txt"; exit 1; fi
 if [ -n "$(our_stack)" ]; then log "refusing: a nightcount stack runs"; our_stack | tee -a "$OUT/run.txt"; exit 1; fi
 if [ "$MODE" != map ] && [ ! -f "$MAP" ]; then log "refusing: no $MAP; run the map mode first"; exit 1; fi
@@ -80,7 +85,8 @@ trap cleanup EXIT
 
 slam=false; [ "$MODE" = map ] && slam=true
 "$ROOT/scripts/run_group.sh" start "$PGID_FILE" \
-  ros2 launch nightcount_nav nav.launch.py "slam:=$slam" "map:=$MAP" > "$LOGS/launch.log" 2>&1 &
+  ros2 launch nightcount_nav nav.launch.py "slam:=$slam" "map:=$MAP" "mast:=$MAST" \
+  > "$LOGS/launch.log" 2>&1 &
 
 # Wait until a lifecycle node is active. Give up at once if a lifecycle manager has aborted
 # its bringup: the node will never be activated (seen in Humble when a get_state response is

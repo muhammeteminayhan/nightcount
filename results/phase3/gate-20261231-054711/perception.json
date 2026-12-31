@@ -1,0 +1,3473 @@
+{
+ "scenario": "generated/scenarios/s001",
+ "racks": [
+  "A",
+  "B"
+ ],
+ "tolerance_m": 0.3,
+ "max_distance_m": null,
+ "match_m": 0.4,
+ "passes": {
+  "pass1": {
+   "sightings": 2927,
+   "unplaced": 0,
+   "qr": {
+    "sightings": 1249,
+    "visible": 37,
+    "read": 37,
+    "read_recall": 1.0,
+    "hidden": 1,
+    "hidden_read": [],
+    "counted": 39,
+    "matched": 37,
+    "recall": 1.0,
+    "precision": 0.9487,
+    "counted_in_racks": 37,
+    "precision_in_racks": 1.0,
+    "other_racks": 2,
+    "position_error_m": {
+     "mean": 0.0511,
+     "max": 0.0832
+    },
+    "missed": [],
+    "extra": [
+     {
+      "value": "SKU-0003",
+      "centre": [
+       2.032,
+       1.285,
+       2.942
+      ],
+      "rack": "D",
+      "sightings": 2,
+      "distance_m": {
+       "mean": 2.453,
+       "max": 2.462
+      }
+     },
+     {
+      "value": "SKU-0002",
+      "centre": [
+       2.046,
+       1.303,
+       1.744
+      ],
+      "rack": "D",
+      "sightings": 1,
+      "distance_m": {
+       "mean": 2.485,
+       "max": 2.485
+      }
+     }
+    ]
+   },
+   "aruco": {
+    "sightings": 1678,
+    "visible": 30,
+    "read": 30,
+    "read_recall": 1.0,
+    "hidden": 0,
+    "hidden_read": [],
+    "counted": 101,
+    "matched": 30,
+    "recall": 1.0,
+    "precision": 0.297,
+    "counted_in_racks": 41,
+    "precision_in_racks": 0.7317,
+    "other_racks": 60,
+    "position_error_m": {
+     "mean": 0.0526,
+     "max": 0.0808
+    },
+    "missed": [],
+    "extra": [
+     {
+      "value": "77",
+      "centre": [
+       3.354,
+       7.133,
+       2.275
+      ],
+      "rack": "F",
+      "sightings": 2,
+      "distance_m": {
+       "mean": 7.89,
+       "max": 7.991
+      }
+     },
+     {
+      "value": "45",
+      "centre": [
+       3.001,
+       1.324,
+       0.042
+      ],
+      "rack": "D",
+      "sightings": 4,
+      "distance_m": {
+       "mean": 3.3098,
+       "max": 3.605
+      }
+     },
+     {
+      "value": "45",
+      "centre": [
+       2.701,
+       1.953,
+       0.023
+      ],
+      "rack": "D",
+      "sightings": 5,
+      "distance_m": {
+       "mean": 7.088,
+       "max": 7.16
+      }
+     },
+     {
+      "value": "46",
+      "centre": [
+       2.766,
+       1.186,
+       1.107
+      ],
+      "rack": "D",
+      "sightings": 9,
+      "distance_m": {
+       "mean": 4.3156,
+       "max": 6.957
+      }
+     },
+     {
+      "value": "46",
+      "centre": [
+       3.094,
+       1.498,
+       1.108
+      ],
+      "rack": "D",
+      "sightings": 10,
+      "distance_m": {
+       "mean": 5.0152,
+       "max": 7.34
+      }
+     },
+     {
+      "value": "46",
+      "centre": [
+       3.155,
+       2.17,
+       1.063
+      ],
+      "rack": "D",
+      "sightings": 17,
+      "distance_m": {
+       "mean": 7.7106,
+       "max": 8.02
+      }
+     },
+     {
+      "value": "46",
+      "centre": [
+       2.761,
+       1.746,
+       1.193
+      ],
+      "rack": "D",
+      "sightings": 2,
+      "distance_m": {
+       "mean": 6.911,
+       "max": 6.928
+      }
+     },
+     {
+      "value": "46",
+      "centre": [
+       2.666,
+       2.049,
+       1.239
+      ],
+      "rack": "D",
+      "sightings": 6,
+      "distance_m": {
+       "mean": 7.2515,
+       "max": 7.417
+      }
+     },
+     {
+      "value": "47",
+      "centre": [
+       2.902,
+       1.364,
+       2.319
+      ],
+      "rack": "D",
+      "sightings": 4,
+      "distance_m": {
+       "mean": 5.03,
+       "max": 6.883
+      }
+     },
+     {
+      "value": "47",
+      "centre": [
+       3.011,
+       1.789,
+       2.344
+      ],
+      "rack": "D",
+      "sightings": 8,
+      "distance_m": {
+       "mean": 7.2434,
+       "max": 7.642
+      }
+     },
+     {
+      "value": "47",
+      "centre": [
+       3.147,
+       2.21,
+       2.459
+      ],
+      "rack": "D",
+      "sightings": 3,
+      "distance_m": {
+       "mean": 7.7827,
+       "max": 7.83
+      }
+     },
+     {
+      "value": "30",
+      "centre": [
+       2.856,
+       -1.233,
+       0.044
+      ],
+      "rack": "C",
+      "sightings": 3,
+      "distance_m": {
+       "mean": 2.891,
+       "max": 3.018
+      }
+     },
+     {
+      "value": "32",
+      "centre": [
+       2.954,
+       -1.303,
+       2.346
+      ],
+      "rack": "C",
+      "sightings": 7,
+      "distance_m": {
+       "mean": 3.0041,
+       "max": 3.287
+      }
+     },
+     {
+      "value": "31",
+      "centre": [
+       2.852,
+       -1.262,
+       1.139
+      ],
+      "rack": "C",
+      "sightings": 2,
+      "distance_m": {
+       "mean": 2.9025,
+       "max": 3.067
+      }
+     },
+     {
+      "value": "31",
+      "centre": [
+       3.241,
+       -1.363,
+       1.23
+      ],
+      "rack": "C",
+      "sightings": 1,
+      "distance_m": {
+       "mean": 3.309,
+       "max": 3.309
+      }
+     },
+     {
+      "value": "5",
+      "centre": [
+       5.143,
+       -5.879,
+       2.342
+      ],
+      "rack": "A",
+      "sightings": 1,
+      "distance_m": {
+       "mean": 5.853,
+       "max": 5.853
+      }
+     },
+     {
+      "value": "2",
+      "centre": [
+       3.311,
+       -6.401,
+       2.299
+      ],
+      "rack": "A",
+      "sightings": 6,
+      "distance_m": {
+       "mean": 3.791,
+       "max": 3.926
+      }
+     },
+     {
+      "value": "0",
+      "centre": [
+       3.289,
+       -6.338,
+       0.002
+      ],
+      "rack": "A",
+      "sightings": 1,
+      "distance_m": {
+       "mean": 3.682,
+       "max": 3.682
+      }
+     },
+     {
+      "value": "16",
+      "centre": [
+       2.638,
+       -3.731,
+       1.16
+      ],
+      "rack": "B",
+      "sightings": 2,
+      "distance_m": {
+       "mean": 2.8195,
+       "max": 2.844
+      }
+     },
+     {
+      "value": "48",
+      "centre": [
+       6.299,
+       2.726,
+       -0.03
+      ],
+      "rack": "E",
+      "sightings": 3,
+      "distance_m": {
+       "mean": 8.943,
+       "max": 9.066
+      }
+     },
+     {
+      "value": "48",
+      "centre": [
+       5.359,
+       2.689,
+       -0.001
+      ],
+      "rack": "E",
+      "sightings": 1,
+      "distance_m": {
+       "mean": 7.66,
+       "max": 7.66
+      }
+     },
+     {
+      "value": "48",
+      "centre": [
+       5.346,
+       2.195,
+       0.022
+      ],
+      "rack": "D",
+      "sightings": 22,
+      "distance_m": {
+       "mean": 7.2565,
+       "max": 7.512
+      }
+     },
+     {
+      "value": "48",
+      "centre": [
+       4.999,
+       3.138,
+       -0.01
+      ],
+      "rack": "E",
+      "sightings": 1,
+      "distance_m": {
+       "mean": 8.361,
+       "max": 8.361
+      }
+     },
+     {
+      "value": "49",
+      "centre": [
+       5.496,
+       1.562,
+       1.172
+      ],
+      "rack": "D",
+      "sightings": 14,
+      "distance_m": {
+       "mean": 6.7322,
+       "max": 7.712
+      }
+     },
+     {
+      "value": "49",
+      "centre": [
+       6.006,
+       2.142,
+       1.222
+      ],
+      "rack": "D",
+      "sightings": 1,
+      "distance_m": {
+       "mean": 8.279,
+       "max": 8.279
+      }
+     },
+     {
+      "value": "49",
+      "centre": [
+       5.542,
+       1.244,
+       1.132
+      ],
+      "rack": "D",
+      "sightings": 2,
+      "distance_m": {
+       "mean": 6.4005,
+       "max": 6.426
+      }
+     },
+     {
+      "value": "49",
+      "centre": [
+       5.352,
+       1.868,
+       1.22
+      ],
+      "rack": "D",
+      "sightings": 1,
+      "distance_m": {
+       "mean": 7.156,
+       "max": 7.156
+      }
+     },
+     {
+      "value": "50",
+      "centre": [
+       5.453,
+       1.961,
+       2.31
+      ],
+      "rack": "D",
+      "sightings": 22,
+      "distance_m": {
+       "mean": 7.0141,
+       "max": 7.505
+      }
+     },
+     {
+      "value": "50",
+      "centre": [
+       5.384,
+       2.349,
+       2.294
+      ],
+      "rack": "D",
+      "sightings": 3,
+      "distance_m": {
+       "mean": 7.4043,
+       "max": 7.517
+      }
+     },
+     {
+      "value": "50",
+      "centre": [
+       5.104,
+       2.227,
+       2.312
+      ],
+      "rack": "D",
+      "sightings": 5,
+      "distance_m": {
+       "mean": 7.9168,
+       "max": 8.073
+      }
+     },
+     {
+      "value": "50",
+      "centre": [
+       5.425,
+       1.526,
+       2.343
+      ],
+      "rack": "D",
+      "sightings": 7,
+      "distance_m": {
+       "mean": 7.5293,
+       "max": 7.834
+      }
+     },
+     {
+      "value": "53",
+      "centre": [
+       8.43,
+       2.175,
+       2.36
+      ],
+      "rack": "D",
+      "sightings": 4,
+      "distance_m": {
+       "mean": 7.377,
+       "max": 7.917
+      }
+     },
+     {
+      "value": "53",
+      "centre": [
+       8.386,
+       1.776,
+       2.298
+      ],
+      "rack": "D",
+      "sightings": 14,
+      "distance_m": {
+       "mean": 7.1003,
+       "max": 7.439
+      }
+     },
+     {
+      "value": "53",
+      "centre": [
+       8.004,
+       2.08,
+       2.385
+      ],
+      "rack": "D",
+      "sightings": 17,
+      "distance_m": {
+       "mean": 7.5408,
+       "max": 8.211
+      }
+     },
+     {
+      "value": "36",
+      "centre": [
+       8.228,
+       -0.941,
+       -0.01
+      ],
+      "rack": null,
+      "sightings": 63,
+      "distance_m": {
+       "mean": 4.4333,
+       "max": 4.749
+      }
+     },
+     {
+      "value": "33",
+      "centre": [
+       5.34,
+       -0.745,
+       -0.048
+      ],
+      "rack": null,
+      "sightings": 41,
+      "distance_m": {
+       "mean": 4.6881,
+       "max": 4.981
+      }
+     },
+     {
+      "value": "56",
+      "centre": [
+       11.158,
+       1.92,
+       2.353
+      ],
+      "rack": "D",
+      "sightings": 2,
+      "distance_m": {
+       "mean": 7.4845,
+       "max": 7.844
+      }
+     },
+     {
+      "value": "56",
+      "centre": [
+       11.16,
+       2.257,
+       2.456
+      ],
+      "rack": "D",
+      "sightings": 1,
+      "distance_m": {
+       "mean": 7.402,
+       "max": 7.402
+      }
+     },
+     {
+      "value": "56",
+      "centre": [
+       10.768,
+       1.813,
+       2.324
+      ],
+      "rack": "D",
+      "sightings": 3,
+      "distance_m": {
+       "mean": 7.5343,
+       "max": 7.911
+      }
+     },
+     {
+      "value": "56",
+      "centre": [
+       11.078,
+       1.187,
+       2.354
+      ],
+      "rack": "D",
+      "sightings": 1,
+      "distance_m": {
+       "mean": 7.045,
+       "max": 7.045
+      }
+     },
+     {
+      "value": "56",
+      "centre": [
+       10.484,
+       2.126,
+       2.316
+      ],
+      "rack": "D",
+      "sightings": 1,
+      "distance_m": {
+       "mean": 8.33,
+       "max": 8.33
+      }
+     },
+     {
+      "value": "52",
+      "centre": [
+       8.329,
+       2.324,
+       1.17
+      ],
+      "rack": "D",
+      "sightings": 4,
+      "distance_m": {
+       "mean": 7.3195,
+       "max": 7.388
+      }
+     },
+     {
+      "value": "52",
+      "centre": [
+       8.041,
+       2.113,
+       1.242
+      ],
+      "rack": "D",
+      "sightings": 18,
+      "distance_m": {
+       "mean": 7.4045,
+       "max": 8.162
+      }
+     },
+     {
+      "value": "52",
+      "centre": [
+       8.069,
+       1.763,
+       1.149
+      ],
+      "rack": "D",
+      "sightings": 3,
+      "distance_m": {
+       "mean": 7.3477,
+       "max": 7.805
+      }
+     },
+     {
+      "value": "52",
+      "centre": [
+       7.708,
+       2.585,
+       1.205
+      ],
+      "rack": "E",
+      "sightings": 2,
+      "distance_m": {
+       "mean": 8.249,
+       "max": 8.317
+      }
+     },
+     {
+      "value": "52",
+      "centre": [
+       8.852,
+       0.33,
+       1.191
+      ],
+      "rack": null,
+      "sightings": 1,
+      "distance_m": {
+       "mean": 6.094,
+       "max": 6.094
+      }
+     },
+     {
+      "value": "51",
+      "centre": [
+       8.093,
+       1.826,
+       0.043
+      ],
+      "rack": "D",
+      "sightings": 12,
+      "distance_m": {
+       "mean": 7.1163,
+       "max": 7.592
+      }
+     },
+     {
+      "value": "55",
+      "centre": [
+       11.172,
+       2.102,
+       1.187
+      ],
+      "rack": "D",
+      "sightings": 20,
+      "distance_m": {
+       "mean": 7.3832,
+       "max": 7.871
+      }
+     },
+     {
+      "value": "55",
+      "centre": [
+       10.751,
+       2.08,
+       1.232
+      ],
+      "rack": "D",
+      "sightings": 17,
+      "distance_m": {
+       "mean": 7.4898,
+       "max": 8.21
+      }
+     },
+     {
+      "value": "55",
+      "centre": [
+       10.45,
+       2.26,
+       1.282
+      ],
+      "rack": "D",
+      "sightings": 6,
+      "distance_m": {
+       "mean": 8.385,
+       "max": 8.65
+      }
+     },
+     {
+      "value": "54",
+      "centre": [
+       11.089,
+       1.972,
+       0.01
+      ],
+      "rack": "D",
+      "sightings": 13,
+      "distance_m": {
+       "mean": 7.2074,
+       "max": 7.7
+      }
+     },
+     {
+      "value": "54",
+      "centre": [
+       10.718,
+       2.056,
+       0.028
+      ],
+      "rack": "D",
+      "sightings": 4,
+      "distance_m": {
+       "mean": 7.4425,
+       "max": 7.582
+      }
+     },
+     {
+      "value": "54",
+      "centre": [
+       10.398,
+       2.616,
+       0.015
+      ],
+      "rack": "E",
+      "sightings": 1,
+      "distance_m": {
+       "mean": 8.334,
+       "max": 8.334
+      }
+     },
+     {
+      "value": "57",
+      "centre": [
+       14.178,
+       2.342,
+       -0.016
+      ],
+      "rack": "D",
+      "sightings": 2,
+      "distance_m": {
+       "mean": 8.135,
+       "max": 8.277
+      }
+     },
+     {
+      "value": "57",
+      "centre": [
+       13.761,
+       2.148,
+       0.008
+      ],
+      "rack": "D",
+      "sightings": 4,
+      "distance_m": {
+       "mean": 7.198,
+       "max": 7.283
+      }
+     },
+     {
+      "value": "57",
+      "centre": [
+       13.407,
+       2.34,
+       0.01
+      ],
+      "rack": "D",
+      "sightings": 2,
+      "distance_m": {
+       "mean": 7.467,
+       "max": 7.528
+      }
+     },
+     {
+      "value": "57",
+      "centre": [
+       13.4,
+       2.063,
+       -0.112
+      ],
+      "rack": "D",
+      "sightings": 4,
+      "distance_m": {
+       "mean": 7.5113,
+       "max": 7.83
+      }
+     },
+     {
+      "value": "59",
+      "centre": [
+       13.913,
+       1.994,
+       2.355
+      ],
+      "rack": "D",
+      "sightings": 4,
+      "distance_m": {
+       "mean": 7.3483,
+       "max": 7.748
+      }
+     },
+     {
+      "value": "59",
+      "centre": [
+       13.894,
+       2.381,
+       2.269
+      ],
+      "rack": null,
+      "sightings": 1,
+      "distance_m": {
+       "mean": 7.438,
+       "max": 7.438
+      }
+     },
+     {
+      "value": "59",
+      "centre": [
+       13.536,
+       2.066,
+       2.445
+      ],
+      "rack": "D",
+      "sightings": 2,
+      "distance_m": {
+       "mean": 7.2075,
+       "max": 7.268
+      }
+     },
+     {
+      "value": "59",
+      "centre": [
+       13.371,
+       2.5,
+       2.367
+      ],
+      "rack": null,
+      "sightings": 13,
+      "distance_m": {
+       "mean": 7.706,
+       "max": 7.99
+      }
+     },
+     {
+      "value": "59",
+      "centre": [
+       13.203,
+       2.745,
+       2.312
+      ],
+      "rack": "E",
+      "sightings": 7,
+      "distance_m": {
+       "mean": 8.1044,
+       "max": 8.31
+      }
+     },
+     {
+      "value": "59",
+      "centre": [
+       13.039,
+       2.829,
+       2.775
+      ],
+      "rack": "E",
+      "sightings": 4,
+      "distance_m": {
+       "mean": 8.6725,
+       "max": 8.828
+      }
+     },
+     {
+      "value": "58",
+      "centre": [
+       14.403,
+       3.114,
+       1.346
+      ],
+      "rack": "E",
+      "sightings": 1,
+      "distance_m": {
+       "mean": 8.755,
+       "max": 8.755
+      }
+     },
+     {
+      "value": "58",
+      "centre": [
+       14.264,
+       2.775,
+       1.038
+      ],
+      "rack": "E",
+      "sightings": 1,
+      "distance_m": {
+       "mean": 8.336,
+       "max": 8.336
+      }
+     },
+     {
+      "value": "58",
+      "centre": [
+       13.744,
+       2.634,
+       1.301
+      ],
+      "rack": "E",
+      "sightings": 4,
+      "distance_m": {
+       "mean": 7.6753,
+       "max": 7.873
+      }
+     },
+     {
+      "value": "58",
+      "centre": [
+       13.316,
+       2.778,
+       1.063
+      ],
+      "rack": "E",
+      "sightings": 1,
+      "distance_m": {
+       "mean": 7.909,
+       "max": 7.909
+      }
+     },
+     {
+      "value": "58",
+      "centre": [
+       13.292,
+       2.486,
+       1.297
+      ],
+      "rack": null,
+      "sightings": 1,
+      "distance_m": {
+       "mean": 7.793,
+       "max": 7.793
+      }
+     },
+     {
+      "value": "42",
+      "centre": [
+       13.716,
+       -1.01,
+       0.004
+      ],
+      "rack": "C",
+      "sightings": 176,
+      "distance_m": {
+       "mean": 4.2216,
+       "max": 4.955
+      }
+     },
+     {
+      "value": "72",
+      "centre": [
+       12.711,
+       6.495,
+       -0.758
+      ],
+      "rack": "F",
+      "sightings": 1,
+      "distance_m": {
+       "mean": 12.419,
+       "max": 12.419
+      }
+     },
+     {
+      "value": "60",
+      "centre": [
+       3.481,
+       5.36,
+       -0.034
+      ],
+      "rack": null,
+      "sightings": 1,
+      "distance_m": {
+       "mean": 10.927,
+       "max": 10.927
+      }
+     }
+    ]
+   },
+   "association": {
+    "by_volume": {
+     "right": 37,
+     "of": 37,
+     "accuracy": 1.0
+    },
+    "by_nearest_marker": {
+     "right": 23,
+     "of": 37,
+     "accuracy": 0.6216
+    },
+    "wrong": [
+     {
+      "pallet": "P0024",
+      "truth": "B01-02",
+      "method": "by_nearest_marker",
+      "got": "B01-03"
+     },
+     {
+      "pallet": "P0025",
+      "truth": "B01-02",
+      "method": "by_nearest_marker",
+      "got": "B01-03"
+     },
+     {
+      "pallet": "P0029",
+      "truth": "B02-02",
+      "method": "by_nearest_marker",
+      "got": "B02-03"
+     },
+     {
+      "pallet": "P0038",
+      "truth": "B05-02",
+      "method": "by_nearest_marker",
+      "got": "B05-03"
+     },
+     {
+      "pallet": "P0030",
+      "truth": "B02-02",
+      "method": "by_nearest_marker",
+      "got": "B02-03"
+     },
+     {
+      "pallet": "P0037",
+      "truth": "B05-02",
+      "method": "by_nearest_marker",
+      "got": "B05-03"
+     },
+     {
+      "pallet": "P0031",
+      "truth": "B02-02",
+      "method": "by_nearest_marker",
+      "got": "B02-03"
+     },
+     {
+      "pallet": "P0035",
+      "truth": "B03-02",
+      "method": "by_nearest_marker",
+      "got": "B03-03"
+     },
+     {
+      "pallet": "P0034",
+      "truth": "B03-02",
+      "method": "by_nearest_marker",
+      "got": "B03-03"
+     },
+     {
+      "pallet": "P0010",
+      "truth": "A04-02",
+      "method": "by_nearest_marker",
+      "got": "A04-03"
+     },
+     {
+      "pallet": "P0017",
+      "truth": "A05-02",
+      "method": "by_nearest_marker",
+      "got": "A05-03"
+     },
+     {
+      "pallet": "P0018",
+      "truth": "A05-02",
+      "method": "by_nearest_marker",
+      "got": "A05-03"
+     },
+     {
+      "pallet": "P0011",
+      "truth": "A04-02",
+      "method": "by_nearest_marker",
+      "got": "A04-03"
+     },
+     {
+      "pallet": "P0019",
+      "truth": "A05-02",
+      "method": "by_nearest_marker",
+      "got": "A05-03"
+     }
+    ]
+   }
+  },
+  "pass2": {
+   "sightings": 2741,
+   "unplaced": 0,
+   "qr": {
+    "sightings": 1236,
+    "visible": 37,
+    "read": 37,
+    "read_recall": 1.0,
+    "hidden": 1,
+    "hidden_read": [],
+    "counted": 37,
+    "matched": 37,
+    "recall": 1.0,
+    "precision": 1.0,
+    "counted_in_racks": 37,
+    "precision_in_racks": 1.0,
+    "other_racks": 0,
+    "position_error_m": {
+     "mean": 0.0615,
+     "max": 0.1007
+    },
+    "missed": [],
+    "extra": []
+   },
+   "aruco": {
+    "sightings": 1505,
+    "visible": 30,
+    "read": 30,
+    "read_recall": 1.0,
+    "hidden": 0,
+    "hidden_read": [],
+    "counted": 87,
+    "matched": 30,
+    "recall": 1.0,
+    "precision": 0.3448,
+    "counted_in_racks": 39,
+    "precision_in_racks": 0.7692,
+    "other_racks": 48,
+    "position_error_m": {
+     "mean": 0.0605,
+     "max": 0.0901
+    },
+    "missed": [],
+    "extra": [
+     {
+      "value": "46",
+      "centre": [
+       3.191,
+       2.142,
+       1.039
+      ],
+      "rack": "D",
+      "sightings": 13,
+      "distance_m": {
+       "mean": 7.7492,
+       "max": 8.156
+      }
+     },
+     {
+      "value": "46",
+      "centre": [
+       2.897,
+       1.144,
+       1.159
+      ],
+      "rack": "D",
+      "sightings": 3,
+      "distance_m": {
+       "mean": 6.7423,
+       "max": 6.856
+      }
+     },
+     {
+      "value": "46",
+      "centre": [
+       2.949,
+       1.454,
+       1.1
+      ],
+      "rack": "D",
+      "sightings": 5,
+      "distance_m": {
+       "mean": 6.9878,
+       "max": 7.197
+      }
+     },
+     {
+      "value": "46",
+      "centre": [
+       2.798,
+       2.187,
+       1.247
+      ],
+      "rack": "D",
+      "sightings": 1,
+      "distance_m": {
+       "mean": 7.342,
+       "max": 7.342
+      }
+     },
+     {
+      "value": "46",
+      "centre": [
+       2.828,
+       1.868,
+       1.209
+      ],
+      "rack": "D",
+      "sightings": 6,
+      "distance_m": {
+       "mean": 7.03,
+       "max": 7.127
+      }
+     },
+     {
+      "value": "47",
+      "centre": [
+       3.219,
+       2.433,
+       2.476
+      ],
+      "rack": null,
+      "sightings": 1,
+      "distance_m": {
+       "mean": 8.016,
+       "max": 8.016
+      }
+     },
+     {
+      "value": "47",
+      "centre": [
+       2.926,
+       1.463,
+       2.315
+      ],
+      "rack": "D",
+      "sightings": 1,
+      "distance_m": {
+       "mean": 6.599,
+       "max": 6.599
+      }
+     },
+     {
+      "value": "48",
+      "centre": [
+       6.392,
+       2.85,
+       -0.033
+      ],
+      "rack": "E",
+      "sightings": 2,
+      "distance_m": {
+       "mean": 9.061,
+       "max": 9.112
+      }
+     },
+     {
+      "value": "48",
+      "centre": [
+       6.206,
+       2.497,
+       -0.02
+      ],
+      "rack": null,
+      "sightings": 3,
+      "distance_m": {
+       "mean": 8.613,
+       "max": 8.728
+      }
+     },
+     {
+      "value": "48",
+      "centre": [
+       5.38,
+       2.23,
+       0.02
+      ],
+      "rack": "D",
+      "sightings": 20,
+      "distance_m": {
+       "mean": 7.2528,
+       "max": 7.488
+      }
+     },
+     {
+      "value": "49",
+      "centre": [
+       5.847,
+       1.726,
+       1.171
+      ],
+      "rack": "D",
+      "sightings": 4,
+      "distance_m": {
+       "mean": 7.8342,
+       "max": 7.935
+      }
+     },
+     {
+      "value": "49",
+      "centre": [
+       5.534,
+       1.489,
+       1.166
+      ],
+      "rack": "D",
+      "sightings": 20,
+      "distance_m": {
+       "mean": 6.5463,
+       "max": 6.833
+      }
+     },
+     {
+      "value": "45",
+      "centre": [
+       2.779,
+       2.217,
+       0.009
+      ],
+      "rack": "D",
+      "sightings": 1,
+      "distance_m": {
+       "mean": 7.32,
+       "max": 7.32
+      }
+     },
+     {
+      "value": "45",
+      "centre": [
+       2.809,
+       1.823,
+       0.032
+      ],
+      "rack": "D",
+      "sightings": 3,
+      "distance_m": {
+       "mean": 6.9477,
+       "max": 6.998
+      }
+     },
+     {
+      "value": "50",
+      "centre": [
+       5.571,
+       1.761,
+       2.314
+      ],
+      "rack": "D",
+      "sightings": 13,
+      "distance_m": {
+       "mean": 6.7109,
+       "max": 6.777
+      }
+     },
+     {
+      "value": "50",
+      "centre": [
+       5.428,
+       2.096,
+       2.306
+      ],
+      "rack": "D",
+      "sightings": 14,
+      "distance_m": {
+       "mean": 7.2316,
+       "max": 7.819
+      }
+     },
+     {
+      "value": "50",
+      "centre": [
+       5.04,
+       2.514,
+       2.299
+      ],
+      "rack": null,
+      "sightings": 1,
+      "distance_m": {
+       "mean": 8.118,
+       "max": 8.118
+      }
+     },
+     {
+      "value": "50",
+      "centre": [
+       5.479,
+       1.462,
+       2.346
+      ],
+      "rack": "D",
+      "sightings": 2,
+      "distance_m": {
+       "mean": 7.3705,
+       "max": 7.45
+      }
+     },
+     {
+      "value": "36",
+      "centre": [
+       8.243,
+       -0.956,
+       -0.01
+      ],
+      "rack": "C",
+      "sightings": 64,
+      "distance_m": {
+       "mean": 4.3825,
+       "max": 4.692
+      }
+     },
+     {
+      "value": "33",
+      "centre": [
+       5.378,
+       -0.764,
+       -0.05
+      ],
+      "rack": null,
+      "sightings": 40,
+      "distance_m": {
+       "mean": 4.6271,
+       "max": 4.932
+      }
+     },
+     {
+      "value": "53",
+      "centre": [
+       8.306,
+       1.421,
+       2.317
+      ],
+      "rack": "D",
+      "sightings": 1,
+      "distance_m": {
+       "mean": 6.505,
+       "max": 6.505
+      }
+     },
+     {
+      "value": "53",
+      "centre": [
+       8.354,
+       1.897,
+       2.3
+      ],
+      "rack": "D",
+      "sightings": 5,
+      "distance_m": {
+       "mean": 6.943,
+       "max": 7.07
+      }
+     },
+     {
+      "value": "53",
+      "centre": [
+       8.406,
+       2.267,
+       2.407
+      ],
+      "rack": "D",
+      "sightings": 6,
+      "distance_m": {
+       "mean": 7.2745,
+       "max": 7.387
+      }
+     },
+     {
+      "value": "53",
+      "centre": [
+       7.992,
+       2.053,
+       2.405
+      ],
+      "rack": "D",
+      "sightings": 21,
+      "distance_m": {
+       "mean": 7.5935,
+       "max": 8.221
+      }
+     },
+     {
+      "value": "53",
+      "centre": [
+       7.751,
+       2.245,
+       2.494
+      ],
+      "rack": "D",
+      "sightings": 2,
+      "distance_m": {
+       "mean": 8.4365,
+       "max": 8.471
+      }
+     },
+     {
+      "value": "56",
+      "centre": [
+       11.189,
+       1.878,
+       2.329
+      ],
+      "rack": "D",
+      "sightings": 3,
+      "distance_m": {
+       "mean": 7.4993,
+       "max": 7.781
+      }
+     },
+     {
+      "value": "51",
+      "centre": [
+       8.209,
+       1.703,
+       0.041
+      ],
+      "rack": "D",
+      "sightings": 6,
+      "distance_m": {
+       "mean": 6.7075,
+       "max": 6.981
+      }
+     },
+     {
+      "value": "51",
+      "centre": [
+       7.909,
+       2.041,
+       0.041
+      ],
+      "rack": "D",
+      "sightings": 3,
+      "distance_m": {
+       "mean": 7.775,
+       "max": 8.205
+      }
+     },
+     {
+      "value": "52",
+      "centre": [
+       8.041,
+       2.096,
+       1.21
+      ],
+      "rack": "D",
+      "sightings": 20,
+      "distance_m": {
+       "mean": 7.4885,
+       "max": 8.162
+      }
+     },
+     {
+      "value": "52",
+      "centre": [
+       7.88,
+       2.427,
+       1.247
+      ],
+      "rack": null,
+      "sightings": 12,
+      "distance_m": {
+       "mean": 7.8587,
+       "max": 8.292
+      }
+     },
+     {
+      "value": "52",
+      "centre": [
+       8.093,
+       1.704,
+       1.181
+      ],
+      "rack": "D",
+      "sightings": 6,
+      "distance_m": {
+       "mean": 7.5657,
+       "max": 7.747
+      }
+     },
+     {
+      "value": "52",
+      "centre": [
+       8.841,
+       0.414,
+       1.188
+      ],
+      "rack": null,
+      "sightings": 2,
+      "distance_m": {
+       "mean": 6.1665,
+       "max": 6.189
+      }
+     },
+     {
+      "value": "52",
+      "centre": [
+       8.671,
+       0.7,
+       1.175
+      ],
+      "rack": null,
+      "sightings": 1,
+      "distance_m": {
+       "mean": 6.499,
+       "max": 6.499
+      }
+     },
+     {
+      "value": "52",
+      "centre": [
+       8.417,
+       1.135,
+       1.132
+      ],
+      "rack": "D",
+      "sightings": 1,
+      "distance_m": {
+       "mean": 7.112,
+       "max": 7.112
+      }
+     },
+     {
+      "value": "54",
+      "centre": [
+       11.397,
+       2.267,
+       -0.012
+      ],
+      "rack": "D",
+      "sightings": 1,
+      "distance_m": {
+       "mean": 7.847,
+       "max": 7.847
+      }
+     },
+     {
+      "value": "54",
+      "centre": [
+       10.935,
+       1.898,
+       0.023
+      ],
+      "rack": "D",
+      "sightings": 10,
+      "distance_m": {
+       "mean": 7.0027,
+       "max": 7.206
+      }
+     },
+     {
+      "value": "54",
+      "centre": [
+       11.017,
+       1.29,
+       0.057
+      ],
+      "rack": "D",
+      "sightings": 1,
+      "distance_m": {
+       "mean": 6.502,
+       "max": 6.502
+      }
+     },
+     {
+      "value": "54",
+      "centre": [
+       10.56,
+       2.05,
+       0.037
+      ],
+      "rack": "D",
+      "sightings": 1,
+      "distance_m": {
+       "mean": 8.001,
+       "max": 8.001
+      }
+     },
+     {
+      "value": "55",
+      "centre": [
+       11.196,
+       2.092,
+       1.16
+      ],
+      "rack": "D",
+      "sightings": 11,
+      "distance_m": {
+       "mean": 7.347,
+       "max": 7.69
+      }
+     },
+     {
+      "value": "55",
+      "centre": [
+       10.798,
+       2.198,
+       1.234
+      ],
+      "rack": "D",
+      "sightings": 7,
+      "distance_m": {
+       "mean": 7.3629,
+       "max": 7.58
+      }
+     },
+     {
+      "value": "55",
+      "centre": [
+       10.863,
+       1.81,
+       1.212
+      ],
+      "rack": "D",
+      "sightings": 1,
+      "distance_m": {
+       "mean": 7.098,
+       "max": 7.098
+      }
+     },
+     {
+      "value": "59",
+      "centre": [
+       13.895,
+       1.845,
+       2.285
+      ],
+      "rack": "D",
+      "sightings": 2,
+      "distance_m": {
+       "mean": 7.3645,
+       "max": 7.737
+      }
+     },
+     {
+      "value": "59",
+      "centre": [
+       13.545,
+       1.14,
+       2.315
+      ],
+      "rack": "D",
+      "sightings": 2,
+      "distance_m": {
+       "mean": 6.966,
+       "max": 7.087
+      }
+     },
+     {
+      "value": "59",
+      "centre": [
+       14.009,
+       2.17,
+       2.349
+      ],
+      "rack": "D",
+      "sightings": 2,
+      "distance_m": {
+       "mean": 7.598,
+       "max": 7.86
+      }
+     },
+     {
+      "value": "59",
+      "centre": [
+       13.398,
+       2.709,
+       2.542
+      ],
+      "rack": "E",
+      "sightings": 2,
+      "distance_m": {
+       "mean": 7.8405,
+       "max": 7.87
+      }
+     },
+     {
+      "value": "59",
+      "centre": [
+       13.542,
+       2.153,
+       2.297
+      ],
+      "rack": "D",
+      "sightings": 1,
+      "distance_m": {
+       "mean": 7.162,
+       "max": 7.162
+      }
+     },
+     {
+      "value": "59",
+      "centre": [
+       13.016,
+       2.851,
+       2.852
+      ],
+      "rack": "E",
+      "sightings": 1,
+      "distance_m": {
+       "mean": 8.768,
+       "max": 8.768
+      }
+     },
+     {
+      "value": "59",
+      "centre": [
+       13.08,
+       2.665,
+       2.412
+      ],
+      "rack": "E",
+      "sightings": 4,
+      "distance_m": {
+       "mean": 8.2585,
+       "max": 8.304
+      }
+     },
+     {
+      "value": "58",
+      "centre": [
+       14.542,
+       3.175,
+       1.349
+      ],
+      "rack": "E",
+      "sightings": 1,
+      "distance_m": {
+       "mean": 8.983,
+       "max": 8.983
+      }
+     },
+     {
+      "value": "58",
+      "centre": [
+       13.641,
+       2.389,
+       1.275
+      ],
+      "rack": null,
+      "sightings": 1,
+      "distance_m": {
+       "mean": 7.36,
+       "max": 7.36
+      }
+     },
+     {
+      "value": "42",
+      "centre": [
+       13.732,
+       -1.026,
+       0.005
+      ],
+      "rack": "C",
+      "sightings": 180,
+      "distance_m": {
+       "mean": 4.1692,
+       "max": 4.969
+      }
+     },
+     {
+      "value": "57",
+      "centre": [
+       13.9,
+       1.953,
+       0.008
+      ],
+      "rack": "D",
+      "sightings": 1,
+      "distance_m": {
+       "mean": 7.18,
+       "max": 7.18
+      }
+     },
+     {
+      "value": "57",
+      "centre": [
+       13.705,
+       1.23,
+       0.051
+      ],
+      "rack": "D",
+      "sightings": 1,
+      "distance_m": {
+       "mean": 6.123,
+       "max": 6.123
+      }
+     },
+     {
+      "value": "57",
+      "centre": [
+       13.59,
+       2.047,
+       0.019
+      ],
+      "rack": "D",
+      "sightings": 1,
+      "distance_m": {
+       "mean": 6.999,
+       "max": 6.999
+      }
+     },
+     {
+      "value": "57",
+      "centre": [
+       13.208,
+       2.745,
+       -0.003
+      ],
+      "rack": "E",
+      "sightings": 1,
+      "distance_m": {
+       "mean": 7.973,
+       "max": 7.973
+      }
+     },
+     {
+      "value": "57",
+      "centre": [
+       13.295,
+       2.438,
+       0.01
+      ],
+      "rack": null,
+      "sightings": 1,
+      "distance_m": {
+       "mean": 7.668,
+       "max": 7.668
+      }
+     },
+     {
+      "value": "57",
+      "centre": [
+       13.292,
+       2.103,
+       -0.116
+      ],
+      "rack": "D",
+      "sightings": 1,
+      "distance_m": {
+       "mean": 7.791,
+       "max": 7.791
+      }
+     }
+    ]
+   },
+   "association": {
+    "by_volume": {
+     "right": 37,
+     "of": 37,
+     "accuracy": 1.0
+    },
+    "by_nearest_marker": {
+     "right": 23,
+     "of": 37,
+     "accuracy": 0.6216
+    },
+    "wrong": [
+     {
+      "pallet": "P0029",
+      "truth": "B02-02",
+      "method": "by_nearest_marker",
+      "got": "B02-03"
+     },
+     {
+      "pallet": "P0025",
+      "truth": "B01-02",
+      "method": "by_nearest_marker",
+      "got": "B01-03"
+     },
+     {
+      "pallet": "P0038",
+      "truth": "B05-02",
+      "method": "by_nearest_marker",
+      "got": "B05-03"
+     },
+     {
+      "pallet": "P0030",
+      "truth": "B02-02",
+      "method": "by_nearest_marker",
+      "got": "B02-03"
+     },
+     {
+      "pallet": "P0024",
+      "truth": "B01-02",
+      "method": "by_nearest_marker",
+      "got": "B01-03"
+     },
+     {
+      "pallet": "P0031",
+      "truth": "B02-02",
+      "method": "by_nearest_marker",
+      "got": "B02-03"
+     },
+     {
+      "pallet": "P0037",
+      "truth": "B05-02",
+      "method": "by_nearest_marker",
+      "got": "B05-03"
+     },
+     {
+      "pallet": "P0035",
+      "truth": "B03-02",
+      "method": "by_nearest_marker",
+      "got": "B03-03"
+     },
+     {
+      "pallet": "P0034",
+      "truth": "B03-02",
+      "method": "by_nearest_marker",
+      "got": "B03-03"
+     },
+     {
+      "pallet": "P0018",
+      "truth": "A05-02",
+      "method": "by_nearest_marker",
+      "got": "A05-03"
+     },
+     {
+      "pallet": "P0019",
+      "truth": "A05-02",
+      "method": "by_nearest_marker",
+      "got": "A05-03"
+     },
+     {
+      "pallet": "P0017",
+      "truth": "A05-02",
+      "method": "by_nearest_marker",
+      "got": "A05-03"
+     },
+     {
+      "pallet": "P0010",
+      "truth": "A04-02",
+      "method": "by_nearest_marker",
+      "got": "A04-03"
+     },
+     {
+      "pallet": "P0011",
+      "truth": "A04-02",
+      "method": "by_nearest_marker",
+      "got": "A04-03"
+     }
+    ]
+   }
+  },
+  "all": {
+   "sightings": 5668,
+   "unplaced": 0,
+   "qr": {
+    "sightings": 2485,
+    "visible": 37,
+    "read": 37,
+    "read_recall": 1.0,
+    "hidden": 1,
+    "hidden_read": [],
+    "counted": 39,
+    "matched": 37,
+    "recall": 1.0,
+    "precision": 0.9487,
+    "counted_in_racks": 37,
+    "precision_in_racks": 1.0,
+    "other_racks": 2,
+    "position_error_m": {
+     "mean": 0.0553,
+     "max": 0.0868
+    },
+    "missed": [],
+    "extra": [
+     {
+      "value": "SKU-0003",
+      "centre": [
+       2.032,
+       1.285,
+       2.942
+      ],
+      "rack": "D",
+      "sightings": 2,
+      "distance_m": {
+       "mean": 2.453,
+       "max": 2.462
+      }
+     },
+     {
+      "value": "SKU-0002",
+      "centre": [
+       2.046,
+       1.303,
+       1.744
+      ],
+      "rack": "D",
+      "sightings": 1,
+      "distance_m": {
+       "mean": 2.485,
+       "max": 2.485
+      }
+     }
+    ]
+   },
+   "aruco": {
+    "sightings": 3183,
+    "visible": 30,
+    "read": 30,
+    "read_recall": 1.0,
+    "hidden": 0,
+    "hidden_read": [],
+    "counted": 114,
+    "matched": 30,
+    "recall": 1.0,
+    "precision": 0.2632,
+    "counted_in_racks": 45,
+    "precision_in_racks": 0.6667,
+    "other_racks": 69,
+    "position_error_m": {
+     "mean": 0.0555,
+     "max": 0.0781
+    },
+    "missed": [],
+    "extra": [
+     {
+      "value": "77",
+      "centre": [
+       3.354,
+       7.133,
+       2.275
+      ],
+      "rack": "F",
+      "sightings": 2,
+      "distance_m": {
+       "mean": 7.89,
+       "max": 7.991
+      }
+     },
+     {
+      "value": "45",
+      "centre": [
+       3.001,
+       1.324,
+       0.042
+      ],
+      "rack": "D",
+      "sightings": 4,
+      "distance_m": {
+       "mean": 3.3098,
+       "max": 3.605
+      }
+     },
+     {
+      "value": "45",
+      "centre": [
+       2.746,
+       1.939,
+       0.024
+      ],
+      "rack": "D",
+      "sightings": 9,
+      "distance_m": {
+       "mean": 7.067,
+       "max": 7.32
+      }
+     },
+     {
+      "value": "46",
+      "centre": [
+       2.799,
+       1.176,
+       1.12
+      ],
+      "rack": "D",
+      "sightings": 12,
+      "distance_m": {
+       "mean": 4.9223,
+       "max": 6.957
+      }
+     },
+     {
+      "value": "46",
+      "centre": [
+       3.046,
+       1.483,
+       1.105
+      ],
+      "rack": "D",
+      "sightings": 15,
+      "distance_m": {
+       "mean": 5.6727,
+       "max": 7.34
+      }
+     },
+     {
+      "value": "46",
+      "centre": [
+       3.171,
+       2.158,
+       1.053
+      ],
+      "rack": "D",
+      "sightings": 30,
+      "distance_m": {
+       "mean": 7.7273,
+       "max": 8.156
+      }
+     },
+     {
+      "value": "46",
+      "centre": [
+       2.752,
+       1.945,
+       1.222
+      ],
+      "rack": "D",
+      "sightings": 15,
+      "distance_m": {
+       "mean": 7.1235,
+       "max": 7.417
+      }
+     },
+     {
+      "value": "47",
+      "centre": [
+       2.906,
+       1.384,
+       2.318
+      ],
+      "rack": "D",
+      "sightings": 5,
+      "distance_m": {
+       "mean": 5.3438,
+       "max": 6.883
+      }
+     },
+     {
+      "value": "47",
+      "centre": [
+       3.011,
+       1.789,
+       2.344
+      ],
+      "rack": "D",
+      "sightings": 8,
+      "distance_m": {
+       "mean": 7.2434,
+       "max": 7.642
+      }
+     },
+     {
+      "value": "47",
+      "centre": [
+       3.165,
+       2.266,
+       2.463
+      ],
+      "rack": "D",
+      "sightings": 4,
+      "distance_m": {
+       "mean": 7.841,
+       "max": 8.016
+      }
+     },
+     {
+      "value": "30",
+      "centre": [
+       2.856,
+       -1.233,
+       0.044
+      ],
+      "rack": "C",
+      "sightings": 3,
+      "distance_m": {
+       "mean": 2.891,
+       "max": 3.018
+      }
+     },
+     {
+      "value": "32",
+      "centre": [
+       2.954,
+       -1.303,
+       2.346
+      ],
+      "rack": "C",
+      "sightings": 7,
+      "distance_m": {
+       "mean": 3.0041,
+       "max": 3.287
+      }
+     },
+     {
+      "value": "31",
+      "centre": [
+       2.852,
+       -1.262,
+       1.139
+      ],
+      "rack": "C",
+      "sightings": 2,
+      "distance_m": {
+       "mean": 2.9025,
+       "max": 3.067
+      }
+     },
+     {
+      "value": "31",
+      "centre": [
+       3.241,
+       -1.363,
+       1.23
+      ],
+      "rack": "C",
+      "sightings": 1,
+      "distance_m": {
+       "mean": 3.309,
+       "max": 3.309
+      }
+     },
+     {
+      "value": "5",
+      "centre": [
+       5.143,
+       -5.879,
+       2.342
+      ],
+      "rack": "A",
+      "sightings": 1,
+      "distance_m": {
+       "mean": 5.853,
+       "max": 5.853
+      }
+     },
+     {
+      "value": "2",
+      "centre": [
+       3.311,
+       -6.401,
+       2.299
+      ],
+      "rack": "A",
+      "sightings": 6,
+      "distance_m": {
+       "mean": 3.791,
+       "max": 3.926
+      }
+     },
+     {
+      "value": "0",
+      "centre": [
+       3.289,
+       -6.338,
+       0.002
+      ],
+      "rack": "A",
+      "sightings": 1,
+      "distance_m": {
+       "mean": 3.682,
+       "max": 3.682
+      }
+     },
+     {
+      "value": "16",
+      "centre": [
+       2.638,
+       -3.731,
+       1.16
+      ],
+      "rack": "B",
+      "sightings": 2,
+      "distance_m": {
+       "mean": 2.8195,
+       "max": 2.844
+      }
+     },
+     {
+      "value": "48",
+      "centre": [
+       6.311,
+       2.719,
+       -0.029
+      ],
+      "rack": "E",
+      "sightings": 7,
+      "distance_m": {
+       "mean": 8.911,
+       "max": 9.112
+      }
+     },
+     {
+      "value": "48",
+      "centre": [
+       5.359,
+       2.689,
+       -0.001
+      ],
+      "rack": "E",
+      "sightings": 1,
+      "distance_m": {
+       "mean": 7.66,
+       "max": 7.66
+      }
+     },
+     {
+      "value": "48",
+      "centre": [
+       5.362,
+       2.212,
+       0.021
+      ],
+      "rack": "D",
+      "sightings": 42,
+      "distance_m": {
+       "mean": 7.2548,
+       "max": 7.512
+      }
+     },
+     {
+      "value": "48",
+      "centre": [
+       4.999,
+       3.138,
+       -0.01
+      ],
+      "rack": "E",
+      "sightings": 1,
+      "distance_m": {
+       "mean": 8.361,
+       "max": 8.361
+      }
+     },
+     {
+      "value": "48",
+      "centre": [
+       6.125,
+       2.337,
+       -0.015
+      ],
+      "rack": "D",
+      "sightings": 1,
+      "distance_m": {
+       "mean": 8.413,
+       "max": 8.413
+      }
+     },
+     {
+      "value": "49",
+      "centre": [
+       5.526,
+       1.505,
+       1.166
+      ],
+      "rack": "D",
+      "sightings": 37,
+      "distance_m": {
+       "mean": 6.6387,
+       "max": 7.712
+      }
+     },
+     {
+      "value": "49",
+      "centre": [
+       6.006,
+       2.142,
+       1.222
+      ],
+      "rack": "D",
+      "sightings": 1,
+      "distance_m": {
+       "mean": 8.279,
+       "max": 8.279
+      }
+     },
+     {
+      "value": "49",
+      "centre": [
+       5.352,
+       1.868,
+       1.22
+      ],
+      "rack": "D",
+      "sightings": 1,
+      "distance_m": {
+       "mean": 7.156,
+       "max": 7.156
+      }
+     },
+     {
+      "value": "49",
+      "centre": [
+       5.876,
+       1.789,
+       1.179
+      ],
+      "rack": "D",
+      "sightings": 3,
+      "distance_m": {
+       "mean": 7.894,
+       "max": 7.935
+      }
+     },
+     {
+      "value": "50",
+      "centre": [
+       5.476,
+       1.89,
+       2.313
+      ],
+      "rack": "D",
+      "sightings": 45,
+      "distance_m": {
+       "mean": 6.9918,
+       "max": 7.834
+      }
+     },
+     {
+      "value": "50",
+      "centre": [
+       5.236,
+       2.242,
+       2.306
+      ],
+      "rack": "D",
+      "sightings": 12,
+      "distance_m": {
+       "mean": 7.6509,
+       "max": 8.073
+      }
+     },
+     {
+      "value": "50",
+      "centre": [
+       5.486,
+       1.435,
+       2.347
+      ],
+      "rack": "D",
+      "sightings": 6,
+      "distance_m": {
+       "mean": 7.3782,
+       "max": 7.553
+      }
+     },
+     {
+      "value": "50",
+      "centre": [
+       5.601,
+       2.204,
+       2.293
+      ],
+      "rack": "D",
+      "sightings": 3,
+      "distance_m": {
+       "mean": 7.1087,
+       "max": 7.164
+      }
+     },
+     {
+      "value": "50",
+      "centre": [
+       5.04,
+       2.514,
+       2.299
+      ],
+      "rack": null,
+      "sightings": 1,
+      "distance_m": {
+       "mean": 8.118,
+       "max": 8.118
+      }
+     },
+     {
+      "value": "53",
+      "centre": [
+       8.417,
+       2.211,
+       2.38
+      ],
+      "rack": "D",
+      "sightings": 11,
+      "distance_m": {
+       "mean": 7.2932,
+       "max": 7.917
+      }
+     },
+     {
+      "value": "53",
+      "centre": [
+       8.374,
+       1.796,
+       2.299
+      ],
+      "rack": "D",
+      "sightings": 18,
+      "distance_m": {
+       "mean": 7.0583,
+       "max": 7.439
+      }
+     },
+     {
+      "value": "53",
+      "centre": [
+       7.997,
+       2.065,
+       2.396
+      ],
+      "rack": "D",
+      "sightings": 38,
+      "distance_m": {
+       "mean": 7.5699,
+       "max": 8.221
+      }
+     },
+     {
+      "value": "53",
+      "centre": [
+       8.306,
+       1.421,
+       2.317
+      ],
+      "rack": "D",
+      "sightings": 1,
+      "distance_m": {
+       "mean": 6.505,
+       "max": 6.505
+      }
+     },
+     {
+      "value": "53",
+      "centre": [
+       7.751,
+       2.245,
+       2.494
+      ],
+      "rack": "D",
+      "sightings": 2,
+      "distance_m": {
+       "mean": 8.4365,
+       "max": 8.471
+      }
+     },
+     {
+      "value": "36",
+      "centre": [
+       8.236,
+       -0.948,
+       -0.01
+      ],
+      "rack": null,
+      "sightings": 127,
+      "distance_m": {
+       "mean": 4.4077,
+       "max": 4.749
+      }
+     },
+     {
+      "value": "33",
+      "centre": [
+       5.359,
+       -0.754,
+       -0.049
+      ],
+      "rack": null,
+      "sightings": 81,
+      "distance_m": {
+       "mean": 4.658,
+       "max": 4.981
+      }
+     },
+     {
+      "value": "56",
+      "centre": [
+       11.176,
+       1.894,
+       2.339
+      ],
+      "rack": "D",
+      "sightings": 5,
+      "distance_m": {
+       "mean": 7.4934,
+       "max": 7.844
+      }
+     },
+     {
+      "value": "56",
+      "centre": [
+       11.16,
+       2.257,
+       2.456
+      ],
+      "rack": "D",
+      "sightings": 1,
+      "distance_m": {
+       "mean": 7.402,
+       "max": 7.402
+      }
+     },
+     {
+      "value": "56",
+      "centre": [
+       10.768,
+       1.813,
+       2.324
+      ],
+      "rack": "D",
+      "sightings": 3,
+      "distance_m": {
+       "mean": 7.5343,
+       "max": 7.911
+      }
+     },
+     {
+      "value": "56",
+      "centre": [
+       11.078,
+       1.187,
+       2.354
+      ],
+      "rack": "D",
+      "sightings": 1,
+      "distance_m": {
+       "mean": 7.045,
+       "max": 7.045
+      }
+     },
+     {
+      "value": "56",
+      "centre": [
+       10.484,
+       2.126,
+       2.316
+      ],
+      "rack": "D",
+      "sightings": 1,
+      "distance_m": {
+       "mean": 8.33,
+       "max": 8.33
+      }
+     },
+     {
+      "value": "52",
+      "centre": [
+       8.335,
+       2.288,
+       1.197
+      ],
+      "rack": "D",
+      "sightings": 6,
+      "distance_m": {
+       "mean": 7.2758,
+       "max": 7.388
+      }
+     },
+     {
+      "value": "52",
+      "centre": [
+       8.02,
+       2.105,
+       1.228
+      ],
+      "rack": "D",
+      "sightings": 36,
+      "distance_m": {
+       "mean": 7.4709,
+       "max": 8.162
+      }
+     },
+     {
+      "value": "52",
+      "centre": [
+       8.078,
+       1.744,
+       1.165
+      ],
+      "rack": "D",
+      "sightings": 10,
+      "distance_m": {
+       "mean": 7.4949,
+       "max": 7.805
+      }
+     },
+     {
+      "value": "52",
+      "centre": [
+       7.852,
+       2.47,
+       1.239
+      ],
+      "rack": null,
+      "sightings": 13,
+      "distance_m": {
+       "mean": 7.9238,
+       "max": 8.317
+      }
+     },
+     {
+      "value": "52",
+      "centre": [
+       8.845,
+       0.386,
+       1.189
+      ],
+      "rack": null,
+      "sightings": 3,
+      "distance_m": {
+       "mean": 6.1423,
+       "max": 6.189
+      }
+     },
+     {
+      "value": "52",
+      "centre": [
+       8.671,
+       0.7,
+       1.175
+      ],
+      "rack": null,
+      "sightings": 1,
+      "distance_m": {
+       "mean": 6.499,
+       "max": 6.499
+      }
+     },
+     {
+      "value": "52",
+      "centre": [
+       8.417,
+       1.135,
+       1.132
+      ],
+      "rack": "D",
+      "sightings": 1,
+      "distance_m": {
+       "mean": 7.112,
+       "max": 7.112
+      }
+     },
+     {
+      "value": "51",
+      "centre": [
+       8.109,
+       1.821,
+       0.042
+      ],
+      "rack": "D",
+      "sightings": 19,
+      "distance_m": {
+       "mean": 7.0709,
+       "max": 7.592
+      }
+     },
+     {
+      "value": "51",
+      "centre": [
+       8.233,
+       1.485,
+       0.05
+      ],
+      "rack": "D",
+      "sightings": 1,
+      "distance_m": {
+       "mean": 6.414,
+       "max": 6.414
+      }
+     },
+     {
+      "value": "51",
+      "centre": [
+       7.777,
+       2.179,
+       0.038
+      ],
+      "rack": "D",
+      "sightings": 1,
+      "distance_m": {
+       "mean": 8.205,
+       "max": 8.205
+      }
+     },
+     {
+      "value": "55",
+      "centre": [
+       11.181,
+       2.099,
+       1.177
+      ],
+      "rack": "D",
+      "sightings": 31,
+      "distance_m": {
+       "mean": 7.3704,
+       "max": 7.871
+      }
+     },
+     {
+      "value": "55",
+      "centre": [
+       10.769,
+       2.102,
+       1.232
+      ],
+      "rack": "D",
+      "sightings": 25,
+      "distance_m": {
+       "mean": 7.4386,
+       "max": 8.21
+      }
+     },
+     {
+      "value": "55",
+      "centre": [
+       10.45,
+       2.26,
+       1.282
+      ],
+      "rack": "D",
+      "sightings": 6,
+      "distance_m": {
+       "mean": 8.385,
+       "max": 8.65
+      }
+     },
+     {
+      "value": "54",
+      "centre": [
+       11.221,
+       2.087,
+       -0.001
+      ],
+      "rack": "D",
+      "sightings": 8,
+      "distance_m": {
+       "mean": 7.4866,
+       "max": 7.847
+      }
+     },
+     {
+      "value": "54",
+      "centre": [
+       10.884,
+       1.926,
+       0.024
+      ],
+      "rack": "D",
+      "sightings": 21,
+      "distance_m": {
+       "mean": 7.1166,
+       "max": 8.001
+      }
+     },
+     {
+      "value": "54",
+      "centre": [
+       10.398,
+       2.616,
+       0.015
+      ],
+      "rack": "E",
+      "sightings": 1,
+      "distance_m": {
+       "mean": 8.334,
+       "max": 8.334
+      }
+     },
+     {
+      "value": "54",
+      "centre": [
+       11.017,
+       1.29,
+       0.057
+      ],
+      "rack": "D",
+      "sightings": 1,
+      "distance_m": {
+       "mean": 6.502,
+       "max": 6.502
+      }
+     },
+     {
+      "value": "57",
+      "centre": [
+       14.178,
+       2.342,
+       -0.016
+      ],
+      "rack": "D",
+      "sightings": 2,
+      "distance_m": {
+       "mean": 8.135,
+       "max": 8.277
+      }
+     },
+     {
+      "value": "57",
+      "centre": [
+       13.755,
+       2.099,
+       0.01
+      ],
+      "rack": "D",
+      "sightings": 6,
+      "distance_m": {
+       "mean": 7.1618,
+       "max": 7.283
+      }
+     },
+     {
+      "value": "57",
+      "centre": [
+       13.37,
+       2.373,
+       0.01
+      ],
+      "rack": null,
+      "sightings": 3,
+      "distance_m": {
+       "mean": 7.534,
+       "max": 7.668
+      }
+     },
+     {
+      "value": "57",
+      "centre": [
+       13.379,
+       2.071,
+       -0.113
+      ],
+      "rack": "D",
+      "sightings": 5,
+      "distance_m": {
+       "mean": 7.5672,
+       "max": 7.83
+      }
+     },
+     {
+      "value": "57",
+      "centre": [
+       13.705,
+       1.23,
+       0.051
+      ],
+      "rack": "D",
+      "sightings": 1,
+      "distance_m": {
+       "mean": 6.123,
+       "max": 6.123
+      }
+     },
+     {
+      "value": "57",
+      "centre": [
+       13.208,
+       2.745,
+       -0.003
+      ],
+      "rack": "E",
+      "sightings": 1,
+      "distance_m": {
+       "mean": 7.973,
+       "max": 7.973
+      }
+     },
+     {
+      "value": "59",
+      "centre": [
+       13.93,
+       1.972,
+       2.345
+      ],
+      "rack": "D",
+      "sightings": 7,
+      "distance_m": {
+       "mean": 7.426,
+       "max": 7.86
+      }
+     },
+     {
+      "value": "59",
+      "centre": [
+       13.92,
+       2.295,
+       2.271
+      ],
+      "rack": "D",
+      "sightings": 2,
+      "distance_m": {
+       "mean": 7.387,
+       "max": 7.438
+      }
+     },
+     {
+      "value": "59",
+      "centre": [
+       13.538,
+       2.095,
+       2.396
+      ],
+      "rack": "D",
+      "sightings": 3,
+      "distance_m": {
+       "mean": 7.1923,
+       "max": 7.268
+      }
+     },
+     {
+      "value": "59",
+      "centre": [
+       13.375,
+       2.528,
+       2.39
+      ],
+      "rack": null,
+      "sightings": 15,
+      "distance_m": {
+       "mean": 7.7239,
+       "max": 7.99
+      }
+     },
+     {
+      "value": "59",
+      "centre": [
+       13.319,
+       2.843,
+       2.265
+      ],
+      "rack": "E",
+      "sightings": 3,
+      "distance_m": {
+       "mean": 7.9723,
+       "max": 8.041
+      }
+     },
+     {
+      "value": "59",
+      "centre": [
+       13.034,
+       2.833,
+       2.79
+      ],
+      "rack": "E",
+      "sightings": 5,
+      "distance_m": {
+       "mean": 8.6916,
+       "max": 8.828
+      }
+     },
+     {
+      "value": "59",
+      "centre": [
+       13.098,
+       2.669,
+       2.38
+      ],
+      "rack": "E",
+      "sightings": 8,
+      "distance_m": {
+       "mean": 8.231,
+       "max": 8.31
+      }
+     },
+     {
+      "value": "59",
+      "centre": [
+       13.545,
+       1.14,
+       2.315
+      ],
+      "rack": "D",
+      "sightings": 2,
+      "distance_m": {
+       "mean": 6.966,
+       "max": 7.087
+      }
+     },
+     {
+      "value": "58",
+      "centre": [
+       14.473,
+       3.144,
+       1.348
+      ],
+      "rack": "E",
+      "sightings": 2,
+      "distance_m": {
+       "mean": 8.869,
+       "max": 8.983
+      }
+     },
+     {
+      "value": "58",
+      "centre": [
+       14.264,
+       2.775,
+       1.038
+      ],
+      "rack": "E",
+      "sightings": 1,
+      "distance_m": {
+       "mean": 8.336,
+       "max": 8.336
+      }
+     },
+     {
+      "value": "58",
+      "centre": [
+       13.723,
+       2.585,
+       1.296
+      ],
+      "rack": "E",
+      "sightings": 5,
+      "distance_m": {
+       "mean": 7.6122,
+       "max": 7.873
+      }
+     },
+     {
+      "value": "58",
+      "centre": [
+       13.316,
+       2.778,
+       1.063
+      ],
+      "rack": "E",
+      "sightings": 1,
+      "distance_m": {
+       "mean": 7.909,
+       "max": 7.909
+      }
+     },
+     {
+      "value": "58",
+      "centre": [
+       13.292,
+       2.486,
+       1.297
+      ],
+      "rack": null,
+      "sightings": 1,
+      "distance_m": {
+       "mean": 7.793,
+       "max": 7.793
+      }
+     },
+     {
+      "value": "42",
+      "centre": [
+       13.713,
+       -1.035,
+       0.014
+      ],
+      "rack": "C",
+      "sightings": 333,
+      "distance_m": {
+       "mean": 4.1601,
+       "max": 4.955
+      }
+     },
+     {
+      "value": "42",
+      "centre": [
+       13.88,
+       -0.776,
+       -0.126
+      ],
+      "rack": null,
+      "sightings": 23,
+      "distance_m": {
+       "mean": 4.7013,
+       "max": 4.969
+      }
+     },
+     {
+      "value": "72",
+      "centre": [
+       12.711,
+       6.495,
+       -0.758
+      ],
+      "rack": "F",
+      "sightings": 1,
+      "distance_m": {
+       "mean": 12.419,
+       "max": 12.419
+      }
+     },
+     {
+      "value": "60",
+      "centre": [
+       3.481,
+       5.36,
+       -0.034
+      ],
+      "rack": null,
+      "sightings": 1,
+      "distance_m": {
+       "mean": 10.927,
+       "max": 10.927
+      }
+     }
+    ]
+   },
+   "association": {
+    "by_volume": {
+     "right": 37,
+     "of": 37,
+     "accuracy": 1.0
+    },
+    "by_nearest_marker": {
+     "right": 23,
+     "of": 37,
+     "accuracy": 0.6216
+    },
+    "wrong": [
+     {
+      "pallet": "P0024",
+      "truth": "B01-02",
+      "method": "by_nearest_marker",
+      "got": "B01-03"
+     },
+     {
+      "pallet": "P0025",
+      "truth": "B01-02",
+      "method": "by_nearest_marker",
+      "got": "B01-03"
+     },
+     {
+      "pallet": "P0029",
+      "truth": "B02-02",
+      "method": "by_nearest_marker",
+      "got": "B02-03"
+     },
+     {
+      "pallet": "P0038",
+      "truth": "B05-02",
+      "method": "by_nearest_marker",
+      "got": "B05-03"
+     },
+     {
+      "pallet": "P0030",
+      "truth": "B02-02",
+      "method": "by_nearest_marker",
+      "got": "B02-03"
+     },
+     {
+      "pallet": "P0037",
+      "truth": "B05-02",
+      "method": "by_nearest_marker",
+      "got": "B05-03"
+     },
+     {
+      "pallet": "P0031",
+      "truth": "B02-02",
+      "method": "by_nearest_marker",
+      "got": "B02-03"
+     },
+     {
+      "pallet": "P0035",
+      "truth": "B03-02",
+      "method": "by_nearest_marker",
+      "got": "B03-03"
+     },
+     {
+      "pallet": "P0034",
+      "truth": "B03-02",
+      "method": "by_nearest_marker",
+      "got": "B03-03"
+     },
+     {
+      "pallet": "P0018",
+      "truth": "A05-02",
+      "method": "by_nearest_marker",
+      "got": "A05-03"
+     },
+     {
+      "pallet": "P0017",
+      "truth": "A05-02",
+      "method": "by_nearest_marker",
+      "got": "A05-03"
+     },
+     {
+      "pallet": "P0010",
+      "truth": "A04-02",
+      "method": "by_nearest_marker",
+      "got": "A04-03"
+     },
+     {
+      "pallet": "P0019",
+      "truth": "A05-02",
+      "method": "by_nearest_marker",
+      "got": "A05-03"
+     },
+     {
+      "pallet": "P0011",
+      "truth": "A04-02",
+      "method": "by_nearest_marker",
+      "got": "A04-03"
+     }
+    ]
+   }
+  }
+ }
+}

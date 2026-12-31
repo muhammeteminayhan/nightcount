@@ -1,0 +1,17 @@
+05:47:11 phase3_gate: commit 92f88e7; scenario generated/scenarios/s001; route phase3_aisle1.yaml, 2 passes; logs /home/eminayhan/nightcount/log/phase3/gate-20261231-054711
+05:47:11 scenario world.sdf sha256 169a3b47dc8f618d
+05:47:11 start: PL1 35 W, load 0.89 1.15 0.97
+05:47:26 /bt_navigator active
+05:47:28 /amcl active
+05:47:38 pass 1: tour started
+05:56:34 pass 1: tour exit status 0; 2927 sightings; detector: label_detector: 2905 frames, 2927 sightings, 0 without a transform
+05:56:44 pass 2: tour started
+06:04:34 pass 2: tour exit status 0; 2741 sightings; detector: label_detector: 2488 frames, 2741 sightings, 0 without a transform
+06:04:34 RTF while driving: window RTF  : 0.071
+pass1: pallets 37/37 counted right (recall 1.0; 37 counts in racks A B, precision 1.0; 2 in other racks); markers 30/30 (41 counts in racks, 60 in others); address right by volume 1.0, by nearest marker 0.6216
+pass2: pallets 37/37 counted right (recall 1.0; 37 counts in racks A B, precision 1.0; 0 in other racks); markers 30/30 (39 counts in racks, 48 in others); address right by volume 1.0, by nearest marker 0.6216
+all: pallets 37/37 counted right (recall 1.0; 37 counts in racks A B, precision 1.0; 2 in other racks); markers 30/30 (45 counts in racks, 69 in others); address right by volume 1.0, by nearest marker 0.6216
+06:04:35 run_group: SIGINT to process group 63721
+06:04:36 run_group: group 63721 stopped, no nightcount Gazebo left
+06:04:36 foreign Gazebo samples during the run: 0
+06:04:36 end: PL1 18 W, load 5.90 6.79 4.94

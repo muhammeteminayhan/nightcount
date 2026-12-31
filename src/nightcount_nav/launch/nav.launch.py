@@ -5,6 +5,7 @@ Usage:
     ros2 launch nightcount_nav nav.launch.py slam:=true     # mapping with slam_toolbox
     ros2 launch nightcount_nav nav.launch.py                # AMCL on the saved SLAM map
     ros2 launch nightcount_nav nav.launch.py sim:=false     # simulation already running
+    ros2 launch nightcount_nav nav.launch.py world:=<path to a scenario world.sdf>
 
 Both modes run the full Nav2 navigation stack, whose costmaps use the layout map
 (walls and rack footprints from nightcount_sim). AMCL uses the SLAM map only.
@@ -46,11 +47,17 @@ def generate_launch_description():
                               description='also start the Gazebo simulation'),
         DeclareLaunchArgument('headless', default_value='true',
                               description='run Gazebo without its GUI'),
+        DeclareLaunchArgument('mast', default_value='true',
+                              description='add the camera mast to the robot'),
+        DeclareLaunchArgument('world', default_value='warehouse',
+                              description='world in nightcount_sim/worlds, or an absolute .sdf '
+                                          'path such as a generated scenario world'),
 
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(os.path.join(sim_share, 'launch', 'sim.launch.py')),
-            launch_arguments={'world': 'warehouse',
-                              'headless': LaunchConfiguration('headless')}.items(),
+            launch_arguments={'world': LaunchConfiguration('world'),
+                              'headless': LaunchConfiguration('headless'),
+                              'mast': LaunchConfiguration('mast')}.items(),
             condition=IfCondition(LaunchConfiguration('sim'))),
 
         # Layout map for the costmaps, with its own lifecycle manager so that it is served

@@ -1,0 +1,3821 @@
+{
+ "commit": "451d4c2",
+ "scenario": "s001",
+ "seed": 1,
+ "scenario_sha256": "cfe7bd0f07a09fabfd5ca09bb041c73d1dea1a19e3b12644f241a232ed68c299",
+ "frames_per_pose": 10,
+ "max_depth_m": 2.4,
+ "tolerance_px": 10,
+ "runs": [
+  {
+   "camera": {
+    "width": 640,
+    "height": 480,
+    "hfov": 1.085595,
+    "noise_stddev": 0.007
+   },
+   "poses": [
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 0.5,
+     "theta_deg": 0,
+     "camera_pose": [
+      13.7,
+      -5.651,
+      0.055,
+      -1.5708
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 13.26
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 0.5,
+     "theta_deg": 15,
+     "camera_pose": [
+      13.5706,
+      -5.668,
+      0.055,
+      -1.309
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 12.81
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 0.5,
+     "theta_deg": 30,
+     "camera_pose": [
+      13.45,
+      -5.718,
+      0.055,
+      -1.0472
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 11.49
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 0.5,
+     "theta_deg": 45,
+     "camera_pose": [
+      13.3464,
+      -5.7974,
+      0.055,
+      -0.7854
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 9.38
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 0.5,
+     "theta_deg": 60,
+     "camera_pose": [
+      13.267,
+      -5.901,
+      0.055,
+      -0.5236
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 6.63
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 0.5,
+     "theta_deg": 75,
+     "camera_pose": [
+      13.217,
+      -6.0216,
+      0.055,
+      -0.2618
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 3.43
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 0.75,
+     "theta_deg": 0,
+     "camera_pose": [
+      13.7,
+      -5.401,
+      0.055,
+      -1.5708
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 8.84
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 0.75,
+     "theta_deg": 15,
+     "camera_pose": [
+      13.5059,
+      -5.4266,
+      0.055,
+      -1.309
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 8.54
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 0.75,
+     "theta_deg": 30,
+     "camera_pose": [
+      13.325,
+      -5.5015,
+      0.055,
+      -1.0472
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 7.66
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 0.75,
+     "theta_deg": 45,
+     "camera_pose": [
+      13.1697,
+      -5.6207,
+      0.055,
+      -0.7854
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 6.25
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 0.75,
+     "theta_deg": 60,
+     "camera_pose": [
+      13.0505,
+      -5.776,
+      0.055,
+      -0.5236
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 4.42
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 0.75,
+     "theta_deg": 75,
+     "camera_pose": [
+      12.9756,
+      -5.9569,
+      0.055,
+      -0.2618
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 2.29
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 1.0,
+     "theta_deg": 0,
+     "camera_pose": [
+      13.7,
+      -5.151,
+      0.055,
+      -1.5708
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 6.63
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 1.0,
+     "theta_deg": 15,
+     "camera_pose": [
+      13.4412,
+      -5.1851,
+      0.055,
+      -1.309
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 6.4
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 1.0,
+     "theta_deg": 30,
+     "camera_pose": [
+      13.2,
+      -5.285,
+      0.055,
+      -1.0472
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 5.74
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 1.0,
+     "theta_deg": 45,
+     "camera_pose": [
+      12.9929,
+      -5.4439,
+      0.055,
+      -0.7854
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 4.69
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 1.0,
+     "theta_deg": 60,
+     "camera_pose": [
+      12.834,
+      -5.651,
+      0.055,
+      -0.5236
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 3.32
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 1.0,
+     "theta_deg": 75,
+     "camera_pose": [
+      12.7341,
+      -5.8922,
+      0.055,
+      -0.2618
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 1.72
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 1.25,
+     "theta_deg": 0,
+     "camera_pose": [
+      13.7,
+      -4.901,
+      0.055,
+      -1.5708
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 5.3
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 1.25,
+     "theta_deg": 15,
+     "camera_pose": [
+      13.3765,
+      -4.9436,
+      0.055,
+      -1.309
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 5.12
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 1.25,
+     "theta_deg": 30,
+     "camera_pose": [
+      13.075,
+      -5.0685,
+      0.055,
+      -1.0472
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 4.59
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 1.25,
+     "theta_deg": 45,
+     "camera_pose": [
+      12.8161,
+      -5.2671,
+      0.055,
+      -0.7854
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 3.75
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 1.25,
+     "theta_deg": 60,
+     "camera_pose": [
+      12.6175,
+      -5.526,
+      0.055,
+      -0.5236
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 2.65
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 1.25,
+     "theta_deg": 75,
+     "camera_pose": [
+      12.4926,
+      -5.8275,
+      0.055,
+      -0.2618
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 1.37
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 1.5,
+     "theta_deg": 0,
+     "camera_pose": [
+      13.7,
+      -4.651,
+      0.055,
+      -1.5708
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 4.42
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 1.5,
+     "theta_deg": 15,
+     "camera_pose": [
+      13.3118,
+      -4.7021,
+      0.055,
+      -1.309
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 4.27
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 1.5,
+     "theta_deg": 30,
+     "camera_pose": [
+      12.95,
+      -4.852,
+      0.055,
+      -1.0472
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 3.83
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 1.5,
+     "theta_deg": 45,
+     "camera_pose": [
+      12.6393,
+      -5.0903,
+      0.055,
+      -0.7854
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 3.13
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 1.5,
+     "theta_deg": 60,
+     "camera_pose": [
+      12.401,
+      -5.401,
+      0.055,
+      -0.5236
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 2.21
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 1.5,
+     "theta_deg": 75,
+     "camera_pose": [
+      12.2511,
+      -5.7628,
+      0.055,
+      -0.2618
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 1.14
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 2.0,
+     "theta_deg": 0,
+     "camera_pose": [
+      13.7,
+      -4.151,
+      0.055,
+      -1.5708
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 3.32
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 2.0,
+     "theta_deg": 15,
+     "camera_pose": [
+      13.1824,
+      -4.2191,
+      0.055,
+      -1.309
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 3.2
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 2.0,
+     "theta_deg": 30,
+     "camera_pose": [
+      12.7,
+      -4.4189,
+      0.055,
+      -1.0472
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 2.87
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 2.0,
+     "theta_deg": 45,
+     "camera_pose": [
+      12.2858,
+      -4.7368,
+      0.055,
+      -0.7854
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 2.34
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 2.0,
+     "theta_deg": 60,
+     "camera_pose": [
+      11.9679,
+      -5.151,
+      0.055,
+      -0.5236
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 1.66
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 2.0,
+     "theta_deg": 75,
+     "camera_pose": [
+      11.7681,
+      -5.6334,
+      0.055,
+      -0.2618
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 0.86
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 2.5,
+     "theta_deg": 30,
+     "camera_pose": [
+      12.45,
+      -3.9859,
+      0.055,
+      -1.0472
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 2.3
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 2.5,
+     "theta_deg": 45,
+     "camera_pose": [
+      11.9322,
+      -4.3832,
+      0.055,
+      -0.7854
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 1.88
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 2.5,
+     "theta_deg": 60,
+     "camera_pose": [
+      11.5349,
+      -4.901,
+      0.055,
+      -0.5236
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 1.33
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 2.5,
+     "theta_deg": 75,
+     "camera_pose": [
+      11.2852,
+      -5.504,
+      0.055,
+      -0.2618
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 0.69
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 3.0,
+     "theta_deg": 45,
+     "camera_pose": [
+      11.5787,
+      -4.0297,
+      0.055,
+      -0.7854
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 1.56
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 3.0,
+     "theta_deg": 60,
+     "camera_pose": [
+      11.1019,
+      -4.651,
+      0.055,
+      -0.5236
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 1.11
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 3.0,
+     "theta_deg": 75,
+     "camera_pose": [
+      10.8022,
+      -5.3745,
+      0.055,
+      -0.2618
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 0.57
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 4.0,
+     "theta_deg": 60,
+     "camera_pose": [
+      10.2359,
+      -4.151,
+      0.055,
+      -0.5236
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 0.83
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 4.0,
+     "theta_deg": 75,
+     "camera_pose": [
+      9.8363,
+      -5.1157,
+      0.055,
+      -0.2618
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 0.43
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 0.5,
+     "theta_deg": 0,
+     "camera_pose": [
+      13.7,
+      -5.699,
+      0.544,
+      -1.5708
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 5.49
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 0.5,
+     "theta_deg": 15,
+     "camera_pose": [
+      13.5706,
+      -5.716,
+      0.544,
+      -1.309
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 5.3
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 0.5,
+     "theta_deg": 30,
+     "camera_pose": [
+      13.45,
+      -5.766,
+      0.544,
+      -1.0472
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 4.75
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 0.5,
+     "theta_deg": 45,
+     "camera_pose": [
+      13.3464,
+      -5.8454,
+      0.544,
+      -0.7854
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 3.88
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 0.5,
+     "theta_deg": 60,
+     "camera_pose": [
+      13.267,
+      -5.949,
+      0.544,
+      -0.5236
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 2.74
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 0.5,
+     "theta_deg": 75,
+     "camera_pose": [
+      13.217,
+      -6.0696,
+      0.544,
+      -0.2618
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 1.42
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 0.75,
+     "theta_deg": 0,
+     "camera_pose": [
+      13.7,
+      -5.449,
+      0.544,
+      -1.5708
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 3.66
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 0.75,
+     "theta_deg": 15,
+     "camera_pose": [
+      13.5059,
+      -5.4746,
+      0.544,
+      -1.309
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 3.53
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 0.75,
+     "theta_deg": 30,
+     "camera_pose": [
+      13.325,
+      -5.5495,
+      0.544,
+      -1.0472
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 3.17
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 0.75,
+     "theta_deg": 45,
+     "camera_pose": [
+      13.1697,
+      -5.6687,
+      0.544,
+      -0.7854
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 2.59
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 0.75,
+     "theta_deg": 60,
+     "camera_pose": [
+      13.0505,
+      -5.824,
+      0.544,
+      -0.5236
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 1.83
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 0.75,
+     "theta_deg": 75,
+     "camera_pose": [
+      12.9756,
+      -6.0049,
+      0.544,
+      -0.2618
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 0.95
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 1.0,
+     "theta_deg": 0,
+     "camera_pose": [
+      13.7,
+      -5.199,
+      0.544,
+      -1.5708
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 2.74
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 1.0,
+     "theta_deg": 15,
+     "camera_pose": [
+      13.4412,
+      -5.2331,
+      0.544,
+      -1.309
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 2.65
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 1.0,
+     "theta_deg": 30,
+     "camera_pose": [
+      13.2,
+      -5.333,
+      0.544,
+      -1.0472
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 2.38
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 1.0,
+     "theta_deg": 45,
+     "camera_pose": [
+      12.9929,
+      -5.4919,
+      0.544,
+      -0.7854
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 1.94
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 1.0,
+     "theta_deg": 60,
+     "camera_pose": [
+      12.834,
+      -5.699,
+      0.544,
+      -0.5236
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 1.37
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 1.0,
+     "theta_deg": 75,
+     "camera_pose": [
+      12.7341,
+      -5.9402,
+      0.544,
+      -0.2618
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 0.71
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 1.25,
+     "theta_deg": 0,
+     "camera_pose": [
+      13.7,
+      -4.949,
+      0.544,
+      -1.5708
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 2.2
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 1.25,
+     "theta_deg": 15,
+     "camera_pose": [
+      13.3765,
+      -4.9916,
+      0.544,
+      -1.309
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 2.12
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 1.25,
+     "theta_deg": 30,
+     "camera_pose": [
+      13.075,
+      -5.1165,
+      0.544,
+      -1.0472
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 1.9
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 1.25,
+     "theta_deg": 45,
+     "camera_pose": [
+      12.8161,
+      -5.3151,
+      0.544,
+      -0.7854
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 1.55
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 1.25,
+     "theta_deg": 60,
+     "camera_pose": [
+      12.6175,
+      -5.574,
+      0.544,
+      -0.5236
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 1.1
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 1.25,
+     "theta_deg": 75,
+     "camera_pose": [
+      12.4926,
+      -5.8755,
+      0.544,
+      -0.2618
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 0.57
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 1.5,
+     "theta_deg": 0,
+     "camera_pose": [
+      13.7,
+      -4.699,
+      0.544,
+      -1.5708
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 1.83
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 1.5,
+     "theta_deg": 15,
+     "camera_pose": [
+      13.3118,
+      -4.7501,
+      0.544,
+      -1.309
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 1.77
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 1.5,
+     "theta_deg": 30,
+     "camera_pose": [
+      12.95,
+      -4.9,
+      0.544,
+      -1.0472
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 1.58
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 1.5,
+     "theta_deg": 45,
+     "camera_pose": [
+      12.6393,
+      -5.1383,
+      0.544,
+      -0.7854
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 1.29
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 1.5,
+     "theta_deg": 60,
+     "camera_pose": [
+      12.401,
+      -5.449,
+      0.544,
+      -0.5236
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 0.91
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 1.5,
+     "theta_deg": 75,
+     "camera_pose": [
+      12.2511,
+      -5.8108,
+      0.544,
+      -0.2618
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 0.47
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 2.0,
+     "theta_deg": 0,
+     "camera_pose": [
+      13.7,
+      -4.199,
+      0.544,
+      -1.5708
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 1.37
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 2.0,
+     "theta_deg": 15,
+     "camera_pose": [
+      13.1824,
+      -4.2671,
+      0.544,
+      -1.309
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 1.33
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 2.0,
+     "theta_deg": 30,
+     "camera_pose": [
+      12.7,
+      -4.4669,
+      0.544,
+      -1.0472
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 1.19
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 2.0,
+     "theta_deg": 45,
+     "camera_pose": [
+      12.2858,
+      -4.7848,
+      0.544,
+      -0.7854
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 0.97
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 2.0,
+     "theta_deg": 60,
+     "camera_pose": [
+      11.9679,
+      -5.199,
+      0.544,
+      -0.5236
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 0.69
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 2.0,
+     "theta_deg": 75,
+     "camera_pose": [
+      11.7681,
+      -5.6814,
+      0.544,
+      -0.2618
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 0.36
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 2.5,
+     "theta_deg": 30,
+     "camera_pose": [
+      12.45,
+      -4.0339,
+      0.544,
+      -1.0472
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 0.95
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 2.5,
+     "theta_deg": 45,
+     "camera_pose": [
+      11.9322,
+      -4.4312,
+      0.544,
+      -0.7854
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 0.78
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 2.5,
+     "theta_deg": 60,
+     "camera_pose": [
+      11.5349,
+      -4.949,
+      0.544,
+      -0.5236
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 0.55
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 2.5,
+     "theta_deg": 75,
+     "camera_pose": [
+      11.2852,
+      -5.552,
+      0.544,
+      -0.2618
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 0.28
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 3.0,
+     "theta_deg": 45,
+     "camera_pose": [
+      11.5787,
+      -4.0777,
+      0.544,
+      -0.7854
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 0.65
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 3.0,
+     "theta_deg": 60,
+     "camera_pose": [
+      11.1019,
+      -4.699,
+      0.544,
+      -0.5236
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 0.46
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 3.0,
+     "theta_deg": 75,
+     "camera_pose": [
+      10.8022,
+      -5.4225,
+      0.544,
+      -0.2618
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 0.24
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 4.0,
+     "theta_deg": 60,
+     "camera_pose": [
+      10.2359,
+      -4.199,
+      0.544,
+      -0.5236
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 0.34
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 4.0,
+     "theta_deg": 75,
+     "camera_pose": [
+      9.8363,
+      -5.1637,
+      0.544,
+      -0.2618
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 0.18
+    }
+   ]
+  },
+  {
+   "camera": {
+    "width": 1280,
+    "height": 960,
+    "hfov": 1.085595,
+    "noise_stddev": 0.007
+   },
+   "poses": [
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 0.5,
+     "theta_deg": 0,
+     "camera_pose": [
+      13.7,
+      -5.651,
+      0.055,
+      -1.5708
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 26.52
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 0.5,
+     "theta_deg": 15,
+     "camera_pose": [
+      13.5706,
+      -5.668,
+      0.055,
+      -1.309
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 25.62
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 0.5,
+     "theta_deg": 30,
+     "camera_pose": [
+      13.45,
+      -5.718,
+      0.055,
+      -1.0472
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 22.97
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 0.5,
+     "theta_deg": 45,
+     "camera_pose": [
+      13.3464,
+      -5.7974,
+      0.055,
+      -0.7854
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 18.75
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 0.5,
+     "theta_deg": 60,
+     "camera_pose": [
+      13.267,
+      -5.901,
+      0.055,
+      -0.5236
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 13.26
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 0.5,
+     "theta_deg": 75,
+     "camera_pose": [
+      13.217,
+      -6.0216,
+      0.055,
+      -0.2618
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 6.86
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 0.75,
+     "theta_deg": 0,
+     "camera_pose": [
+      13.7,
+      -5.401,
+      0.055,
+      -1.5708
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 17.68
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 0.75,
+     "theta_deg": 15,
+     "camera_pose": [
+      13.5059,
+      -5.4266,
+      0.055,
+      -1.309
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 17.08
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 0.75,
+     "theta_deg": 30,
+     "camera_pose": [
+      13.325,
+      -5.5015,
+      0.055,
+      -1.0472
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 15.31
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 0.75,
+     "theta_deg": 45,
+     "camera_pose": [
+      13.1697,
+      -5.6207,
+      0.055,
+      -0.7854
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 12.5
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 0.75,
+     "theta_deg": 60,
+     "camera_pose": [
+      13.0505,
+      -5.776,
+      0.055,
+      -0.5236
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 8.84
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 0.75,
+     "theta_deg": 75,
+     "camera_pose": [
+      12.9756,
+      -5.9569,
+      0.055,
+      -0.2618
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 4.58
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 1.0,
+     "theta_deg": 0,
+     "camera_pose": [
+      13.7,
+      -5.151,
+      0.055,
+      -1.5708
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 13.26
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 1.0,
+     "theta_deg": 15,
+     "camera_pose": [
+      13.4412,
+      -5.1851,
+      0.055,
+      -1.309
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 12.81
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 1.0,
+     "theta_deg": 30,
+     "camera_pose": [
+      13.2,
+      -5.285,
+      0.055,
+      -1.0472
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 11.49
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 1.0,
+     "theta_deg": 45,
+     "camera_pose": [
+      12.9929,
+      -5.4439,
+      0.055,
+      -0.7854
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 9.38
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 1.0,
+     "theta_deg": 60,
+     "camera_pose": [
+      12.834,
+      -5.651,
+      0.055,
+      -0.5236
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 6.63
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 1.0,
+     "theta_deg": 75,
+     "camera_pose": [
+      12.7341,
+      -5.8922,
+      0.055,
+      -0.2618
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 3.43
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 1.25,
+     "theta_deg": 0,
+     "camera_pose": [
+      13.7,
+      -4.901,
+      0.055,
+      -1.5708
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 10.61
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 1.25,
+     "theta_deg": 15,
+     "camera_pose": [
+      13.3765,
+      -4.9436,
+      0.055,
+      -1.309
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 10.25
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 1.25,
+     "theta_deg": 30,
+     "camera_pose": [
+      13.075,
+      -5.0685,
+      0.055,
+      -1.0472
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 9.19
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 1.25,
+     "theta_deg": 45,
+     "camera_pose": [
+      12.8161,
+      -5.2671,
+      0.055,
+      -0.7854
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 7.5
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 1.25,
+     "theta_deg": 60,
+     "camera_pose": [
+      12.6175,
+      -5.526,
+      0.055,
+      -0.5236
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 5.3
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 1.25,
+     "theta_deg": 75,
+     "camera_pose": [
+      12.4926,
+      -5.8275,
+      0.055,
+      -0.2618
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 2.75
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 1.5,
+     "theta_deg": 0,
+     "camera_pose": [
+      13.7,
+      -4.651,
+      0.055,
+      -1.5708
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 8.84
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 1.5,
+     "theta_deg": 15,
+     "camera_pose": [
+      13.3118,
+      -4.7021,
+      0.055,
+      -1.309
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 8.54
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 1.5,
+     "theta_deg": 30,
+     "camera_pose": [
+      12.95,
+      -4.852,
+      0.055,
+      -1.0472
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 7.66
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 1.5,
+     "theta_deg": 45,
+     "camera_pose": [
+      12.6393,
+      -5.0903,
+      0.055,
+      -0.7854
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 6.25
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 1.5,
+     "theta_deg": 60,
+     "camera_pose": [
+      12.401,
+      -5.401,
+      0.055,
+      -0.5236
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 4.42
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 1.5,
+     "theta_deg": 75,
+     "camera_pose": [
+      12.2511,
+      -5.7628,
+      0.055,
+      -0.2618
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 2.29
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 2.0,
+     "theta_deg": 0,
+     "camera_pose": [
+      13.7,
+      -4.151,
+      0.055,
+      -1.5708
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 6.63
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 2.0,
+     "theta_deg": 15,
+     "camera_pose": [
+      13.1824,
+      -4.2191,
+      0.055,
+      -1.309
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 6.4
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 2.0,
+     "theta_deg": 30,
+     "camera_pose": [
+      12.7,
+      -4.4189,
+      0.055,
+      -1.0472
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 5.74
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 2.0,
+     "theta_deg": 45,
+     "camera_pose": [
+      12.2858,
+      -4.7368,
+      0.055,
+      -0.7854
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 4.69
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 2.0,
+     "theta_deg": 60,
+     "camera_pose": [
+      11.9679,
+      -5.151,
+      0.055,
+      -0.5236
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 3.32
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 2.0,
+     "theta_deg": 75,
+     "camera_pose": [
+      11.7681,
+      -5.6334,
+      0.055,
+      -0.2618
+     ],
+     "frames": 10,
+     "reads": 2,
+     "px_per_cell": 1.72
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 2.5,
+     "theta_deg": 30,
+     "camera_pose": [
+      12.45,
+      -3.9859,
+      0.055,
+      -1.0472
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 4.59
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 2.5,
+     "theta_deg": 45,
+     "camera_pose": [
+      11.9322,
+      -4.3832,
+      0.055,
+      -0.7854
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 3.75
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 2.5,
+     "theta_deg": 60,
+     "camera_pose": [
+      11.5349,
+      -4.901,
+      0.055,
+      -0.5236
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 2.65
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 2.5,
+     "theta_deg": 75,
+     "camera_pose": [
+      11.2852,
+      -5.504,
+      0.055,
+      -0.2618
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 1.37
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 3.0,
+     "theta_deg": 45,
+     "camera_pose": [
+      11.5787,
+      -4.0297,
+      0.055,
+      -0.7854
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 3.13
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 3.0,
+     "theta_deg": 60,
+     "camera_pose": [
+      11.1019,
+      -4.651,
+      0.055,
+      -0.5236
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 2.21
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 3.0,
+     "theta_deg": 75,
+     "camera_pose": [
+      10.8022,
+      -5.3745,
+      0.055,
+      -0.2618
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 1.14
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 4.0,
+     "theta_deg": 60,
+     "camera_pose": [
+      10.2359,
+      -4.151,
+      0.055,
+      -0.5236
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 1.66
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 4.0,
+     "theta_deg": 75,
+     "camera_pose": [
+      9.8363,
+      -5.1157,
+      0.055,
+      -0.2618
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 0.86
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 0.5,
+     "theta_deg": 0,
+     "camera_pose": [
+      13.7,
+      -5.699,
+      0.544,
+      -1.5708
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 10.98
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 0.5,
+     "theta_deg": 15,
+     "camera_pose": [
+      13.5706,
+      -5.716,
+      0.544,
+      -1.309
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 10.6
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 0.5,
+     "theta_deg": 30,
+     "camera_pose": [
+      13.45,
+      -5.766,
+      0.544,
+      -1.0472
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 9.5
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 0.5,
+     "theta_deg": 45,
+     "camera_pose": [
+      13.3464,
+      -5.8454,
+      0.544,
+      -0.7854
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 7.76
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 0.5,
+     "theta_deg": 60,
+     "camera_pose": [
+      13.267,
+      -5.949,
+      0.544,
+      -0.5236
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 5.49
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 0.5,
+     "theta_deg": 75,
+     "camera_pose": [
+      13.217,
+      -6.0696,
+      0.544,
+      -0.2618
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 2.84
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 0.75,
+     "theta_deg": 0,
+     "camera_pose": [
+      13.7,
+      -5.449,
+      0.544,
+      -1.5708
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 7.32
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 0.75,
+     "theta_deg": 15,
+     "camera_pose": [
+      13.5059,
+      -5.4746,
+      0.544,
+      -1.309
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 7.07
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 0.75,
+     "theta_deg": 30,
+     "camera_pose": [
+      13.325,
+      -5.5495,
+      0.544,
+      -1.0472
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 6.34
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 0.75,
+     "theta_deg": 45,
+     "camera_pose": [
+      13.1697,
+      -5.6687,
+      0.544,
+      -0.7854
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 5.17
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 0.75,
+     "theta_deg": 60,
+     "camera_pose": [
+      13.0505,
+      -5.824,
+      0.544,
+      -0.5236
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 3.66
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 0.75,
+     "theta_deg": 75,
+     "camera_pose": [
+      12.9756,
+      -6.0049,
+      0.544,
+      -0.2618
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 1.89
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 1.0,
+     "theta_deg": 0,
+     "camera_pose": [
+      13.7,
+      -5.199,
+      0.544,
+      -1.5708
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 5.49
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 1.0,
+     "theta_deg": 15,
+     "camera_pose": [
+      13.4412,
+      -5.2331,
+      0.544,
+      -1.309
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 5.3
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 1.0,
+     "theta_deg": 30,
+     "camera_pose": [
+      13.2,
+      -5.333,
+      0.544,
+      -1.0472
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 4.75
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 1.0,
+     "theta_deg": 45,
+     "camera_pose": [
+      12.9929,
+      -5.4919,
+      0.544,
+      -0.7854
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 3.88
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 1.0,
+     "theta_deg": 60,
+     "camera_pose": [
+      12.834,
+      -5.699,
+      0.544,
+      -0.5236
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 2.74
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 1.0,
+     "theta_deg": 75,
+     "camera_pose": [
+      12.7341,
+      -5.9402,
+      0.544,
+      -0.2618
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 1.42
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 1.25,
+     "theta_deg": 0,
+     "camera_pose": [
+      13.7,
+      -4.949,
+      0.544,
+      -1.5708
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 4.39
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 1.25,
+     "theta_deg": 15,
+     "camera_pose": [
+      13.3765,
+      -4.9916,
+      0.544,
+      -1.309
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 4.24
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 1.25,
+     "theta_deg": 30,
+     "camera_pose": [
+      13.075,
+      -5.1165,
+      0.544,
+      -1.0472
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 3.8
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 1.25,
+     "theta_deg": 45,
+     "camera_pose": [
+      12.8161,
+      -5.3151,
+      0.544,
+      -0.7854
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 3.1
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 1.25,
+     "theta_deg": 60,
+     "camera_pose": [
+      12.6175,
+      -5.574,
+      0.544,
+      -0.5236
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 2.2
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 1.25,
+     "theta_deg": 75,
+     "camera_pose": [
+      12.4926,
+      -5.8755,
+      0.544,
+      -0.2618
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 1.14
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 1.5,
+     "theta_deg": 0,
+     "camera_pose": [
+      13.7,
+      -4.699,
+      0.544,
+      -1.5708
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 3.66
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 1.5,
+     "theta_deg": 15,
+     "camera_pose": [
+      13.3118,
+      -4.7501,
+      0.544,
+      -1.309
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 3.53
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 1.5,
+     "theta_deg": 30,
+     "camera_pose": [
+      12.95,
+      -4.9,
+      0.544,
+      -1.0472
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 3.17
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 1.5,
+     "theta_deg": 45,
+     "camera_pose": [
+      12.6393,
+      -5.1383,
+      0.544,
+      -0.7854
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 2.59
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 1.5,
+     "theta_deg": 60,
+     "camera_pose": [
+      12.401,
+      -5.449,
+      0.544,
+      -0.5236
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 1.83
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 1.5,
+     "theta_deg": 75,
+     "camera_pose": [
+      12.2511,
+      -5.8108,
+      0.544,
+      -0.2618
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 0.95
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 2.0,
+     "theta_deg": 0,
+     "camera_pose": [
+      13.7,
+      -4.199,
+      0.544,
+      -1.5708
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 2.74
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 2.0,
+     "theta_deg": 15,
+     "camera_pose": [
+      13.1824,
+      -4.2671,
+      0.544,
+      -1.309
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 2.65
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 2.0,
+     "theta_deg": 30,
+     "camera_pose": [
+      12.7,
+      -4.4669,
+      0.544,
+      -1.0472
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 2.38
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 2.0,
+     "theta_deg": 45,
+     "camera_pose": [
+      12.2858,
+      -4.7848,
+      0.544,
+      -0.7854
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 1.94
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 2.0,
+     "theta_deg": 60,
+     "camera_pose": [
+      11.9679,
+      -5.199,
+      0.544,
+      -0.5236
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 1.37
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 2.0,
+     "theta_deg": 75,
+     "camera_pose": [
+      11.7681,
+      -5.6814,
+      0.544,
+      -0.2618
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 0.71
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 2.5,
+     "theta_deg": 30,
+     "camera_pose": [
+      12.45,
+      -4.0339,
+      0.544,
+      -1.0472
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 1.9
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 2.5,
+     "theta_deg": 45,
+     "camera_pose": [
+      11.9322,
+      -4.4312,
+      0.544,
+      -0.7854
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 1.55
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 2.5,
+     "theta_deg": 60,
+     "camera_pose": [
+      11.5349,
+      -4.949,
+      0.544,
+      -0.5236
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 1.1
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 2.5,
+     "theta_deg": 75,
+     "camera_pose": [
+      11.2852,
+      -5.552,
+      0.544,
+      -0.2618
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 0.57
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 3.0,
+     "theta_deg": 45,
+     "camera_pose": [
+      11.5787,
+      -4.0777,
+      0.544,
+      -0.7854
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 1.29
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 3.0,
+     "theta_deg": 60,
+     "camera_pose": [
+      11.1019,
+      -4.699,
+      0.544,
+      -0.5236
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 0.91
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 3.0,
+     "theta_deg": 75,
+     "camera_pose": [
+      10.8022,
+      -5.4225,
+      0.544,
+      -0.2618
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 0.47
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 4.0,
+     "theta_deg": 60,
+     "camera_pose": [
+      10.2359,
+      -4.199,
+      0.544,
+      -0.5236
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 0.69
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 4.0,
+     "theta_deg": 75,
+     "camera_pose": [
+      9.8363,
+      -5.1637,
+      0.544,
+      -0.2618
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 0.36
+    }
+   ]
+  },
+  {
+   "camera": {
+    "width": 1640,
+    "height": 1232,
+    "hfov": 1.085595,
+    "noise_stddev": 0.007
+   },
+   "poses": [
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 0.5,
+     "theta_deg": 0,
+     "camera_pose": [
+      13.7,
+      -5.651,
+      0.055,
+      -1.5708
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 33.98
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 0.5,
+     "theta_deg": 15,
+     "camera_pose": [
+      13.5706,
+      -5.668,
+      0.055,
+      -1.309
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 32.83
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 0.5,
+     "theta_deg": 30,
+     "camera_pose": [
+      13.45,
+      -5.718,
+      0.055,
+      -1.0472
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 29.43
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 0.5,
+     "theta_deg": 45,
+     "camera_pose": [
+      13.3464,
+      -5.7974,
+      0.055,
+      -0.7854
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 24.03
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 0.5,
+     "theta_deg": 60,
+     "camera_pose": [
+      13.267,
+      -5.901,
+      0.055,
+      -0.5236
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 16.99
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 0.5,
+     "theta_deg": 75,
+     "camera_pose": [
+      13.217,
+      -6.0216,
+      0.055,
+      -0.2618
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 8.8
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 0.75,
+     "theta_deg": 0,
+     "camera_pose": [
+      13.7,
+      -5.401,
+      0.055,
+      -1.5708
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 22.66
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 0.75,
+     "theta_deg": 15,
+     "camera_pose": [
+      13.5059,
+      -5.4266,
+      0.055,
+      -1.309
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 21.88
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 0.75,
+     "theta_deg": 30,
+     "camera_pose": [
+      13.325,
+      -5.5015,
+      0.055,
+      -1.0472
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 19.62
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 0.75,
+     "theta_deg": 45,
+     "camera_pose": [
+      13.1697,
+      -5.6207,
+      0.055,
+      -0.7854
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 16.02
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 0.75,
+     "theta_deg": 60,
+     "camera_pose": [
+      13.0505,
+      -5.776,
+      0.055,
+      -0.5236
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 11.33
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 0.75,
+     "theta_deg": 75,
+     "camera_pose": [
+      12.9756,
+      -5.9569,
+      0.055,
+      -0.2618
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 5.86
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 1.0,
+     "theta_deg": 0,
+     "camera_pose": [
+      13.7,
+      -5.151,
+      0.055,
+      -1.5708
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 16.99
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 1.0,
+     "theta_deg": 15,
+     "camera_pose": [
+      13.4412,
+      -5.1851,
+      0.055,
+      -1.309
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 16.41
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 1.0,
+     "theta_deg": 30,
+     "camera_pose": [
+      13.2,
+      -5.285,
+      0.055,
+      -1.0472
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 14.72
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 1.0,
+     "theta_deg": 45,
+     "camera_pose": [
+      12.9929,
+      -5.4439,
+      0.055,
+      -0.7854
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 12.01
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 1.0,
+     "theta_deg": 60,
+     "camera_pose": [
+      12.834,
+      -5.651,
+      0.055,
+      -0.5236
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 8.5
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 1.0,
+     "theta_deg": 75,
+     "camera_pose": [
+      12.7341,
+      -5.8922,
+      0.055,
+      -0.2618
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 4.4
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 1.25,
+     "theta_deg": 0,
+     "camera_pose": [
+      13.7,
+      -4.901,
+      0.055,
+      -1.5708
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 13.59
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 1.25,
+     "theta_deg": 15,
+     "camera_pose": [
+      13.3765,
+      -4.9436,
+      0.055,
+      -1.309
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 13.13
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 1.25,
+     "theta_deg": 30,
+     "camera_pose": [
+      13.075,
+      -5.0685,
+      0.055,
+      -1.0472
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 11.77
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 1.25,
+     "theta_deg": 45,
+     "camera_pose": [
+      12.8161,
+      -5.2671,
+      0.055,
+      -0.7854
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 9.61
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 1.25,
+     "theta_deg": 60,
+     "camera_pose": [
+      12.6175,
+      -5.526,
+      0.055,
+      -0.5236
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 6.8
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 1.25,
+     "theta_deg": 75,
+     "camera_pose": [
+      12.4926,
+      -5.8275,
+      0.055,
+      -0.2618
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 3.52
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 1.5,
+     "theta_deg": 0,
+     "camera_pose": [
+      13.7,
+      -4.651,
+      0.055,
+      -1.5708
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 11.33
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 1.5,
+     "theta_deg": 15,
+     "camera_pose": [
+      13.3118,
+      -4.7021,
+      0.055,
+      -1.309
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 10.94
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 1.5,
+     "theta_deg": 30,
+     "camera_pose": [
+      12.95,
+      -4.852,
+      0.055,
+      -1.0472
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 9.81
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 1.5,
+     "theta_deg": 45,
+     "camera_pose": [
+      12.6393,
+      -5.0903,
+      0.055,
+      -0.7854
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 8.01
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 1.5,
+     "theta_deg": 60,
+     "camera_pose": [
+      12.401,
+      -5.401,
+      0.055,
+      -0.5236
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 5.66
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 1.5,
+     "theta_deg": 75,
+     "camera_pose": [
+      12.2511,
+      -5.7628,
+      0.055,
+      -0.2618
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 2.93
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 2.0,
+     "theta_deg": 0,
+     "camera_pose": [
+      13.7,
+      -4.151,
+      0.055,
+      -1.5708
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 8.5
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 2.0,
+     "theta_deg": 15,
+     "camera_pose": [
+      13.1824,
+      -4.2191,
+      0.055,
+      -1.309
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 8.21
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 2.0,
+     "theta_deg": 30,
+     "camera_pose": [
+      12.7,
+      -4.4189,
+      0.055,
+      -1.0472
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 7.36
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 2.0,
+     "theta_deg": 45,
+     "camera_pose": [
+      12.2858,
+      -4.7368,
+      0.055,
+      -0.7854
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 6.01
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 2.0,
+     "theta_deg": 60,
+     "camera_pose": [
+      11.9679,
+      -5.151,
+      0.055,
+      -0.5236
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 4.25
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 2.0,
+     "theta_deg": 75,
+     "camera_pose": [
+      11.7681,
+      -5.6334,
+      0.055,
+      -0.2618
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 2.2
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 2.5,
+     "theta_deg": 30,
+     "camera_pose": [
+      12.45,
+      -3.9859,
+      0.055,
+      -1.0472
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 5.89
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 2.5,
+     "theta_deg": 45,
+     "camera_pose": [
+      11.9322,
+      -4.3832,
+      0.055,
+      -0.7854
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 4.81
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 2.5,
+     "theta_deg": 60,
+     "camera_pose": [
+      11.5349,
+      -4.901,
+      0.055,
+      -0.5236
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 3.4
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 2.5,
+     "theta_deg": 75,
+     "camera_pose": [
+      11.2852,
+      -5.504,
+      0.055,
+      -0.2618
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 1.76
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 3.0,
+     "theta_deg": 45,
+     "camera_pose": [
+      11.5787,
+      -4.0297,
+      0.055,
+      -0.7854
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 4.0
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 3.0,
+     "theta_deg": 60,
+     "camera_pose": [
+      11.1019,
+      -4.651,
+      0.055,
+      -0.5236
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 2.83
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 3.0,
+     "theta_deg": 75,
+     "camera_pose": [
+      10.8022,
+      -5.3745,
+      0.055,
+      -0.2618
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 1.47
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 4.0,
+     "theta_deg": 60,
+     "camera_pose": [
+      10.2359,
+      -4.151,
+      0.055,
+      -0.5236
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 2.12
+    },
+    {
+     "target": "marker 12 (A05-01)",
+     "r": 4.0,
+     "theta_deg": 75,
+     "camera_pose": [
+      9.8363,
+      -5.1157,
+      0.055,
+      -0.2618
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 1.1
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 0.5,
+     "theta_deg": 0,
+     "camera_pose": [
+      13.7,
+      -5.699,
+      0.544,
+      -1.5708
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 14.06
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 0.5,
+     "theta_deg": 15,
+     "camera_pose": [
+      13.5706,
+      -5.716,
+      0.544,
+      -1.309
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 13.58
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 0.5,
+     "theta_deg": 30,
+     "camera_pose": [
+      13.45,
+      -5.766,
+      0.544,
+      -1.0472
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 12.18
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 0.5,
+     "theta_deg": 45,
+     "camera_pose": [
+      13.3464,
+      -5.8454,
+      0.544,
+      -0.7854
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 9.94
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 0.5,
+     "theta_deg": 60,
+     "camera_pose": [
+      13.267,
+      -5.949,
+      0.544,
+      -0.5236
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 7.03
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 0.5,
+     "theta_deg": 75,
+     "camera_pose": [
+      13.217,
+      -6.0696,
+      0.544,
+      -0.2618
+     ],
+     "frames": 10,
+     "reads": 9,
+     "px_per_cell": 3.64
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 0.75,
+     "theta_deg": 0,
+     "camera_pose": [
+      13.7,
+      -5.449,
+      0.544,
+      -1.5708
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 9.37
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 0.75,
+     "theta_deg": 15,
+     "camera_pose": [
+      13.5059,
+      -5.4746,
+      0.544,
+      -1.309
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 9.06
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 0.75,
+     "theta_deg": 30,
+     "camera_pose": [
+      13.325,
+      -5.5495,
+      0.544,
+      -1.0472
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 8.12
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 0.75,
+     "theta_deg": 45,
+     "camera_pose": [
+      13.1697,
+      -5.6687,
+      0.544,
+      -0.7854
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 6.63
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 0.75,
+     "theta_deg": 60,
+     "camera_pose": [
+      13.0505,
+      -5.824,
+      0.544,
+      -0.5236
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 4.69
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 0.75,
+     "theta_deg": 75,
+     "camera_pose": [
+      12.9756,
+      -6.0049,
+      0.544,
+      -0.2618
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 2.43
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 1.0,
+     "theta_deg": 0,
+     "camera_pose": [
+      13.7,
+      -5.199,
+      0.544,
+      -1.5708
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 7.03
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 1.0,
+     "theta_deg": 15,
+     "camera_pose": [
+      13.4412,
+      -5.2331,
+      0.544,
+      -1.309
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 6.79
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 1.0,
+     "theta_deg": 30,
+     "camera_pose": [
+      13.2,
+      -5.333,
+      0.544,
+      -1.0472
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 6.09
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 1.0,
+     "theta_deg": 45,
+     "camera_pose": [
+      12.9929,
+      -5.4919,
+      0.544,
+      -0.7854
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 4.97
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 1.0,
+     "theta_deg": 60,
+     "camera_pose": [
+      12.834,
+      -5.699,
+      0.544,
+      -0.5236
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 3.52
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 1.0,
+     "theta_deg": 75,
+     "camera_pose": [
+      12.7341,
+      -5.9402,
+      0.544,
+      -0.2618
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 1.82
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 1.25,
+     "theta_deg": 0,
+     "camera_pose": [
+      13.7,
+      -4.949,
+      0.544,
+      -1.5708
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 5.62
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 1.25,
+     "theta_deg": 15,
+     "camera_pose": [
+      13.3765,
+      -4.9916,
+      0.544,
+      -1.309
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 5.43
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 1.25,
+     "theta_deg": 30,
+     "camera_pose": [
+      13.075,
+      -5.1165,
+      0.544,
+      -1.0472
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 4.87
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 1.25,
+     "theta_deg": 45,
+     "camera_pose": [
+      12.8161,
+      -5.3151,
+      0.544,
+      -0.7854
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 3.98
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 1.25,
+     "theta_deg": 60,
+     "camera_pose": [
+      12.6175,
+      -5.574,
+      0.544,
+      -0.5236
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 2.81
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 1.25,
+     "theta_deg": 75,
+     "camera_pose": [
+      12.4926,
+      -5.8755,
+      0.544,
+      -0.2618
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 1.46
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 1.5,
+     "theta_deg": 0,
+     "camera_pose": [
+      13.7,
+      -4.699,
+      0.544,
+      -1.5708
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 4.69
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 1.5,
+     "theta_deg": 15,
+     "camera_pose": [
+      13.3118,
+      -4.7501,
+      0.544,
+      -1.309
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 4.53
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 1.5,
+     "theta_deg": 30,
+     "camera_pose": [
+      12.95,
+      -4.9,
+      0.544,
+      -1.0472
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 4.06
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 1.5,
+     "theta_deg": 45,
+     "camera_pose": [
+      12.6393,
+      -5.1383,
+      0.544,
+      -0.7854
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 3.31
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 1.5,
+     "theta_deg": 60,
+     "camera_pose": [
+      12.401,
+      -5.449,
+      0.544,
+      -0.5236
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 2.34
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 1.5,
+     "theta_deg": 75,
+     "camera_pose": [
+      12.2511,
+      -5.8108,
+      0.544,
+      -0.2618
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 1.21
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 2.0,
+     "theta_deg": 0,
+     "camera_pose": [
+      13.7,
+      -4.199,
+      0.544,
+      -1.5708
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 3.52
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 2.0,
+     "theta_deg": 15,
+     "camera_pose": [
+      13.1824,
+      -4.2671,
+      0.544,
+      -1.309
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 3.4
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 2.0,
+     "theta_deg": 30,
+     "camera_pose": [
+      12.7,
+      -4.4669,
+      0.544,
+      -1.0472
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 3.04
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 2.0,
+     "theta_deg": 45,
+     "camera_pose": [
+      12.2858,
+      -4.7848,
+      0.544,
+      -0.7854
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 2.49
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 2.0,
+     "theta_deg": 60,
+     "camera_pose": [
+      11.9679,
+      -5.199,
+      0.544,
+      -0.5236
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 1.76
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 2.0,
+     "theta_deg": 75,
+     "camera_pose": [
+      11.7681,
+      -5.6814,
+      0.544,
+      -0.2618
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 0.91
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 2.5,
+     "theta_deg": 30,
+     "camera_pose": [
+      12.45,
+      -4.0339,
+      0.544,
+      -1.0472
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 2.44
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 2.5,
+     "theta_deg": 45,
+     "camera_pose": [
+      11.9322,
+      -4.4312,
+      0.544,
+      -0.7854
+     ],
+     "frames": 10,
+     "reads": 10,
+     "px_per_cell": 1.99
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 2.5,
+     "theta_deg": 60,
+     "camera_pose": [
+      11.5349,
+      -4.949,
+      0.544,
+      -0.5236
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 1.41
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 2.5,
+     "theta_deg": 75,
+     "camera_pose": [
+      11.2852,
+      -5.552,
+      0.544,
+      -0.2618
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 0.73
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 3.0,
+     "theta_deg": 45,
+     "camera_pose": [
+      11.5787,
+      -4.0777,
+      0.544,
+      -0.7854
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 1.66
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 3.0,
+     "theta_deg": 60,
+     "camera_pose": [
+      11.1019,
+      -4.699,
+      0.544,
+      -0.5236
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 1.17
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 3.0,
+     "theta_deg": 75,
+     "camera_pose": [
+      10.8022,
+      -5.4225,
+      0.544,
+      -0.2618
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 0.61
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 4.0,
+     "theta_deg": 60,
+     "camera_pose": [
+      10.2359,
+      -4.199,
+      0.544,
+      -0.5236
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 0.88
+    },
+    {
+     "target": "label SKU-0017 (A05-01 slot 2)",
+     "r": 4.0,
+     "theta_deg": 75,
+     "camera_pose": [
+      9.8363,
+      -5.1637,
+      0.544,
+      -0.2618
+     ],
+     "frames": 10,
+     "reads": 0,
+     "px_per_cell": 0.45
+    }
+   ]
+  }
+ ]
+}

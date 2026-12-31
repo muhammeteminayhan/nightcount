@@ -1,0 +1,23 @@
+[INFO] [1798683225.830622218] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/check_camera_0 (ignition.msgs.Image) -> /check_camera_0 (sensor_msgs/msg/Image)] (Lazy 0)
+[INFO] [1798683225.831643287] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/check_camera_1 (ignition.msgs.Image) -> /check_camera_1 (sensor_msgs/msg/Image)] (Lazy 0)
+[INFO] [1798683225.831810946] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/check_camera_2 (ignition.msgs.Image) -> /check_camera_2 (sensor_msgs/msg/Image)] (Lazy 0)
+[INFO] [1798683225.831937787] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/check_camera_3 (ignition.msgs.Image) -> /check_camera_3 (sensor_msgs/msg/Image)] (Lazy 0)
+[INFO] [1798683225.832043729] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/check_camera_4 (ignition.msgs.Image) -> /check_camera_4 (sensor_msgs/msg/Image)] (Lazy 0)
+[INFO] [1798683225.832148651] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/check_camera_5 (ignition.msgs.Image) -> /check_camera_5 (sensor_msgs/msg/Image)] (Lazy 0)
+[INFO] [1798683225.832248098] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/check_camera_6 (ignition.msgs.Image) -> /check_camera_6 (sensor_msgs/msg/Image)] (Lazy 0)
+[INFO] [1798683225.832342242] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/check_camera_7 (ignition.msgs.Image) -> /check_camera_7 (sensor_msgs/msg/Image)] (Lazy 0)
+[INFO] [1798683225.832612964] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/check_camera_8 (ignition.msgs.Image) -> /check_camera_8 (sensor_msgs/msg/Image)] (Lazy 0)
+[INFO] [1798683225.832719395] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/check_camera_9 (ignition.msgs.Image) -> /check_camera_9 (sensor_msgs/msg/Image)] (Lazy 0)
+libEGL warning: egl: failed to create dri2 screen
+libEGL warning: egl: failed to create dri2 screen
+[1;33m[Wrn] [Ogre2Camera.cc:390] [0m[1;33mOgre2Camera::SetVisibilityMask: Mask bits [0m[1;33mc0000000[0m[1;33m are set but will be ignored as they conflict with the [0m[1;33mreserved bits used internally by the ogre2 backend.[0m[1;33m[0m
+[1;33m[Wrn] [Ogre2Camera.cc:390] [0m[1;33mOgre2Camera::SetVisibilityMask: Mask bits [0m[1;33mc0000000[0m[1;33m are set but will be ignored as they conflict with the [0m[1;33mreserved bits used internally by the ogre2 backend.[0m[1;33m[0m
+[1;33m[Wrn] [Ogre2Camera.cc:390] [0m[1;33mOgre2Camera::SetVisibilityMask: Mask bits [0m[1;33mc0000000[0m[1;33m are set but will be ignored as they conflict with the [0m[1;33mreserved bits used internally by the ogre2 backend.[0m[1;33m[0m
+[1;33m[Wrn] [Ogre2Camera.cc:390] [0m[1;33mOgre2Camera::SetVisibilityMask: Mask bits [0m[1;33mc0000000[0m[1;33m are set but will be ignored as they conflict with the [0m[1;33mreserved bits used internally by the ogre2 backend.[0m[1;33m[0m
+[1;33m[Wrn] [Ogre2Camera.cc:390] [0m[1;33mOgre2Camera::SetVisibilityMask: Mask bits [0m[1;33mc0000000[0m[1;33m are set but will be ignored as they conflict with the [0m[1;33mreserved bits used internally by the ogre2 backend.[0m[1;33m[0m
+[1;33m[Wrn] [Ogre2Camera.cc:390] [0m[1;33mOgre2Camera::SetVisibilityMask: Mask bits [0m[1;33mc0000000[0m[1;33m are set but will be ignored as they conflict with the [0m[1;33mreserved bits used internally by the ogre2 backend.[0m[1;33m[0m
+[1;33m[Wrn] [Ogre2Camera.cc:390] [0m[1;33mOgre2Camera::SetVisibilityMask: Mask bits [0m[1;33mc0000000[0m[1;33m are set but will be ignored as they conflict with the [0m[1;33mreserved bits used internally by the ogre2 backend.[0m[1;33m[0m
+[1;33m[Wrn] [Ogre2Camera.cc:390] [0m[1;33mOgre2Camera::SetVisibilityMask: Mask bits [0m[1;33mc0000000[0m[1;33m are set but will be ignored as they conflict with the [0m[1;33mreserved bits used internally by the ogre2 backend.[0m[1;33m[0m
+[1;33m[Wrn] [Ogre2Camera.cc:390] [0m[1;33mOgre2Camera::SetVisibilityMask: Mask bits [0m[1;33mc0000000[0m[1;33m are set but will be ignored as they conflict with the [0m[1;33mreserved bits used internally by the ogre2 backend.[0m[1;33m[0m
+[1;33m[Wrn] [Ogre2Camera.cc:390] [0m[1;33mOgre2Camera::SetVisibilityMask: Mask bits [0m[1;33mc0000000[0m[1;33m are set but will be ignored as they conflict with the [0m[1;33mreserved bits used internally by the ogre2 backend.[0m[1;33m[0m
+[INFO] [1798683234.735448441] [rclcpp]: signal_handler(SIGINT/SIGTERM)

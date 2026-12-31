@@ -1,0 +1,137 @@
+{
+  "route": "src/nightcount_mission/config/phase3_aisle1.yaml",
+  "git": {
+    "commit": "92f88e74ef959dc8826605fa8fa3f87d9e30600c",
+    "tracked_changes": true
+  },
+  "started": "2026-12-31T05:56:45.686305+03:00",
+  "finished": "2026-12-31T06:04:34.274643+03:00",
+  "completed": true,
+  "error": null,
+  "sim_time_s": 158.68,
+  "wall_time_s": 468.59,
+  "rtf": 0.339,
+  "summary": {
+    "goals": 3,
+    "outcomes": {
+      "reached": 3,
+      "unreachable": 0,
+      "failed": 0,
+      "stopped_short": 0,
+      "timeout": 0,
+      "rejected": 0,
+      "canceled": 0
+    },
+    "laps": 1,
+    "laps_without_failure": [
+      1
+    ],
+    "localization_error_while_driving": {
+      "samples": 159,
+      "mean_m": 0.0553,
+      "max_m": 0.0948,
+      "max_yaw_rad": 0.0151
+    }
+  },
+  "results": [
+    {
+      "lap": 1,
+      "name": "west_aisle1",
+      "outcome": "reached",
+      "reason": "stopped 0.14 m and 0.10 rad from the goal",
+      "goal": [
+        0.0,
+        -4.9,
+        0.0
+      ],
+      "final_pose": [
+        0.1026,
+        -5.0008,
+        -0.103
+      ],
+      "position_error_m": 0.1438,
+      "yaw_error_rad": 0.103,
+      "planned_length_m": 0.141,
+      "budget_s": 121.4142134728112,
+      "recoveries": 0,
+      "sim_time_s": 0.1,
+      "wall_time_s": 0.134,
+      "pl1_w": 24.25,
+      "truth_pose": [
+        0.0961,
+        -5.0308,
+        -0.0979
+      ],
+      "localization_error_m": 0.0307,
+      "localization_yaw_error_rad": 0.0051,
+      "scan_returns": 275,
+      "scan_beams": 360
+    },
+    {
+      "lap": 1,
+      "name": "east_aisle1",
+      "outcome": "reached",
+      "reason": "stopped 0.15 m and 0.06 rad from the goal",
+      "goal": [
+        16.6,
+        -4.9,
+        3.1416
+      ],
+      "final_pose": [
+        16.4547,
+        -4.9032,
+        -3.078
+      ],
+      "position_error_m": 0.1453,
+      "yaw_error_rad": 0.0636,
+      "planned_length_m": 16.705,
+      "budget_s": 287.04539235625657,
+      "recoveries": 0,
+      "sim_time_s": 79.691,
+      "wall_time_s": 213.486,
+      "pl1_w": 21.375,
+      "truth_pose": [
+        16.4861,
+        -4.9723,
+        -3.1019
+      ],
+      "localization_error_m": 0.0759,
+      "localization_yaw_error_rad": 0.0209,
+      "scan_returns": 195,
+      "scan_beams": 360
+    },
+    {
+      "lap": 1,
+      "name": "west_aisle1_back",
+      "outcome": "reached",
+      "reason": "stopped 0.15 m and 0.11 rad from the goal",
+      "goal": [
+        0.0,
+        -4.9,
+        0.0
+      ],
+      "final_pose": [
+        0.1008,
+        -5.0052,
+        0.1131
+      ],
+      "position_error_m": 0.1457,
+      "yaw_error_rad": 0.1131,
+      "planned_length_m": 16.654,
+      "budget_s": 286.54241626801456,
+      "recoveries": 0,
+      "sim_time_s": 78.892,
+      "wall_time_s": 253.23,
+      "pl1_w": 16.5,
+      "truth_pose": [
+        0.1258,
+        -5.0435,
+        0.1407
+      ],
+      "localization_error_m": 0.0458,
+      "localization_yaw_error_rad": 0.0406,
+      "scan_returns": 217,
+      "scan_beams": 360
+    }
+  ]
+}
