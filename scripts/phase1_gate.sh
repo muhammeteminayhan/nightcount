@@ -31,7 +31,7 @@ ROUTE="$CONFIG/phase1_tour.yaml"; LAPS=3
 [ "$MODE" = map ] && { ROUTE="$CONFIG/mapping_route.yaml"; LAPS=1; }
 [ "$MODE" = blocked ] && LAPS=1
 # A static box across aisle 1 that covers wp07_aisle1_mid (8.3, -4.9): 1.0 m along the
-# aisle, 2.4 m of its 2.5 m width, 1.0 m high (the LiDAR scans at about 0.17 m). Its near
+# aisle, 2.4 m of its 2.5 m width, 1.0 m high (the LiDAR scans at about 0.13 m). Its near
 # face is at x = 8.2, so once the robot has seen that face the waypoint is 0.1 m behind an
 # obstacle, inside the robot's inscribed radius: no plan can end there, from either side.
 # (With the waypoint deep inside the box, the planner would try the box's unseen far side.)
@@ -48,7 +48,13 @@ pl1() {
   if [ -r "$f" ]; then echo "$(($(cat "$f") / 1000000)) W"; else echo unreadable; fi
 }
 machine() { log "$1: PL1 $(pl1), load $(cut -d' ' -f1-3 /proc/loadavg)"; }
-foreign_gazebo() { ps -eo pid,etime,args | grep '[i]gn gazebo' | grep -v nightcount_sim | cut -c1-120; }
+# A simulator is found by its executable, not by text in a command line: a shell that only
+# mentions "ign gazebo", such as a loop waiting for this run, is no simulator. Fortress's
+# `ign gazebo` and the later `gz sim` run as ruby, Gazebo Classic as gzserver.
+foreign_gazebo() {
+  ps -eo pid,etime,comm,args | awk '($3 ~ /^ruby/ && /ign gazebo|gz sim/) || $3 == "gzserver"' \
+    | grep -v nightcount_sim | cut -c1-120
+}
 our_stack() { ps -eo pid,args | grep -E '[i]gn gazebo.*nightcount_sim|[r]os2 launch nightcount' | cut -c1-120; }
 
 commit="$(git -C "$ROOT" rev-parse --short HEAD)"
