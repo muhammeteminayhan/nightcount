@@ -854,3 +854,37 @@ Ama bu koşunun kapsama hesabı yok, ve sebebi benim hatam. Survey sürerken kap
 
 ### Sırada ne var
 Kapı koşusu 1 (`s001`, tam tur) koşuyor. Ardından kapı koşusu 2 (`s001_blocked`). İkisi aynı kodla (`7bf247d`) koşacak.
+
+## 2026-12-31 — Faz 4, blok 3: Kapı koşusu 1, bir DDS yarışı ve üzerine yazılan test dosyası
+
+### Ne yaptım
+**Kapı koşusu 1 (`s001`, tam gece) geçti** (`results/phase4/s001-20261231-072209/`, kod `7bf247d`).
+- Altı koşunun hepsi engelsiz sonuna kadar sürüldü ve robot dock'a döndü: 49 hedefin 49'u.
+- Kapsama 84/90 çıktı, koşudan önce commit'lediğim beklentinin birebir aynısı. Kapsanmayan 6 lokasyon, iki occluder'ın arkasındaki bay'ler (`expected.txt`).
+- Algı, bütün raflarda: 110/110 palet ve 90/90 marker doğru sayıldı. Raf dışında sayım yok, iki gizli paletten hiçbiri okunmadı.
+- 2.5 m kuralı, seçildiği veri dışında ilk kez burada sınandı ve tuttu. Tek senaryo olduğu için bu bir metrik değil.
+
+**Kapı koşusu 2'nin ilk denemesi ilk hedefte düştü** (`results/phase4/s001_blocked-20261231-075457/`, README'siyle). Survey planner'a ilk yolu sordu, ama 60 s wall içinde goal yanıtı gelmedi. Planner isteği almış, yanıtı gönderememişti:
+```
+[planner_server-14] [WARN] [1798692927.048254237] [planner_server.rclcpp_action]: Failed to send goal response b10459545bd4dfba5ef52f5f9ca9a57 (timeout): client will not receive response, at ./src/rmw_response.cpp:154
+```
+Navigator'a "yanıt kaybolursa goal'u yeniden gönder" mantığını ekledim (`f23f62c`) ve koşuyu tekrarlıyorum.
+
+**Bunu yaparken bir hata daha yaptım.** Yeni testleri `test_navigator.py`'ye yazdım, ama o dosya Faz 1'den beri vardı. Sahte Nav2 sunucularına karşı yedi test içeriyordu. Dosyanın var olup olmadığına bakmadan üzerine yazdım. Diff'te 193 satırlık silmeyi görünce fark ettim, eski testleri geri getirdim (`1f85ee0`). Yeni testler artık ayrı dosyada. Eski yedi test yeni kodla da geçiyor.
+
+### Neden böyle
+- **Retry'ı neden Navigator'a koydum?** Seçenekler şunlardı:
+  1. Başlangıçta `wait_for_servers`'tan sonra birkaç saniye beklemek. Yarışı ortadan kaldırmıyor, sadece bir süre tahmin edip üstünü örtüyor; makine yükünde o süre yetmeyebilir.
+  2. DDS implementasyonunu değiştirmek (Cyclone DDS). Bu ortam izolasyonuna dokunmak demek, kullanıcı onayı olmadan yapılmaz.
+  3. Kaybolan yanıtı yakalayıp goal'u yeniden göndermek (seçilen). Sorunun olduğu yerde, her goal için çalışıyor.
+  
+  Sınırlar korunuyor: 4 gönderim, her biri 15 s wall. Sunucu gerçekten cevap vermiyorsa yine yüksek sesle hata veriyor. Survey JSON'u yeniden gönderim sayısını (`lost_goal_responses`) raporluyor, sessiz retry yok.
+- **Yalnızca goal yanıtı yeniden deneniyor.** Sonuç yanıtı saniyeler sonra geliyor; o zamana kadar discovery çoktan bitmiş oluyor. Gereksiz bir mekanizma eklemedim.
+- **Koşu 1'i tekrarlamıyorum.** İki kapı koşusu arasındaki tek kod farkı yeniden gönderim yolu. Koşu 1'de goal yanıtı hiç kaybolmadı; kaybolsaydı eski kod 60 s sonra hata verirdi. Yani koşu 1 yeni kodla da aynı davranırdı. Bu farkı kapı özetinde açıkça yazıyorum.
+- **Başarısız denemeyi saklıyorum.** Kapı script'i zaten "başarısızlar dahil" sonuç yazıyor. README, `0/90` ve `0/110` sayılarının neden anlamsız olduğunu söylüyor.
+
+### Yeni kavram
+**DDS discovery iki yönlüdür ve asenkrondur.** ROS 2'de bir service ya da action aslında topic çiftlerinden oluşur: istemcinin istek yazdığı ve sunucunun yanıt yazdığı topic'ler. DDS'te her yazıcı ile okuyucu birbirini ayrı ayrı keşfediyor. İstemcinin "sunucu hazır" demesi (`wait_for_server`), istemcinin sunucunun istek okuyucusunu ve yanıt yazıcısını gördüğü anlamına geliyor. Sunucunun istemcinin yanıt okuyucusunu görmüş olduğunu garanti etmiyor. İstemci hemen istek atarsa, istek ulaşıyor ama yanıtın gideceği okuyucu sunucu tarafında henüz eşleşmemiş olabiliyor. Fast DDS'in rmw katmanı bu durumda kısa bir süre bekleyip yanıtı bırakıyor; logdaki `rmw_response.cpp:154` mesajı bu. Yük altında discovery yavaşladığı için bu yarış ancak arada bir görülüyor. Bu projede ilk kez bu gece, bu koşuda görüldü.
+
+### Sırada ne var
+Kapı koşusu 2'nin ikinci denemesi koşuyor (kod `1f85ee0`). Bitince sonuç, beklentiyle karşılaştırma, `docs/04` ve kapı özeti.
