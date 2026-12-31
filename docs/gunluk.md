@@ -669,3 +669,142 @@ hidden pallets: 4
 3. **Tekrarlanabilirlik test edilmeden iddia edilemez.** Aynı süreçte iki kez üretmek, Python'un string set'lerinin sırasını değiştirmez. O sıra hash seed'e bağlı ve süreçten sürece değişebilir. Bu yüzden kapı, iki ayrı süreçte farklı `PYTHONHASHSEED` ile üretip çıktıları bayt bayt karşılaştırıyor. Aynı test her `colcon test`'te de koşuyor.
 
 **Birini daha derin anlatayım mı?** Sabah cevabını bekliyorum. Gece kuralı gereği Faz 3'e beklemeden geçiyorum; main'e merge yok.
+
+## 2026-12-31 — Faz 3, blok 1: Menzil ölçümü, kamera kararı ve mast
+
+### Ne yaptım
+- **Menzil ölçümü** (`451d4c2`, `79ab4c9`; `results/phase3/range-20261231-051142/`). `scripts/measure_label_range.py` s001'in gerçek etiketlerini robot kamerasının lensi ve gürültüsüyle okuyor. Ölçülen iki etiket A05-01'de: işaretçi 12 ve P0015'in QR etiketi. Ölçüm planı:
+  - 0.5–4 m arası 9 mesafe, 0–75° arası 6 açı; yalnız koridorun içinde kalan pozlar;
+  - her pozda 10 kare;
+  - üç görüntü boyutu: 640×480, 1280×960, 1640×1232.
+- **Bulgu: sorun menzil değil, görüş alanı.** Robot kamerası yerden 0.093 m yüksekte ve ileri bakıyor. Koridorda sürerken etiketleri 59°'den dik açıyla görüyor. Rafa dönse bile 2. ve 3. seviye görüş alanına girmiyor. Ayrıntı ve tablo: `docs/03-perception.md` §1–2.
+- **Kamera direği (mast)** (`2fb16ef`). `nightcount_sim/mast.py` robota üç kamera ekliyor:
+  - robotun soluna bakan, yatay;
+  - 0.30, 1.44 ve 2.64 m yükseklikte, her raf seviyesine bir kamera;
+  - aynı lens, 1280×960, 5 Hz.
+
+  Direk LiDAR'ın üstünden başlıyor. Aynı Python kaynağı hem Gazebo'nun SDF modelini hem robot_state_publisher'ın URDF'ini üretiyor. `test_mast.py` ikisinin her kamerayı aynı yere koyduğunu kontrol ediyor. `nav.launch.py` artık `mast` ve `world` argümanlarını alıyor; ikincisi üretilmiş bir senaryo dünyası olabilir.
+- **Mast kontrolü** (`7d5021a`; `results/phase3/mast-20261231-053159/`). `check_mast.sh` önce mastsız, sonra mastlı koşuyor:
+  - RTF 0.943'ten 0.847'ye düştü (30 s pencere, ikisi de PL1 140 W'tan başladı);
+  - her kamera tam 5 Hz yayın yapıyor, güvenilir (reliable) abonede kayıp yok;
+  - TF ile SDF aynı yeri gösteriyor;
+  - robotu 1. koridora koyunca her kamera yalnız kendi seviyesinin işaretçisini ve etiketlerini okudu.
+
+  İlk deneme iki script hatasında takıldı. Kaydı (`mast-20261231-052520`) ölçen koşunun yanında duruyor.
+
+### Neden böyle
+- **Önce ölçüm.** CLAUDE.md "önce ölç, sonra karar ver" diyor. Ölçmeden "çözünürlüğü artır" deseydim yanlış problemi çözerdim: daha yüksek çözünürlük ne açıyı düzeltiyor ne de 2. ve 3. seviyeyi görüş alanına sokuyor.
+- **Değerlendirdiğim seçenekler:**
+  - (a) Kamera olduğu gibi kalır, robot her göze dönüp durur. Yine de yalnız 1. seviyeyi görür; reddettim.
+  - (b) Yalnız çözünürlük. Görüş alanı sorununu çözmüyor; reddettim.
+  - (c) Tek, yüksek, eğik bir kamera. Üç seviyenin kodları 0.06–2.94 m arasında. 1.3 m'den hepsini görmek için yaklaşık 96° dikey görüş alanı gerekir; lens 48.7° veriyor. Daha geriye gitmeye de koridorda yer yok. Reddettim.
+  - (d) Pan/tilt kafa. Hareketli parça demek; görev her gözde kamerayı üç kez yönlendirip beklemek zorunda kalır. Reddettim.
+  - (e) **Mast, seviye başına bir yan kamera. Seçtim.** Her seviye yaklaşık 1.3 m'den, ölçülen menzilin rahatça içinde, dik açıyla görülüyor. Etiketler sürerken okunuyor, durmaya gerek yok.
+- **1280×960, 640×480 değil.** 640×480 QR etiketini 30°'de yalnız 1.25 m'ye kadar okuyor. Bu, 1.3 m'deki görüşün tam kenarı demek: robot koridor ortasından biraz saparsa okuma kaybolur. 1280×960 etiketi 45°'ye kadar 2.0 m'den okuyor. 1640×1232 daha da uzağı okuyor ama kare başına 1.64 kat piksel render ediyor ve koridorda o menzile ihtiyaç yok.
+- **5 Hz.** 0.22 m/s'de 4.4 cm'de bir kare düşüyor ve her etiket yaklaşık 35 karede görünüyor. Daha sık kare yalnız RTF'i düşürürdü.
+- **SDF ve URDF tek kaynaktan.** Alternatif, iki dosyayı elle senkron tutmaktı. Faz 0'da TurtleBot3'ün kendi SDF'i ile URDF'i arasında 1 cm'lik bir `base_link` farkı bulmuştuk; aynı tür bir fark, etiketleri haritada sessizce kaydırırdı. Tek kaynak ve bir test bunu imkânsız kılıyor.
+- **Faz 1 kapısı mastsız kaldı.** Faz 1 sonuçları mastsız robotla ölçüldü ve öyle tekrar üretilebilir kalmalı. `phase1_gate.sh tour mast` ile aynı tur mastlı da koşulabiliyor.
+- **Kayıt kararları** (gece kuralı: onay beklemeden önerilen seçeneği uyguladım):
+  - kamera kurulumu: mast, üç yan kamera;
+  - 1280×960 ve 5 Hz;
+  - kameralar sola bakıyor, her koridor iki yönde sürülüyor;
+  - direk LiDAR'ın üstünde, havada duruyor; bunu Limitations'a yazdım.
+
+  Değiştirmek istersen hepsi `mast.py`'deki sabitler.
+
+### Yeni kavram
+**URDF ile SDF: aynı robotun iki tarifi.** ROS tarafında TF ağacını robot_state_publisher URDF'ten üretir; "kamera nerede" sorusunun cevabı odur. Gazebo ise görüntüyü SDF'teki sensör pozundan render eder. İkisi farklıysa kamera bir yerden bakar, algı başka bir yerden baktığını sanır. Etiketler haritaya kaymış düşer ve hiçbir hata mesajı çıkmaz. Bu yüzden ikisini aynı sayılardan üretmek ve testle kilitlemek gerekiyor.
+
+**Optical frame (REP 103).** ROS'ta gövde frame'lerinde x ileri, y sol, z yukarıdır. Görüntü verisinde ise başka bir eksen düzeni kullanılır: z bakış yönü, x sağ, y aşağı. Bu yüzden her kameranın iki frame'i var:
+- `mast_camera_N_link`: Gazebo'nun render ettiği, x'i bakış yönünde;
+- `mast_camera_N_optical_frame`: görüntünün `header.frame_id`'si.
+
+Aralarında sabit bir dönüş var: rpy = (−π/2, 0, −π/2). `tf2_echo base_footprint mast_camera_1_optical_frame` bu yüzden RPY (−1.571, 0, 0) veriyor. Optical z robotun soluna (+y), optical x robotun önüne (+x) bakıyor.
+
+### Sırada ne var
+Algı hattı: kodları okuyup kameraya göre konumlarını bulmak, map frame'e taşımak, göze atamak (iki yöntem), dedup ve fotoğraf kanıtı. Ardından Faz 3 kapısı.
+
+## 2026-12-31 — Faz 3, blok 2: Algı hattı: okuma, map frame, göz ataması, dedup
+
+### Ne yaptım
+- **`codes.py`** (`69b9a20`). ArUco işaretçilerini OpenCV ile (sub-pixel köşe iyileştirmesiyle), QR etiketlerini zbar ile okuyor. Her kodun dört köşesinden ve etiket şartnamesindeki boyutundan `cv2.solvePnP` ile kameraya göre pozunu buluyor. Her tespite bir skor veriyor: kod hücresi başına piksel, menzil ölçümündeki okuma eşiğinin iki katına bölünüyor ve 1'de kesiliyor.
+- **`label_detector` node'u** (`69b9a20`). Üç mast kamerasına abone. Her kod için, görüntünün zaman damgasındaki `optical frame → map` dönüşümünü tf2'den alıyor ve tespiti `/detections` topic'inde (`vision_msgs/Detection3DArray`) yayınlıyor. Her tespiti `sightings.jsonl`'a, bir kırpıntısını (crop) da `crops/` klasörüne yazıyor; raporun fotoğraf kanıtı bu kırpıntılar.
+- **`locations.py`**. İki göz atama yöntemi:
+  - hacme göre: raf düzeninden (layout) üretilen göz hacimleri;
+  - en yakın işaretçiye göre: robotun gördüğü işaretçiler, adresleri ERP'den.
+- **`dedup.py`**. Aynı değeri okuyan ve map'te tolerans (0.3 m) içinde kalan tespitler aynı palet sayılıyor. Önce açgözlü (greedy) kümeleme, sonra merkezleri tolerans içine giren kümelerin birleştirilmesi.
+- **`evaluate_perception`** (`92f88e7`, `ee1feb0`). Bir ya da birkaç geçişin tespitlerini truth.db'ye karşı puanlıyor:
+  - okuma recall'ı;
+  - sayım recall'ı ve precision'ı;
+  - konum hatası;
+  - iki yöntemin atama doğruluğu;
+  - işaretçiler, aynı ölçütlerle.
+- **Testler.** Sentetik görüntüler (bilinen pozda çizilmiş etiketler) ve s001'den üretilen truth ile:
+  - `test_codes`: 7;
+  - `test_locations`: 5;
+  - `test_dedup`: 5;
+  - `test_perception_eval`: 3.
+
+### Neden böyle
+- **Node sayım yapmıyor, yalnız tespitleri kaydediyor.** Alternatif, node içinde canlı dedup ve sayımdı. Seçmedim, çünkü tespitler ham kanıt: tolerans ya da menzil sınırı değişince aynı kayıttan yeniden sayılabilmeli. Faz 5'in parametre taraması tam olarak bunu gerektiriyor. Sayım `dedup.cluster` fonksiyonu; değerlendirici de, ileride mutabakat motoru da aynı fonksiyonu çağıracak.
+- **Konum, görüntünün zaman damgasında.** Robot 0.22 m/s ile gidiyor ve görüntü işlenene kadar zaman geçiyor. "En son" dönüşümü kullansaydım, etiket robotun gittiği yöne doğru kayık düşerdi. tf2 Buffer geçmiş dönüşümleri tuttuğu için o anın pozu istenebiliyor.
+- **tf2 beklemesi callback'in dışında.** İlk sürüm, görüntü callback'i içinde `lookup_transform`'u timeout ile bekliyordu. Canlı bir denemede tespitlerin çoğu hiç yerleşmedi ve node kameraların gerisine düştü. Şimdi tespit bir kuyruğa giriyor; 10 Hz'lik bir timer, `can_transform` ile beklemeden, dönüşümü gelmiş olanları yerleştiriyor. 2 s (sim zamanı) içinde dönüşümü gelmeyen tespit `"map": null` ile loglanıyor: sayılmıyor, ama sessizce de kaybolmuyor. (Ayrıntı aşağıda, Yeni kavram'da.)
+- **PnP: IPPE ve y'si aşağı bakan kare.** OpenCV 4.5.4'ün kare hedefe özel yöntemi IPPE_SQUARE, karşıdan bakılan sentetik bir işaretçide birim dönüşü (identity) verdi; köşeler 60 px saptı. Sebep: o yöntem kareyi y'si yukarı tanımlıyor ve karşıdan bakışta bu frame, optical frame'e göre tam π dönük. Kareyi optical frame'in kendi yönünde (y aşağı) tanımlayıp düz IPPE kullandım. `test_codes` bunu üç açıda kontrol ediyor.
+- **Hacme göre atama için layout kullanmak hile mi?** Hayır. Layout stok bilgisi taşımıyor, yalnız rafların geometrisini tutuyor; gerçek bir depoda raf çizimlerinin karşılığı. Robotun ERP'den aldığı tek bilgi işaretçi id → adres eşlemesi. Cevap anahtarına (truth.db) hiçbir yerde bakmıyor.
+- **Dedup anahtarı neden yalnız SKU + konum.** QR etiketi yalnız SKU taşıyor (Faz 2 kararı: palet id'si etikete basılmadı). Bu yüzden aynı SKU'dan yan yana iki palet ancak konumla ayrılabiliyor. Etiketleri 0.87 m aralıklı, tolerans bunun yarısından küçük olmalı. Geçişler arası lokalizasyon farkı ise birkaç cm. 0.3 m ikisinin arasında; doğru değeri Faz 5'teki tarama gösterecek.
+- **Kayıt kararları** (gece kuralı: onay beklemeden önerilen seçeneği uyguladım):
+  - dedup toleransı 0.3 m, değerlendirmede eşleşme mesafesi 0.4 m;
+  - skor tanımı (sezgisel, kalibre değil; Limitations'ta);
+  - dönüşüm bekleme süresi 2 s;
+  - kırpıntı kenar payı ve JPEG kalitesi.
+
+### Yeni kavram
+**PnP (Perspective-n-Point).** Boyutu bilinen bir nesnenin görüntüdeki piksellerinden kameraya göre pozunu (dönüş + öteleme) bulma problemi; pinhole modelinin tersten işletilmesi. Düzlemsel ve kare bir hedefte dört köşe yetiyor, IPPE yöntemi analitik bir çözüm veriyor. İki tuzağı var:
+- Küçük ya da uzak bir hedefte köşe pikselindeki yarım piksellik hata, derinlikte santimetreler demek. Bu yüzden ArUco'da sub-pixel köşe iyileştirmesi şart: onsuz, 1.3 m'deki sentetik bir işaretçinin derinliği 1.326 m çıktı.
+- Düzlemsel bir hedefin iki olası çözümü var (ayna belirsizliği). IPPE ikisini de hesaplıyor; reprojection hatası küçük olan seçiliyor.
+
+**tf2'de zaman damgalı lookup ve callback'i bloklama tuzağı.** tf2 Buffer her frame çifti için son ~10 s'nin dönüşümlerini tutar. `lookup_transform(target, source, time)` istenen andaki dönüşümü iki örnek arasında interpolasyonla verir: görüntünün çekildiği andaki robot pozu. O anın dönüşümü henüz gelmediyse (TF mesajları biraz gecikmeli gelir) "extrapolation into the future" hatası alınır. rclpy'nin varsayılan tek thread'li executor'ünde bir callback içinde beklemek, diğer bütün callback'leri, /tf aboneliği dahil, durdurur. Beklenen dönüşüm bu yüzden hiç gelemez; timeout dolana kadar boşuna beklenir. İki çözüm var:
+- beklemeyi callback'ten çıkarmak (kuyruk + timer + timeout'suz `can_transform`);
+- MultiThreadedExecutor ile ayrı callback group'lar.
+
+İlkini seçtim: daha basit ve sıralaması belirli.
+
+### Sırada ne var
+Faz 3 kapı koşusunun sonuçları ve kapı özeti.
+
+## 2026-12-31 — Faz 3 kapı özeti
+
+**Kapı kriterleri ve kanıtları** (ayrıntı: `docs/03-perception.md`, Results ve §7):
+
+| Kriter | Kanıt, `results/phase3/gate-20261231-054711/` (koşu `92f88e7`, değerlendirme `ee1feb0`) | Sonuç |
+|---|---|---|
+| Tek koridorda, ground truth'a karşı tespit recall'ı ölçülmüş ve `docs/03`'e yazılmış | `perception.json`: `qr.read`, `qr.matched`, `aruco.matched` | A ve B raflarında görünür 37 palet etiketinin 37'si okundu ve doğru sayıldı; 30 işaretçinin 30'u. Her iki geçişte ve ikisi birlikte |
+| Dedup: aynı koridordan iki kez geçince sayı değişmiyor | `perception.json`: `qr.counted`, `qr.counted_in_racks`, `all` | 1. geçişten sonra 39, iki geçişten sonra 39 (A ve B'de 37 → 37). Her palet bir kez sayıldı; yan yana aynı SKU'lu 14 gözün hiçbiri birleşmedi |
+| Ek: gizli palet okunmuyor | `qr.hidden_read` | P0022 (O1'in arkasında) hiçbir geçişte okunmadı |
+| Ek: iki atama yöntemi ölçüldü | `association` | Hacme göre 37/37; en yakın işaretçiye göre 23/37. Hataların 14'ü de 2. seviye paletin 3. seviyeye atanması |
+
+`run.txt`'den:
+```
+05:56:34 pass 1: tour exit status 0; 2927 sightings; detector: label_detector: 2905 frames, 2927 sightings, 0 without a transform
+06:04:34 pass 2: tour exit status 0; 2741 sightings; detector: label_detector: 2488 frames, 2741 sightings, 0 without a transform
+pass1: pallets 37/37 counted right (recall 1.0; 37 counts in racks A B, precision 1.0; 2 in other racks); markers 30/30 (41 counts in racks, 60 in others); address right by volume 1.0, by nearest marker 0.6216
+pass2: pallets 37/37 counted right (recall 1.0; 37 counts in racks A B, precision 1.0; 0 in other racks); markers 30/30 (39 counts in racks, 48 in others); address right by volume 1.0, by nearest marker 0.6216
+all: pallets 37/37 counted right (recall 1.0; 37 counts in racks A B, precision 1.0; 2 in other racks); markers 30/30 (45 counts in racks, 69 in others); address right by volume 1.0, by nearest marker 0.6216
+06:04:36 foreign Gazebo samples during the run: 0
+```
+
+**Kapı geçti.** Bu tek senaryo ve tek koridor üzerinde bir boru hattı kontrolü; yayınlanacak bir metrik değil. Yayınlanacak metrikler Faz 5'te, 10+ seed ile gelecek.
+
+**Koşu sırasında değişen şeyler, açıkça:**
+- **Değerlendiriciye iki alan ekledim** (`ee1feb0`): `precision_in_racks` ve `--max-distance`. 1. geçişin verisine baktıktan sonra, 2. geçiş sürerken ekledim. Koşu öncesi tanımlanan alanlar (`counted`, `precision`, `extra`) değişmedi ve sonuç dosyasında duruyor. Kapının değerlendirme adımı commit'lenmiş `ee1feb0` ile koştu. Robotun ve dedektörün çalıştırdığı hiçbir şey değişmedi.
+- **2.5 m menzil sınırı post-hoc bir analiz** (`perception_max2.5m.json`). Değeri raf düzenindeki koridor genişliğinden geliyor, bu hataya uydurulmadı. Ama kararı veriyi gördükten sonra verdim. Bu yüzden kapının kendi sayılarından ayrı raporladım. Veri dışı ilk testi Faz 5'in senaryo süiti olacak.
+- **Bulunan iki kusur:**
+  - Aynı karede aynı SKU'dan iki etiket olunca kırpıntı adları çakıştı (`5561442` ile düzeltildi; metrikleri etkilemiyor).
+  - Simülasyondaki işaretçi plakaları kodu arka yüzlerinde de gösteriyor: robot, C rafının zemin işaretçilerini 1. koridordan arkalarından okudu. Menzil sınırı bu okumaları eliyor; asıl düzeltme sahne üretecinde, Faz 5'ten önce yapılacak.
+
+**En önemli 3 öğrenim:**
+1. **Bir tespitin konumu, okunmasından daha zor ve daha önemli.** Kod 7 m'den bile okunabiliyor, ama orada işaretçi hücre başına ancak ~2 piksel. PnP derinliği de desimetrelerle şaşıyor (`error_by_distance.txt`: 4–8 m'de ortanca hata 0.55 m). Kötü yerleşen her tespit yeni bir küme açıyor ve sayımı şişiriyor. Dedup'ın doğruluğu, tespit konumunun doğruluğundan fazla olamaz. 2.5 m içindeki 2901 tespitin hiçbiri gerçek konumundan 0.15 m'den fazla sapmadı.
+2. **Metriğin tanımı, sistemin kendisi kadar tasarım işi.** "Precision" ilk tanımında, robotun dock'tan çıkarken doğru okuduğu iki D rafı paletini hata saydı. Tanımı veriye baktıktan sonra değiştirmek ise tam olarak CLAUDE.md'nin yasakladığı şey. Doğru yol: eski tanımı silmeden yenisini yanına koymak, ne zaman ve neden eklendiğini yazmak, yeni kararı yeni veride sınamak.
+3. **Geometri, bir yöntemin hatasını önceden söyleyebilir.** "En yakın işaretçi" yöntemi bu raf düzeninde 2. seviye etiketleri 3. seviyeye atar: etiket kendi işaretçisinden 0.604 m, üst seviyeninkinden 0.596 m uzakta. Bunu kod yazmadan, truth.db'den hesaplayıp `docs/03`'e yazmıştım. Ölçüm tam olarak bunu gösterdi: 14'te 14. Ölçmeden önce beklentiyi yazmak, sonucun "şans mı, yapı mı" olduğunu ayırt etmeyi sağlıyor.
+
+**Birini daha derin anlatayım mı?** Sabah cevabını bekliyorum. Gece kuralı gereği Faz 4'e beklemeden geçiyorum; main'e merge yok.
