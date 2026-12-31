@@ -8,9 +8,9 @@ A night folder is <scenario>-<YYYYmmdd-HHMMSS> for a scenario under --scenarios.
 that counts for a scenario is the first, by time, whose survey completed and whose coverage was
 written (section 1.2). Each is reconciled (nightcount_reconcile, frozen) and scored
 (score_reconcile): <scenario>-findings.json and <scenario>-score.json in --out. Pooled over the
-nights (section 1.4): summary.json. The two tradeoff curves (section 1.5), everything else
-frozen: sweep_tolerance.json (dedup tolerance) and sweep_confidence.json (a confidence
-threshold below which findings are dropped).
+nights (section 1.4): summary.json, and the same as tables in summary.md. The two tradeoff
+curves (section 1.5), everything else frozen: sweep_tolerance.json (dedup tolerance) and
+sweep_confidence.json (a confidence threshold below which findings are dropped).
 """
 import argparse
 import json
@@ -66,6 +66,40 @@ def pool(scores):
             'located': {k: total('located', k) for k in ('located', 'of')},
             'traps': {k: total('traps', k) for k in ('held', 'sprung')},
             'low_confidence': {k: total('low_confidence', k) for k in ('findings', 'tp')}}
+
+
+def cell(value):
+    return '-' if value is None else str(value)
+
+
+def table(summary):
+    """Return summary.json's numbers as markdown tables."""
+    head = '| | TP | FP | FN | Precision | Recall | F1 |\n|---|---|---|---|---|---|---|'
+    rows = [f"| {name} | " + ' | '.join(cell(m[k]) for k in (
+        'tp', 'fp', 'fn', 'precision', 'recall', 'f1')) + ' |'
+        for name, m in (*summary['per_kind'].items(), ('all', summary['overall']))]
+    spread = ', '.join(f'{m} {lo} to {hi}' for m, (lo, hi) in
+                       summary['spread_over_nights'].items())
+    rc, loc, tr, lc = (summary[k] for k in ('recall_where_covered', 'located', 'traps',
+                                            'low_confidence'))
+    nights = ['| Scenario | Night | Coverage | Sim time [s] | Wall time [s] | RTF | TP | FP | FN '
+              '| Traps sprung |', '|---|---|---|---|---|---|---|---|---|---|']
+    nights += [f"| {s} | {n['night']} | {n['coverage']} | {n['sim_time_s']} | "
+               f"{n['wall_time_s']} | {n['rtf']} | {n['overall']['tp']} | {n['overall']['fp']} "
+               f"| {n['overall']['fn']} | {n['traps']['sprung']} |"
+               for s, n in sorted(summary['per_night'].items())]
+    return '\n'.join([
+        f"# Discrepancies found, {summary['nights']} nights pooled",
+        '', f"Made by score_suite from summary.json (dedup tolerance {summary['tolerance_m']} m,"
+        f" sightings within {summary['max_distance_m']} m).", '', head, *rows, '',
+        f'Spread over the nights: {spread}.', '',
+        f"- Occluded traps: {tr['held']} held, {tr['sprung']} sprung.",
+        f"- Recall over discrepancies whose locations were wholly covered: {rc['found']} of "
+        f"{rc['of']} ({cell(rc['recall'])}).",
+        f"- Discrepancies located (a finding names one of their addresses): {loc['located']} "
+        f"of {loc['of']}.",
+        f"- Low-confidence findings: {lc['findings']}, of which {lc['tp']} true.", '',
+        *nights, ''])
 
 
 class Suite:
@@ -126,6 +160,8 @@ def main(argv=None):
                        ('sweep_confidence.json', sweep_c)):
         with open(os.path.join(args.out, name), 'w') as f:
             json.dump(data, f, indent=1)
+    with open(os.path.join(args.out, 'summary.md'), 'w') as f:
+        f.write(table(summary))
     o = summary['overall']
     print(f"suite: {summary['nights']} nights; TP {o['tp']} FP {o['fp']} FN {o['fn']}; "
           f"precision {o['precision']}, recall {o['recall']}, F1 {o['f1']}")
