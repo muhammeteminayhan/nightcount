@@ -1,0 +1,82 @@
+# Everything runs in the project's Docker image (Dockerfile: ROS 2 Humble on Ubuntu 22.04), so
+# CI checks the same environment that `docker compose up` gives a fresh machine: colcon build
+# and tests, the Phase 5 findings rebuilt from the committed records, a headless simulation
+# smoke test, and `docker compose up` itself bringing Gazebo and Nav2 to active.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/setup-buildx-action@v3
+
+      # The rosdep layer is the slow one; the GitHub Actions cache keeps it between runs.
+      - name: Build the image (rosdep install, colcon build)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          load: true
+          tags: nightcount:humble
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Unit tests and linters
+        run: >
+          docker compose run --rm -T nightcount bash -c
+          'colcon test --event-handlers console_direct- && colcon test-result --verbose'
+
+      - name: Rebuild the Phase 5 findings from the committed records
+        run: docker compose run --rm -T nightcount scripts/reproduce_findings.sh out/reproduce
+
+      - name: Headless simulation smoke test
+        timeout-minutes: 15
+        run: docker compose run --rm -T nightcount scripts/sim_smoke.sh s107 out/smoke 120
+
+      - name: docker compose up brings Gazebo and Nav2 to active
+        timeout-minutes: 20
+        run: |
+          docker compose up -d
+          for i in $(seq 90); do
+            state=$(docker compose exec -T nightcount scripts/shell.sh \
+              ros2 lifecycle get /bt_navigator 2> /dev/null || true)
+            echo "$(date +%T) bt_navigator: ${state:-not up yet}"
+            if [[ "$state" == active* ]]; then break; fi
+            sleep 10
+          done
+          docker compose exec -T nightcount scripts/shell.sh ros2 lifecycle get /amcl
+          [[ "$state" == active* ]]
+
+      - name: Logs of docker compose up
+        if: always()
+        run: |
+          docker compose logs --no-color > "$RUNNER_TEMP/compose.log" 2>&1 || true
+          tail -60 "$RUNNER_TEMP/compose.log" || true
+          docker compose down || true
+
+      - name: Keep the sample report and the logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-output
+          path: |
+            out/reproduce/s107-report.html
+            out/smoke/sim.log
+            ${{ runner.temp }}/compose.log
+          if-no-files-found: ignore
+          retention-days: 7

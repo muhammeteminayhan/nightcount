@@ -37,3 +37,6 @@ maps/*.pgm
 
 # Scenario worlds and databases: generate them from scenarios/*.yaml
 generated/
+
+# Docker outputs (docker-compose.yml mounts ./out)
+out/

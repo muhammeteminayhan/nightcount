@@ -1,0 +1,10 @@
+# docker compose up                     Gazebo (headless) + Nav2 in the warehouse
+# docker compose run --rm nightcount <command>    any command in the same environment
+services:
+  nightcount:
+    build: .
+    image: nightcount:humble
+    # Fast DDS passes large messages (camera images) through shared memory.
+    shm_size: 2gb
+    volumes:
+      - ./out:/nightcount/out    # reports and other outputs land here on the host
