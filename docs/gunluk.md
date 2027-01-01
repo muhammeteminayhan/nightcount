@@ -1244,3 +1244,38 @@ CLAUDE.md'deki yedi fazın (0–6) hepsinin kapısı geçti. Sabah kullanıcıya
 - Jazzy'ye geçişin zamanı (Mayıs 2027).
 
 Yol haritası ve açık takip işleri README'de ve Faz 5 kapısında.
+
+## 2027-01-01 — Faz 6, blok 2: main'de kırmızı CI ve Nav2 bringup'ı
+
+### Ne yaptım
+PR #6 merge edildikten sonra main'deki CI koşusu (run 53056150336) `docker compose up` adımında 20 dakikalık zaman aşımına düştü. PR'daki iki koşuda aynı adım 33 saniyede geçmişti. Ham log:
+```
+23:49:02 bt_navigator: unconfigured [1]
+...
+[lifecycle_manager_navigation]: Failed to change state for node: behavior_server. Exception: behavior_server/get_state service client: async_send_request failed.
+[lifecycle_manager_navigation]: Failed to bring up all requested nodes. Aborting bringup.
+[bt_navigator.rclcpp]: failed to send response to /bt_navigator/get_state (timeout): client will not receive response
+```
+Bu, s109'un ilk süit gecesini durduran hatayla aynı aile: yük altında bir lifecycle servis çağrısı DDS'te kayboluyor, manager bringup'ı iptal ediyor ve node'lar bir daha hiç aktive olmuyor. Düzeltme `scripts/nav_up.sh`:
+- `nav.launch.py`'ı başlatıyor ve `bt_navigator` ile `amcl`'ın aktif olmasını en fazla 10 dakika bekliyor;
+- olmazsa bütün stack'i durdurup 1 ile çıkıyor; compose (`restart: on-failure`) onu yeniden başlatıyor.
+
+İmajın varsayılan komutu artık bu. CI, sarmalayıcının "active" satırını bekliyor ve her denemeyi basıyor. README'nin Limitations bölümü de bunu söylüyor. Üç yolunu yerelde denedim:
+- Nav2 15 s'de aktif oldu ve stack ayakta kaldı;
+- SIGTERM bütün stack'i kapattı;
+- 3 s sınırıyla "not active after 3 s" deyip stack'i kapattı ve 1 ile çıktı; geride süreç kalmadı.
+
+### Neden böyle
+- **Nedeni düzeltmek yerine algılayıp yeniden başlatmak.** Kaybolan cevabın kökü Fast DDS'in servis keşif zamanlamasında. Bunu düzeltmek (QoS, keşif ayarları, Nav2 sürümü) ölçmeden yapılacak bir tahmin olurdu. Algılayıp yeniden başlatmak, gece script'inin zaten yaptığı şey (s109 böyle tekrarlandı), ve nedenin ne olduğundan bağımsız olarak çalışıyor.
+- **Neden 10 dakika?** CI'daki yavaş koşuda (CPU'da render) `bt_navigator`'ın var olması bile 4 dakika sürdü. Sınır buna yer bırakmalı, ama sonsuz da beklememeli.
+- **Kapıyı geri çekmedim ama olduğu gibi yazdım.** Kriter PR'daki iki koşuda kanıtlanmıştı. Üçüncü koşu, `docker compose up`'ın her seferinde çalışmadığını gösterdi. Bu yüzden düzeltme ayrı bir PR'a (#7) gidiyor ve main'deki CI yeşile dönmeden Faz 6 "bitti" sayılmıyor.
+
+### Yeni kavram
+**Lifecycle bringup'ın kırılganlığı.** Nav2'nin `lifecycle_manager`'ı node'ları sırayla configure ve activate ediyor. Her geçiş bir servis çağrısı (`change_state`, `get_state`), ve manager bir çağrı başarısız olunca kalanları denemeden bringup'ı iptal ediyor. Tasarım kasıtlı: yarım ayağa kalkmış bir navigasyon yığını, hiç kalkmamış olandan daha tehlikeli. Bedeli şu: tek bir kaybolan mesaj bütün yığını `unconfigured`'da bırakıyor ve kendiliğinden toparlanmıyor. Bu yüzden bringup'ı dışarıdan gözleyen bir şey gerekiyor: gece script'inde `wait_active`, Docker'da `nav_up.sh`.
+
+### Kayıt kararları (gece kuralı: onay beklemeden önerilen seçeneği uyguladım)
+- **Düzeltmeyi yeni bir dal açmak yerine `phase-6-report` üzerinde, ikinci bir PR ile gönderdim.** Bu oturum ortak bir checkout'ta çalışıyor ve faz dışı dal değiştirmemesi gerekiyor.
+- **Kök nedeni (DDS servis keşfi) düzeltmedim;** takip işlerinde.
+
+### Sırada ne var
+PR #7'nin CI'ı ve merge'ü, ardından main'deki CI'ın yeşil olduğunu görmek.
