@@ -28,5 +28,6 @@ COPY . .
 RUN scripts/shell.sh colcon build --event-handlers console_direct-
 
 ENTRYPOINT ["scripts/shell.sh"]
-# Gazebo headless with the robot in the warehouse, and Nav2 with AMCL on the saved map.
-CMD ["ros2", "launch", "nightcount_nav", "nav.launch.py"]
+# Gazebo headless with the robot in the warehouse, and Nav2 with AMCL on the saved map. The
+# wrapper exits when Nav2's bringup aborts, so that docker compose starts it again.
+CMD ["scripts/nav_up.sh"]
