@@ -6,5 +6,7 @@ services:
     image: nightcount:humble
     # Fast DDS passes large messages (camera images) through shared memory.
     shm_size: 2gb
+    # scripts/nav_up.sh exits 1 when Nav2 is not active within 10 min (a lost lifecycle call).
+    restart: on-failure
     volumes:
       - ./out:/nightcount/out    # reports and other outputs land here on the host

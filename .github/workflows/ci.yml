@@ -48,19 +48,21 @@ jobs:
         timeout-minutes: 15
         run: docker compose run --rm -T nightcount scripts/sim_smoke.sh s107 out/smoke 120
 
+      # scripts/nav_up.sh says when bt_navigator and amcl are active, or gives up after 10 min
+      # and exits, and compose restarts it: every attempt is printed.
       - name: docker compose up brings Gazebo and Nav2 to active
-        timeout-minutes: 20
+        timeout-minutes: 30
         run: |
           docker compose up -d
-          for i in $(seq 90); do
-            state=$(docker compose exec -T nightcount scripts/shell.sh \
-              ros2 lifecycle get /bt_navigator 2> /dev/null || true)
-            echo "$(date +%T) bt_navigator: ${state:-not up yet}"
-            if [[ "$state" == active* ]]; then break; fi
-            sleep 10
+          end=$((SECONDS + 1500))
+          until docker compose logs nightcount 2> /dev/null | grep -q 'nav_up: bt_navigator'; do
+            if [ "$SECONDS" -ge "$end" ]; then echo "Nav2 not active after 25 min"; break; fi
+            sleep 15
           done
+          docker compose logs nightcount 2> /dev/null | grep -E 'nav_up:|Aborting bringup' || true
+          docker compose exec -T nightcount scripts/shell.sh ros2 lifecycle get /bt_navigator
           docker compose exec -T nightcount scripts/shell.sh ros2 lifecycle get /amcl
-          [[ "$state" == active* ]]
+          docker compose logs nightcount 2> /dev/null | grep -q 'nav_up: bt_navigator'
 
       - name: Logs of docker compose up
         if: always()

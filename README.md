@@ -84,6 +84,8 @@ git clone https://github.com/muhammeteminayhan/nightcount.git && cd nightcount
 docker compose up        # Gazebo (headless) with the robot in the warehouse, Nav2 with AMCL
 ```
 
+Nav2 brings its nodes up through lifecycle service calls, and under load a lost call can abort the bringup. The image therefore starts the stack with [scripts/nav_up.sh](scripts/nav_up.sh): if `bt_navigator` and `amcl` are not active within 10 minutes, it stops the stack and compose starts it again.
+
 In a second terminal:
 
 ```bash
@@ -151,6 +153,7 @@ scripts/shell.sh scripts/phase5_night.sh generated/scenarios/s101   # one whole 
 - **Fiducial dependence.** Every location and pallet carries a clean, readable label. Damaged, dirty, missing or badly lit labels, and lighting changes, are not modelled.
 - **Perfect counts in the suite.** Perception counted every visible pallet right, so the reconciliation and the confidence values were never tested against a wrong count.
 - **Ambiguous moves.** When an SKU has more than one shortage or surplus in a night, the nearest-first pairing can pick the wrong partner; both errors in the suite are this case, and confidence does not flag it.
+- **Nav2 bringup under load.** A lifecycle service call lost in DDS can abort Nav2's bringup. It happened in one of the suite's eleven night attempts (s109's first, run again) and in one CI run of `docker compose up`. The night script stops when Nav2 is not active and the suite runs the night again; the Docker wrapper restarts the stack. The cause is not fixed.
 - **Traps depend on coverage.** Every trap held because coverage marked the hidden slot unseen; they are only as safe as that check.
 - **Slow simulation.** With three 1280×960 cameras the suite ran at RTF 0.374 to 0.44 on the development machine's GPU. Without a GPU (the Docker image, CI) the sensors render on the CPU and the simulation is far slower still; CI checks that the stack comes up and every sensor publishes, but whole nights were only run natively, with the GPU.
 
